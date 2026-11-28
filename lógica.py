@@ -1,7 +1,7 @@
 import time
 
 from clases import *
-from menus import menu_hospitales
+from menus import menu_agregar_paciente
 from persistencia import guardar_datos
 from utilidades import pedir_sexo, pedir_texto, pedir_edad, escoger_opcion
 
@@ -29,14 +29,17 @@ def contratar_medico(lista_de_hospitales, hospital_actual: Hospital):
     guardar_datos(lista_de_hospitales)
     print(f"\nSe ha contratado al {medico1}")
 
-
-def ingresar_paciente(centro):
+def datos_generales_del_paciente(centro):
     grado = pedir_texto("Grado militar: ")
     nombre = centro.validar_paciente()
     sexo = pedir_sexo()
     edad = pedir_edad(f"Introducir edad de {nombre}: ")
     entidad = pedir_texto("Entidad: ")
-    paciente = Paciente(grado,
+    return grado, nombre, sexo,edad, entidad
+    
+def ingresar_paciente(centro):
+   
+    paciente = Asp(grado,
         nombre,
         sexo,
         edad,
@@ -51,7 +54,7 @@ def ingresar_paciente(centro):
 
 def gestion_agregar_paciente():
     menu_agregar_paciente()
-    opcion = escoger_opcion("Opción: ", [1,2])
+    opcion = escoger_opcion("Opción: ", [1,2, 3])
     if opcion == 1:
         
     
