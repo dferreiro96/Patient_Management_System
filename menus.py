@@ -10,8 +10,9 @@ def menu_hospitales(lista_de_hospitales):
 
 def menu_inicial():
     print("\n____MENU____")
-    print("1. Añadir institución médica.")
-    print("2. Seleccionar institución médica.")
+    print("1. Añadir paciente.")
+    print("2. Buscar paciente.")
+    print("2. Mostrar pacientes.")
     print("3. Exportar datos.")
     print("4. Salir")
 
