@@ -29,3 +29,8 @@ def menu():
     print("6. Cambiar / añadir institución hospitalaria.")
     print("7. Salir")
 
+def menu_agregar_paciente():
+    print("\n____AGREGAR PACIENTE____")
+    print("1. Aspirante.")
+    print("2. Anual.")
+    print("3. Salir")
