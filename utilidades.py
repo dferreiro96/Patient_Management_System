@@ -45,3 +45,4 @@ def pedir_sexo():
             print("Introduzca 'F' para femenino o 'M' para masculino según corresponda")
             continue
         return sexo
+    

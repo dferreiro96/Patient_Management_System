@@ -34,3 +34,10 @@ def menu_agregar_paciente():
     print("1. Aspirante.")
     print("2. Anual.")
     print("3. Salir")
+    
+
+def menu_seleccionar_tipo_de_tropas():
+    print("\n1. Tropas terrestres.")
+    print("2. Marina.")
+    print("3. Salir")
+    
