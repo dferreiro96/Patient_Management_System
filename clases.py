@@ -93,16 +93,11 @@ class Hospital:
             else:
                 return nombre
 
-
     def mostrar_medico_ordenados_por_especialidad(self):
-        lista_medicos = self.extraer_medicos_de_lista_pacientes()
-        if not lista_medicos:
-            print("\nNo se han contratado médicos todavía\n")
-        else:
-            lista_medicos.sort(key=lambda x: x.especialidad)
-            for i, med in enumerate(lista_medicos, start=1):
+            self.lista_medicos.sort(key=lambda x: x.especialidad)
+            for i, med in enumerate(self.lista_medicos, start=1):
                 print(f"{i}. Nombre: {med.nombre} --- Especialidad: {med.especialidad}")
-            print(f"\nTotal de médicos contratados: {len(lista_medicos)}")
+            print(f"\nTotal de médicos: {len(self.lista_medicos)}")
 
     def lista_de_medicos(self):
         print("\n_____RESUMEN DE MÉDICOS______")
