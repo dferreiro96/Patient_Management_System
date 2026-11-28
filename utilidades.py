@@ -9,7 +9,7 @@ def validar_nombre(mensaje):
         return nombre
 
 
-def escoer_opcion(mensaje, opciones):
+def escoger_opcion(mensaje, opciones):
     while True:
         try:
             opcion = int(input(mensaje))

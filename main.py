@@ -9,7 +9,7 @@ from lógica import (
 )
 from menus import menu, menu_inicial
 from persistencia import descargar_datos, exportar_datos, guardar_datos
-from utilidades import escoer_opcion
+from utilidades import escoger_opcion
 
 
 def main():
@@ -20,8 +20,8 @@ def main():
     try:
         while programa:
             menu_inicial()
-            opcion1 = escoer_opcion("\nOpción: ", [1, 2, 3, 4, 5])
-            match opcion1:
+            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
+            match opcion:
                 case 1:
                     case1_menu_inicial(lista_de_hospitales)
                 case 2:
@@ -31,7 +31,7 @@ def main():
                         )
                         while True:
                             menu()
-                            opcion = escoer_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
+                            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
                             if hospital_actual:
                                 match opcion:
                                     case 1:
