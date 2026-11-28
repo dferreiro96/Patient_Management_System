@@ -11,14 +11,13 @@ def validar_especialidad_medica(nombre_del_medico):
     return especialidad
 
 
-
-def case3_mostrar_relacion_de_medicos(hospital_actual: Hospital):
-    lista_de_medicos = hospital_actual.extraer_medicos_de_lista_personas()
+def mostrar_relacion_de_medicos(hospital_actual: Hospital):
+    lista_de_medicos = hospital_actual.lista_medicos
     if not lista_de_medicos:
-        print("\nDebe contratar al menos un médico primero")
-        return
+        print("\nNo se han ingresado médicos todavía")
+        return None
     else:
-        hospital_actual.lista_de_medicos()
+        return hospital_actual.lista_medicos
 
 
 def case2_if_lista_de_hospitales(lista_de_hospitales):
