@@ -101,16 +101,12 @@ class Hospital:
 
 
     def mostrar_pacientes_ordenados_por_nombre(self):
-        lista_pacientes = self.extraer_pacientes_de_lista_pacientes()
-        if not lista_pacientes:
-            print("\nNo se han ingresado pacientes todavía\n")
-        else:
-            ordenados = sorted(lista_pacientes, key=lambda x: x.nombre)
+            ordenados = sorted(self.lista_pacientes, key=lambda x: x.nombre)
             for i, pac in enumerate(ordenados, start=1):
                 print(
-                    f"{i}. Nombre: {pac.nombre} - Edad: {pac.edad} años - Motivo de consulta: {pac.enfermedad} - Médico asignado: {pac.medico_asignado}"
+                    f"{i}. Nombre: {pac.nombre} - Edad: {pac.edad} años - Entidad: {pac.entidad} - Especialidad: {pac.devolver_tipo()}"
                 )
-            print(f"\nTotal de pacientes ingresados: {len(lista_pacientes)}")
+            print(f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}")
 
     def lista_de_pacientes(self):
         print("\n_____RESUMEN DE PACIENTES______")
