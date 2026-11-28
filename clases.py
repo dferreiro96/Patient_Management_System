@@ -9,7 +9,7 @@ class Persona:
     def devolver_tipo(self):
         tipo = self.__class__.__name__
         return tipo
-
+    
     def mostrar_info(self):
         return self.nombre
 

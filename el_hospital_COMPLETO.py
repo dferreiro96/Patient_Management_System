@@ -12,9 +12,6 @@ class Persona:
         tipo = self.__class__.__name__
         return tipo
 
-    def mostrar_info(self):
-        return self.nombre
-
 
 class Medico(Persona):
     def __init__(self, nombre, edad, especialidad):
@@ -23,9 +20,6 @@ class Medico(Persona):
 
     def __str__(self):
         return f"Dr(a). {self.nombre} ({self.especialidad})"
-
-    def mostrar_info(self):
-        print(f"Dr. {self.nombre} - {self.especialidad}")
 
 
 class Paciente(Persona):
@@ -40,13 +34,6 @@ class Paciente(Persona):
     def asignar_medico(self, medico):
         self.medico_asignado = medico
 
-    def mostrar_info(self):
-        if self.medico_asignado:
-            print(
-                f"\nPaciente: {self.nombre}, {self.edad} años. Afección: {self.enfermedad} - Médico asignado: {self.medico_asignado}"
-            )
-        else:
-            print(f"\nPaciente: {self.nombre} - No tiene médico asignado")
 
 
 class Hospital:
@@ -65,13 +52,11 @@ class Hospital:
 
     def añadir_medico(self, nuevo_medico):
         self.lista_personas.append(nuevo_medico)
-        print(f"\nSe ha contratado al {nuevo_medico}")
+        
 
     def añadir_paciente(self, nuevo_paciente):
         self.lista_personas.append(nuevo_paciente)
-        print(
-            f"\nSe ha ingresado al paciente {nuevo_paciente}, {nuevo_paciente.edad} años, que acudió por: {nuevo_paciente.enfermedad}; y será atendido por {nuevo_paciente.medico_asignado}"
-        )
+       
 
     def validar_paciente(self):
         while True:
@@ -82,14 +67,11 @@ class Hospital:
                 return nombre
 
     def extraer_medicos_de_lista_personas(self):
-        if not self.lista_personas:
+        if self.lista_personas:
+            return [p for p in self.lista_personas if isinstance(p, Medico)] 
+        else: 
             return []
-        else:           
-            lista_de_medicos = []
-            for esc in self.lista_personas:
-                if isinstance(esc, Medico):                   
-                    lista_de_medicos.append(esc)
-            return lista_de_medicos
+        
             
 
     def extraer_pacientes_de_lista_personas(self):
@@ -108,6 +90,7 @@ class Hospital:
             for i, med in enumerate(lista_medicos, start=1):
                 print(f"{i}. Nombre: {med.nombre} --- Especialidad: {med.especialidad}")
             print(f"\nTotal de médicos contratados: {len(lista_medicos)}")
+            return lista_medicos
 
     def lista_de_medicos(self):
         print("\n_____RESUMEN DE MÉDICOS______")
@@ -262,7 +245,7 @@ def descargar_datos():
     except FileNotFoundError:
         print("\nNo existen datos previos. Se creará una nueva base de datos")
         return []
-    except json.JSONDecodeError:
+    except json.JSONDecodeError, KeyError, TypeError:
         print("\nDatos corruptos. Se creará una nueva base de datos\n")
         return []
 
@@ -270,7 +253,7 @@ def descargar_datos():
 def validar_nombre(mensaje):
     while True:
         nombre = pedir_texto(mensaje)
-        if len(nombre) < 3 or any(c.isdigit() for c in nombre):
+        if len(nombre) < 4 or any(c.isdigit() for c in nombre):
             print(
                 "\nEl nombre debe tener más de 3 caracteres, y contener únicamente letras."
             )
@@ -307,7 +290,7 @@ def menu():
     print("7. Salir")
 
 
-def escoer_opcion(mensaje, opciones):
+def escoger_opcion(mensaje, opciones):
     while True:
         try:
             opcion = int(input(mensaje))
@@ -355,13 +338,13 @@ def introducir_nombre_hospital(lista, mensaje):
             return nombre, True
 
 
-def case1(nombre_del_hospital, lista_de_hospitales):
+def guardar_hospital(nombre_del_hospital, lista_de_hospitales):
     objeto_hospital = Hospital(nombre_del_hospital)
     lista_de_hospitales.append(objeto_hospital)
     print("\nDatos guardados")
 
 
-def case3_mostrar_relacion_de_medicos(hospital_actual: Hospital):
+def mostrar_relacion_de_medicos(hospital_actual: Hospital):
     lista_de_medicos = hospital_actual.extraer_medicos_de_lista_personas()
     if not lista_de_medicos:
         print("\nDebe contratar al menos un médico primero")
@@ -371,9 +354,9 @@ def case3_mostrar_relacion_de_medicos(hospital_actual: Hospital):
     
 
 
-def case2_if_lista_de_hospitales(lista_de_hospitales):
+def seleccionar_institucion_medica(lista_de_hospitales):
     menu_hospitales(lista_de_hospitales)
-    opcion2 = escoer_opcion("\nOpción: ", range(1, len(lista_de_hospitales) + 2))
+    opcion2 = escoger_opcion("\nOpción: ", range(1, len(lista_de_hospitales) + 2))
     if opcion2 == len(lista_de_hospitales) + 1:
         print("\nVolviendo al menú principal")
         time.sleep(1)
@@ -391,6 +374,7 @@ def contratar_medico(lista_de_hospitales, hospital_actual: Hospital):
     medico1 = Medico(nombre_del_medico, edad, especialidad)
     hospital_actual.añadir_medico(medico1)
     guardar_datos(lista_de_hospitales)
+    return medico1
 
 
 def ingresar_paciente(hospital_actual: Hospital, lista_de_hospitales):
@@ -400,13 +384,10 @@ def ingresar_paciente(hospital_actual: Hospital, lista_de_hospitales):
         f"Introduzca el motivo de consulta de {nombre_del_paciente}: "
     )
     print(f"\nSeleccione un médico para asignarle al paciente {nombre_del_paciente}")
-    hospital_actual.lista_de_medicos() #imprime lista de medicos ordenados por especialidad
-    lista_de_medicos = hospital_actual.extraer_medicos_de_lista_personas()
-    lista_de_medicos.sort(key=lambda x: x.especialidad)
+    lista_de_medicos = hospital_actual.mostrar_medico_ordenados_por_especialidad() #imprime lista de medicos ordenados por especialidad
     if not lista_de_medicos:
         return
-    
-    opcion = escoer_opcion(
+    opcion = escoger_opcion(
         "\nOpción: ",
         range(1, len(lista_de_medicos) + 1),
     )
@@ -422,6 +403,7 @@ def ingresar_paciente(hospital_actual: Hospital, lista_de_hospitales):
     )
     hospital_actual.añadir_paciente(paciente)
     guardar_datos(lista_de_hospitales)
+    return paciente
 
 
 def mostrar_resumen(hospital_actual: Hospital):
@@ -431,13 +413,13 @@ def mostrar_resumen(hospital_actual: Hospital):
         print("\nNo se ha guardado ningún dato todavía")
 
 
-def case2(hospital_actual: Hospital, lista_de_hospitales):
-    lista_medicos = hospital_actual.extraer_medicos_de_lista_personas()
-    if not lista_medicos:
+def ingresar_otro_paciente(hospital_actual: Hospital, lista_de_hospitales):
+    if not hospital_actual.extraer_medicos_de_lista_personas():
         print("\nDebe contratar al menos un médico primero")
         return
     else:
-        ingresar_paciente(hospital_actual, lista_de_hospitales)
+        paciente = ingresar_paciente(hospital_actual, lista_de_hospitales)
+        return paciente
 
 
 def mostrar_relacion_de_pacientes(hospital_actual: Hospital):
@@ -448,79 +430,87 @@ def mostrar_relacion_de_pacientes(hospital_actual: Hospital):
         print("\nNo se ha internado ningún paciente aún")
 
 
-def case1_menu_inicial(lista_de_hospitales: list[Hospital]):
+def añadir_institucion_medica(lista_de_hospitales: list[Hospital]):
     nombre_del_hospital, bandera = introducir_nombre_hospital(
         lista_de_hospitales,
         "\nAñadir institución hospitalaria o presione 'S' para salir: ",
     )
     if bandera:
-        case1(nombre_del_hospital, lista_de_hospitales)
+        guardar_hospital(nombre_del_hospital, lista_de_hospitales)
         guardar_datos(lista_de_hospitales)
 
-
-programa = True
-print("\nSistema de gestión de pacientes")
-lista_de_hospitales = descargar_datos()
-try:
-    while programa:
-        menu_inicial()
-        opcion1 = escoer_opcion("\nOpción: ", [1, 2, 3, 4])
-        match opcion1:
-            case 1:
-                case1_menu_inicial(lista_de_hospitales)
-            case 2:
-                if lista_de_hospitales:
-                    hospital_actual = case2_if_lista_de_hospitales(lista_de_hospitales)
-                    if hospital_actual:
-                        while True:
-                            menu()
-                            opcion = escoer_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
-                            match opcion:
-                                case 1:
-                                    contratar_medico(
-                                        lista_de_hospitales, hospital_actual
-                                    )
-                                case 2:
-                                    case2(hospital_actual, lista_de_hospitales)
-                                case 3:
-                                    case3_mostrar_relacion_de_medicos(hospital_actual)
-                                case 4:
-                                    mostrar_relacion_de_pacientes(hospital_actual)
-                                case 5:
-                                    mostrar_resumen(hospital_actual)
-                                case 6:
-                                    break
-                                case 7:
-                                    programa = False
-                                    break
-                else:
-                    print("\nNo se ha añadido ningún centro médico. Añada uno primero.")
-            case 3:
-                try:
+def main():
+    programa = True
+    print("\nSistema de gestión de pacientes")
+    lista_de_hospitales = descargar_datos()
+    try:
+        while programa:
+            menu_inicial()
+            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
+            match opcion:
+                case 1:
+                    añadir_institucion_medica(lista_de_hospitales)
+                case 2:
                     if lista_de_hospitales:
-                        exportar_datos(lista_de_hospitales)
+                        hospital_actual = seleccionar_institucion_medica(lista_de_hospitales)
+                        if hospital_actual:
+                            while True:
+                                menu()
+                                opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
+                                match opcion:
+                                    case 1:
+                                        medico = contratar_medico(
+                                            lista_de_hospitales, hospital_actual
+                                        )
+                                        print(f"\nSe ha contratado al {medico}")
+                                    case 2:
+                                        paciente = ingresar_otro_paciente(hospital_actual, lista_de_hospitales)
+                                        if paciente:
+                                            print(
+                                                    f"\nSe ha ingresado al paciente {paciente}, {paciente.edad} años, que acudió por: {paciente.enfermedad}; y será atendido por {paciente.medico_asignado}"
+                                                )
+                                    case 3:
+                                        mostrar_relacion_de_medicos(hospital_actual)
+                                    case 4:
+                                        mostrar_relacion_de_pacientes(hospital_actual)
+                                    case 5:
+                                        mostrar_resumen(hospital_actual)
+                                    case 6:
+                                        break
+                                    case 7:
+                                        programa = False
+                                        break
                     else:
+                        print("\nNo se ha añadido ningún centro médico. Añada uno primero.")
+                case 3:
+                    try:
+                        if lista_de_hospitales:
+                            exportar_datos(lista_de_hospitales)
+                        else:
+                            print(
+                                "\nNo se ha añadido ningún centro médico. Añada uno primero."
+                            )
+                    except PermissionError:
                         print(
-                            "\nNo se ha añadido ningún centro médico. Añada uno primero."
+                            "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
                         )
-                except PermissionError:
-                    print(
-                        "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
-                    )
-            case 4:
-                break
+                case 4:
+                    break
 
-except KeyboardInterrupt:
-    print("\n\n[!] Programa interrumpido por el usuario (Ctrl+C).")
-    print("Guardando datos...")
-    guardar_datos(lista_de_hospitales)
-    print("Datos guardados")
+    except KeyboardInterrupt:
+        print("\n\n[!] Programa interrumpido por el usuario (Ctrl+C).")
+        print("Guardando datos...")
+        guardar_datos(lista_de_hospitales)
+        print("Datos guardados")
 
 
-except Exception as e:  # capturar errores inesperados  # noqa: BLE001
-    print(f"\n[!] Ocurrió un error inesperado: {e}")
-    print("Guardando datos...")
-    guardar_datos(lista_de_hospitales)
-    print("Datos guardados")
+    except Exception as e:  # capturar errores inesperados  # noqa: BLE001
+        print(f"\n[!] Ocurrió un error inesperado: {e}")
+        print("Guardando datos...")
+        guardar_datos(lista_de_hospitales)
+        print("Datos guardados")
 
-print("\nHa salido satisfactoriamente del programa.\n")
+    print("\nHa salido satisfactoriamente del programa.\n")
+
+if __name__ == "__main__":
+    main()
