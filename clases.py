@@ -73,12 +73,12 @@ class Hospital:
         while True:
             nombre = validar_nombre("\nIntroduzca el nombre del médico: ")
             if any(m.nombre == nombre for m in self.lista_pacientes):
-                print("\nYa registrado previamente")
+                return None
             else:
                 return nombre
 
     def añadir_medico(self, nuevo_medico):
-        self.lista_pacientes.append(nuevo_medico)
+        self.lista_medicos.append(nuevo_medico)
         
 
     def añadir_paciente(self, nuevo_paciente):
@@ -89,7 +89,7 @@ class Hospital:
         while True:
             nombre = validar_nombre("\nIntroduzca el nombre del paciente: ")
             if any(m.nombre == nombre for m in self.lista_pacientes):
-                print("\nYa registrado previamente")
+                return None
             else:
                 return nombre
 
