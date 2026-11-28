@@ -63,9 +63,9 @@ class Medico:
     
 
 class Hospital:
-    def __init__(self, nombre):
+    def __init__(self, CEMAS):
 
-        self.nombre = nombre
+        self.nombre = CEMAS
         self.lista_pacientes = []
         self.lista_medicos = []
 
@@ -119,7 +119,7 @@ class Hospital:
 
     def mostrar_resumen(self):
         print("\n_____RESUMEN______")
-        print(f"\nHOSPITAL {self.nombre}\n")
+        print(f"\n{self.nombre}\n")
         print("Lista de médicos contratados")
         print("__________________________\n")
         self.mostrar_medico_ordenados_por_especialidad()
