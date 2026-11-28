@@ -12,12 +12,6 @@ def validar_especialidad_medica(nombre_del_medico):
 
 
 
-def case1(nombre_del_hospital, lista_de_hospitales):
-    objeto_hospital = Hospital(nombre_del_hospital)
-    lista_de_hospitales.append(objeto_hospital)
-    print("\nDatos guardados")
-
-
 def case3_mostrar_relacion_de_medicos(hospital_actual: Hospital):
     lista_de_medicos = hospital_actual.extraer_medicos_de_lista_personas()
     if not lista_de_medicos:
