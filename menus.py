@@ -53,3 +53,16 @@ def menu_grados_terrestres():
     print("8. SO.")
     print("9. Comb.")
     print("10. Sold.")    
+    
+    
+def menu_grados_armada():
+    print("\n____Seleccionar grado____")
+    print("1. Cap. Navío")
+    print("2. Cap. Frag.")
+    print("3. Cap. Corb.")
+    print("4. Tte. Navío.")
+    print("5. Tte. Frag.")
+    print("6. Tte. Corb.")
+    print("7. Alférez")
+    print("8. Marinero.")
+  
