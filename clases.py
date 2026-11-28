@@ -17,16 +17,7 @@ class Paciente:
         return self.nombre
 
 
-class Medico(Persona):
-    def __init__(self, nombre, edad, especialidad):
-        super().__init__(nombre, edad)
-        self.especialidad = especialidad
 
-    def __str__(self):
-        return f"Dr(a). {self.nombre} ({self.especialidad})"
-
-    def mostrar_info(self):
-        print(f"Dr. {self.nombre} - {self.especialidad}")
 
 
 class Paciente(Persona):
