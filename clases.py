@@ -67,9 +67,7 @@ class Hospital:
 
     def añadir_paciente(self, nuevo_paciente):
         self.lista_personas.append(nuevo_paciente)
-        print(
-            f"\nSe ha ingresado al paciente {nuevo_paciente}, {nuevo_paciente.edad} años, que acudió por: {nuevo_paciente.enfermedad}; y será atendido por {nuevo_paciente.medico_asignado}"
-        )
+        
 
     def validar_paciente(self):
         while True:

@@ -97,6 +97,9 @@ def ingresar_paciente(hospital_actual: Hospital, lista_de_hospitales):
     )
     hospital_actual.añadir_paciente(paciente)
     guardar_datos(lista_de_hospitales)
+    print(
+                f"\nSe ha ingresado al paciente {paciente.nombre}, {paciente.edad} años, que acudió por: {paciente.enfermedad}; y será atendido por {paciente.medico_asignado}"
+            )
 
 
 def mostrar_resumen(hospital_actual: Hospital):
