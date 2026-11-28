@@ -94,13 +94,6 @@ class Hospital:
                 return nombre
 
 
-    def extraer_pacientes_de_lista_pacientes(self):
-        lista_de_pacientes = []
-        for esc in self.lista_pacientes:
-            if isinstance(esc, Paciente):
-                lista_de_pacientes.append(esc)
-        return lista_de_pacientes
-
     def mostrar_medico_ordenados_por_especialidad(self):
         lista_medicos = self.extraer_medicos_de_lista_pacientes()
         if not lista_medicos:
