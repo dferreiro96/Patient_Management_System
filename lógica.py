@@ -66,6 +66,7 @@ def contratar_medico(lista_de_hospitales, hospital_actual: Hospital):
     medico1 = Medico(nombre_del_medico, edad, especialidad)
     hospital_actual.añadir_medico(medico1)
     guardar_datos(lista_de_hospitales)
+    print(f"\nSe ha contratado al {medico1}")
 
 
 def ingresar_paciente(hospital_actual: Hospital, lista_de_hospitales):

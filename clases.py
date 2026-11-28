@@ -63,7 +63,7 @@ class Hospital:
 
     def añadir_medico(self, nuevo_medico):
         self.lista_personas.append(nuevo_medico)
-        print(f"\nSe ha contratado al {nuevo_medico}")
+        
 
     def añadir_paciente(self, nuevo_paciente):
         self.lista_personas.append(nuevo_paciente)
