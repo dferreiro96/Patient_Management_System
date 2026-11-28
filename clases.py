@@ -116,10 +116,6 @@ class Hospital:
                  )
             print(f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}")
 
-    def lista_de_pacientes(self):
-        print("\n_____RESUMEN DE PACIENTES______")
-        print(f"\nHOSPITAL {self.nombre}\n")
-        self.mostrar_pacientes_ordenados_por_nombre()
 
     def mostrar_resumen(self):
         print("\n_____RESUMEN______")
