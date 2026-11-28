@@ -23,7 +23,9 @@ class Buzo(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad):
         super().__init__(grado_militar, nombre, sexo, edad, entidad)
 
-
+class Piloto(Paciente):
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad):
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)
 
 class Hospital:
     def __init__(self, nombre):
