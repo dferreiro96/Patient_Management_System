@@ -55,51 +55,51 @@ class Hospital:
     def __init__(self, nombre):
 
         self.nombre = nombre
-        self.lista_personas = []
+        self.lista_pacientes = []
 
     def validar_medico(self):
         while True:
             nombre = validar_nombre("\nIntroduzca el nombre del médico: ")
-            if any(m.nombre == nombre for m in self.lista_personas):
+            if any(m.nombre == nombre for m in self.lista_pacientes):
                 print("\nYa registrado previamente")
             else:
                 return nombre
 
     def añadir_medico(self, nuevo_medico):
-        self.lista_personas.append(nuevo_medico)
+        self.lista_pacientes.append(nuevo_medico)
         
 
     def añadir_paciente(self, nuevo_paciente):
-        self.lista_personas.append(nuevo_paciente)
+        self.lista_pacientes.append(nuevo_paciente)
         
 
     def validar_paciente(self):
         while True:
             nombre = validar_nombre("\nIntroduzca el nombre del paciente: ")
-            if any(m.nombre == nombre for m in self.lista_personas):
+            if any(m.nombre == nombre for m in self.lista_pacientes):
                 print("\nYa registrado previamente")
             else:
                 return nombre
 
-    def extraer_medicos_de_lista_personas(self):
-        if not self.lista_personas:
+    def extraer_medicos_de_lista_pacientes(self):
+        if not self.lista_pacientes:
             return []
         else:
             lista_de_medicos = []
-            for esc in self.lista_personas:
+            for esc in self.lista_pacientes:
                 if isinstance(esc, Medico):
                     lista_de_medicos.append(esc)
             return lista_de_medicos
 
-    def extraer_pacientes_de_lista_personas(self):
+    def extraer_pacientes_de_lista_pacientes(self):
         lista_de_pacientes = []
-        for esc in self.lista_personas:
+        for esc in self.lista_pacientes:
             if isinstance(esc, Paciente):
                 lista_de_pacientes.append(esc)
         return lista_de_pacientes
 
     def mostrar_medico_ordenados_por_especialidad(self):
-        lista_medicos = self.extraer_medicos_de_lista_personas()
+        lista_medicos = self.extraer_medicos_de_lista_pacientes()
         if not lista_medicos:
             print("\nNo se han contratado médicos todavía\n")
         else:
@@ -114,7 +114,7 @@ class Hospital:
         self.mostrar_medico_ordenados_por_especialidad()
 
     def mostrar_pacientes_ordenados_por_nombre(self):
-        lista_pacientes = self.extraer_pacientes_de_lista_personas()
+        lista_pacientes = self.extraer_pacientes_de_lista_pacientes()
         if not lista_pacientes:
             print("\nNo se han ingresado pacientes todavía\n")
         else:
