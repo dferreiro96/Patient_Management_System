@@ -40,4 +40,16 @@ def menu_seleccionar_tipo_de_tropas():
     print("\n1. Tropas terrestres.")
     print("2. Marina.")
     print("3. Salir")
-    
+
+def menu_grados_terrestres():
+    print("\n____Seleccionar grado____")
+    print("1. Cor.")
+    print("2. Tte Cor.")
+    print("3. May.")
+    print("4. Cap.")
+    print("5. 1er Tte.")
+    print("6. Tte.")
+    print("7. Sub Tte.")
+    print("8. SO.")
+    print("9. Comb.")
+    print("10. Sold.")    
