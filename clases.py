@@ -61,13 +61,13 @@ class Medico:
     def __str__(self):
         return f"Dr(a): {self.grado_militar} {self.nombre}, {self.especialidad}"
     
-  
 
 class Hospital:
     def __init__(self, nombre):
 
         self.nombre = nombre
         self.lista_pacientes = []
+        self.lista_medicos = []
 
     def validar_medico(self):
         while True:
