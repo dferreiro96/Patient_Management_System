@@ -50,7 +50,11 @@ class Tma(Paciente):
         
 class Nav(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)        
+        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)    
+         
+class Asp(Paciente):
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
+            super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)    
         
 class Medico:
     def __init__(self, grado_militar, nombre, especialidad):
