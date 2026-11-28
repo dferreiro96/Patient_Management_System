@@ -35,5 +35,13 @@ def pedir_edad(mensaje):
 
 
 def pedir_texto(mensaje):
-    nombre = input(mensaje).title().strip()
+    nombre = input(mensaje).strip()
     return nombre
+
+def pedir_sexo():
+    while True:
+        sexo = input("Introduzca el sexo (F/M): ") .strip() .title()
+        if sexo not in ("M", "F"):
+            print("Introduzca 'F' para femenino o 'M' para masculino según corresponda")
+            continue
+        return sexo

@@ -31,25 +31,10 @@ def contratar_medico(lista_de_hospitales, hospital_actual: Hospital):
 
 
 def ingresar_paciente(hospital_actual: Hospital, lista_de_hospitales):
-    nombre_del_paciente = hospital_actual.validar_paciente()
+    grado = pedir_texto("Grado militar: ")
+    nombre = hospital_actual.validar_paciente()
+    sexo = 
     edad = pedir_edad(f"Introducir edad de {nombre_del_paciente}: ")
-    enfermedad = pedir_texto(
-        f"Introduzca el motivo de consulta de {nombre_del_paciente}: "
-    )
-    print(f"\nSeleccione un médico para asignarle al paciente {nombre_del_paciente}")
-    hospital_actual.lista_de_medicos()  # imprime lista de medicos ordenados por especialidad
-    lista_de_medicos = hospital_actual.extraer_medicos_de_lista_personas()
-    lista_de_medicos.sort(key=lambda x: x.especialidad)
-    if not lista_de_medicos:
-        return
-    opcion = escoer_opcion(
-        "\nOpción: ",
-        range(1, len(lista_de_medicos) + 1),
-    )
-    medico_asignado = lista_de_medicos[opcion - 1]
-    print(
-        f"\nHa seleccionado al médico {medico_asignado.nombre}, {medico_asignado.especialidad} para atender al paciente {nombre_del_paciente}."
-    )
     paciente = Paciente(
         nombre_del_paciente,
         edad,
