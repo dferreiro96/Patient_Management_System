@@ -20,19 +20,6 @@ def mostrar_relacion_de_medicos(hospital_actual: Hospital):
         return hospital_actual.lista_medicos
 
 
-def case2_if_lista_de_hospitales(lista_de_hospitales):
-    menu_hospitales(lista_de_hospitales)
-    opcion2 = escoer_opcion("\nOpción: ", range(1, len(lista_de_hospitales) + 2))
-    if opcion2 == len(lista_de_hospitales) + 1:
-        print("\nVolviendo al menú principal")
-        time.sleep(1)
-        return
-    else:
-        hospital_actual: Hospital = lista_de_hospitales[opcion2 - 1]
-        print(f"\nBienvenidos al hospital {hospital_actual.nombre}")
-        return hospital_actual
-
-
 def contratar_medico(lista_de_hospitales, hospital_actual: Hospital):
     nombre_del_medico = hospital_actual.validar_medico()
     edad = pedir_edad("Edad: ")
