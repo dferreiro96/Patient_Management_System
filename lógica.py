@@ -30,9 +30,9 @@ def contratar_medico(lista_de_hospitales, hospital_actual: Hospital):
     print(f"\nSe ha contratado al {medico1}")
 
 
-def ingresar_paciente(hospital_actual: Hospital, lista_de_hospitales):
+def ingresar_paciente(centro):
     grado = pedir_texto("Grado militar: ")
-    nombre = hospital_actual.validar_paciente()
+    nombre = centro.validar_paciente()
     sexo = pedir_sexo()
     edad = pedir_edad(f"Introducir edad de {nombre}: ")
     entidad = pedir_texto("Entidad: ")
@@ -42,8 +42,8 @@ def ingresar_paciente(hospital_actual: Hospital, lista_de_hospitales):
         edad,
         entidad
     )
-    hospital_actual.añadir_paciente(paciente)
-    guardar_datos(lista_de_hospitales)
+    centro.añadir_paciente(paciente)
+    guardar_datos()
     print(
                 f"\nSe ha añadido a {paciente.nombre}, {paciente.edad} años, sexo {paciente.sexo}, entidad: {paciente.entidad}"
             )

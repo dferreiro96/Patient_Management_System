@@ -15,7 +15,7 @@ from clases import Hospital
 def main():
     programa = True
     print("\nSistema de gestión de pacientes")
-    centro = Hospital(CEMAS)
+    centro = Hospital()
     try:
         while programa:
             menu_inicial()
