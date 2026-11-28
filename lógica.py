@@ -3,7 +3,7 @@ import time
 from clases import *
 from menus import menu_hospitales
 from persistencia import guardar_datos
-from utilidades import *
+from utilidades import pedir_sexo, pedir_texto, pedir_edad
 
 
 def validar_especialidad_medica(nombre_del_medico):
@@ -33,18 +33,19 @@ def contratar_medico(lista_de_hospitales, hospital_actual: Hospital):
 def ingresar_paciente(hospital_actual: Hospital, lista_de_hospitales):
     grado = pedir_texto("Grado militar: ")
     nombre = hospital_actual.validar_paciente()
-    sexo = 
-    edad = pedir_edad(f"Introducir edad de {nombre_del_paciente}: ")
-    paciente = Paciente(
-        nombre_del_paciente,
+    sexo = pedir_sexo()
+    edad = pedir_edad(f"Introducir edad de {nombre}: ")
+    entidad = pedir_texto("Entidad: ")
+    paciente = Paciente(grado,
+        nombre,
+        sexo,
         edad,
-        enfermedad,
-        medico_asignado,
+        entidad
     )
     hospital_actual.añadir_paciente(paciente)
     guardar_datos(lista_de_hospitales)
     print(
-                f"\nSe ha ingresado al paciente {paciente.nombre}, {paciente.edad} años, que acudió por: {paciente.enfermedad}; y será atendido por {paciente.medico_asignado}"
+                f"\nSe ha añadido a {paciente.nombre}, {paciente.edad} años, sexo {paciente.sexo}, entidad: {paciente.entidad}"
             )
 
 
