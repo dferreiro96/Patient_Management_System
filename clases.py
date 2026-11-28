@@ -2,13 +2,13 @@ from utilidades import validar_nombre
 
 
 class Paciente:
-    def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad):
         self.grado_militar = grado_militar
         self.nombre = nombre
         self.edad = edad
         self.sexo = sexo
         self.entidad = entidad
-        self.historia = historia
+
 
     def devolver_tipo(self):
         tipo = self.__class__.__name__
@@ -22,39 +22,39 @@ class Paciente:
 
 class Buzo(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)
 
 class Piloto(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)
         
 class Nc(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)
         
 class Pb(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)
 
 class Pgm(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)
 
 class Pdron(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)
         
 class Tma(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)        
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)        
         
 class Nav(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)    
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)    
          
 class Asp(Paciente):
-    def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-            super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)    
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad):
+            super().__init__(grado_militar, nombre, sexo, edad, entidad)    
         
 class Medico:
     def __init__(self, grado_militar, nombre, especialidad):
