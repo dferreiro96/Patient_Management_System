@@ -51,6 +51,18 @@ class Nav(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad):
         super().__init__(grado_militar, nombre, sexo, edad, entidad)        
         
+class Medico:
+    def __init__(self, grado_militar, nombre, especialidad):
+        
+        self.grado_militar = grado_militar
+        self.nombre = nombre
+        self.especialidad = especialidad
+
+    def __str__(self):
+        return f"Dr(a): {self.grado_militar} {self.nombre}, {self.especialidad}"
+    
+  
+
 class Hospital:
     def __init__(self, nombre):
 
