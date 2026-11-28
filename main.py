@@ -2,8 +2,7 @@
 from lógica import (
     case1_menu_inicial,
     case2,
-    case2_if_lista_de_hospitales,
-    case3_mostrar_relacion_de_medicos,
+    mostrar_relacion_de_medicos,
     contratar_medico,
     mostrar_relacion_de_pacientes,
     mostrar_resumen,
