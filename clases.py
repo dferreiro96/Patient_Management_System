@@ -18,29 +18,6 @@ class Paciente:
 
 
 
-
-
-class Paciente(Persona):
-    def __init__(self, nombre, edad, enfermedad, medico_asignado):
-        super().__init__(nombre, edad)
-        self.enfermedad = enfermedad
-        self.medico_asignado = medico_asignado
-
-    def __str__(self):
-        return f"{self.nombre}"
-
-    def asignar_medico(self, medico):
-        self.medico_asignado = medico
-
-    def mostrar_info(self):
-        if self.medico_asignado:
-            print(
-                f"\nPaciente: {self.nombre}, {self.edad} años. Afección: {self.enfermedad} - Médico asignado: {self.medico_asignado}"
-            )
-        else:
-            print(f"\nPaciente: {self.nombre} - No tiene médico asignado")
-
-
 class Hospital:
     def __init__(self, nombre):
 
