@@ -21,7 +21,7 @@ def main():
     try:
         while programa:
             menu_inicial()
-            opcion1 = escoer_opcion("\nOpción: ", [1, 2, 3, 4])
+            opcion1 = escoer_opcion("\nOpción: ", [1, 2, 3, 4, 5])
             match opcion1:
                 case 1:
                     case1_menu_inicial(lista_de_hospitales)

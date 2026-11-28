@@ -12,9 +12,9 @@ def menu_inicial():
     print("\n____MENU____")
     print("1. Añadir paciente.")
     print("2. Buscar paciente.")
-    print("2. Mostrar pacientes.")
-    print("3. Exportar datos.")
-    print("4. Salir")
+    print("3. Mostrar pacientes.")
+    print("4. Exportar datos.")
+    print("5. Salir")
 
 
 def menu():
