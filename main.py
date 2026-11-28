@@ -25,10 +25,11 @@ def main():
                 case 1:
                     ingresar_paciente(centro)
                 case 2:
-                    if lista_de_hospitales:
-                        hospital_actual = case2_if_lista_de_hospitales(
-                            lista_de_hospitales
+                    if centro.lista_pacientes:
+                        centro.mostrar_pacientes_ordenados_por_nombre(
                         )
+                    else:
+                        print("No se han introducido datos")
                         while True:
                             menu()
                             opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
