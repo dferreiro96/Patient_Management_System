@@ -15,6 +15,9 @@ class Paciente:
     
     def mostrar_info(self):
         return self.nombre
+    
+    def __str__(self):
+        return f"Paciente: {self.grado_militar} {self.nombre}, {self.sexo}, {self.edad}, {self.entidad}"
 
 
 
