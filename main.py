@@ -2,21 +2,20 @@
 from lógica import (
     case1_menu_inicial,
     case2,
-    mostrar_relacion_de_medicos,
     contratar_medico,
+    mostrar_relacion_de_medicos,
     mostrar_relacion_de_pacientes,
     mostrar_resumen,
 )
 from menus import menu, menu_inicial
 from persistencia import descargar_datos, exportar_datos, guardar_datos
 from utilidades import escoger_opcion
-
+from clases import Hospital
 
 def main():
     programa = True
-
     print("\nSistema de gestión de pacientes")
-    lista_de_hospitales = descargar_datos()
+    centro = Hospital(CEMAS)
     try:
         while programa:
             menu_inicial()

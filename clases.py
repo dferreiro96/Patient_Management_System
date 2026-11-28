@@ -63,9 +63,9 @@ class Medico:
     
 
 class Hospital:
-    def __init__(self, CEMAS):
+    def __init__(self):
 
-        self.nombre = CEMAS
+        self.nombre = "CEMAS"
         self.lista_pacientes = []
         self.lista_medicos = []
 
