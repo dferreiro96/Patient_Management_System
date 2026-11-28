@@ -3,7 +3,7 @@ import time
 from clases import *
 from menus import menu_hospitales
 from persistencia import guardar_datos
-from utilidades import pedir_sexo, pedir_texto, pedir_edad
+from utilidades import pedir_sexo, pedir_texto, pedir_edad, escoger_opcion
 
 
 def validar_especialidad_medica(nombre_del_medico):
@@ -49,6 +49,14 @@ def ingresar_paciente(centro):
             )
 
 
+def gestion_agregar_paciente():
+    menu_agregar_paciente()
+    opcion = escoger_opcion("Opción: ", [1,2])
+    if opcion == 1:
+        
+    
+    
+    
 def mostrar_resumen(hospital_actual: Hospital):
     if len(hospital_actual.lista_personas) > 0:
         hospital_actual.mostrar_resumen()
