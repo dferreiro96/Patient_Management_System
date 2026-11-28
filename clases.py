@@ -19,6 +19,10 @@ class Paciente:
     def __str__(self):
         return f"Paciente: {self.grado_militar} {self.nombre}, {self.sexo}, {self.edad}, {self.entidad}"
 
+class Buzo(Paciente):
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad):
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)
+
 
 
 class Hospital:
