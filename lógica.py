@@ -12,25 +12,6 @@ def validar_especialidad_medica(nombre_del_medico):
 
 
 
-
-def introducir_nombre_hospital(lista, mensaje):
-    while True:
-        nombre = pedir_texto(mensaje)
-        if nombre in ("S", "s"):
-            return nombre, False
-        tiene_numeros = any(c.isdigit() for c in nombre)
-        if len(nombre) < 3 or tiene_numeros:
-            print(
-                "\nEl elemento introducido debe ser mayor a 3 caracteres, y contener únicamente letras."
-            )
-            continue
-        if any(hospital.nombre == nombre for hospital in lista):
-            print("\nYa registrado previamente")
-            continue
-        else:
-            return nombre, True
-
-
 def case1(nombre_del_hospital, lista_de_hospitales):
     objeto_hospital = Hospital(nombre_del_hospital)
     lista_de_hospitales.append(objeto_hospital)
