@@ -6,7 +6,7 @@ from lógica import (
     mostrar_relacion_de_medicos,
     mostrar_relacion_de_pacientes,
     mostrar_resumen,
-    ingresar_paciente
+    gestionar_ingresar_paciente
 )
 from menus import menu, menu_inicial
 from persistencia import descargar_datos, exportar_datos, guardar_datos
@@ -23,7 +23,7 @@ def main():
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
             match opcion:
                 case 1:
-                    ingresar_paciente(centro)
+                    gestionar_ingresar_paciente(centro)
                 case 2:
                     if centro.lista_pacientes:
                         centro.mostrar_pacientes_ordenados_por_nombre(

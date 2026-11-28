@@ -37,26 +37,19 @@ def datos_generales_del_paciente(centro):
     entidad = pedir_texto("Entidad: ")
     return grado, nombre, sexo,edad, entidad
     
-def ingresar_paciente(centro):
-   
-    paciente = Asp(grado,
-        nombre,
-        sexo,
-        edad,
-        entidad
-    )
-    centro.añadir_paciente(paciente)
-    guardar_datos()
-    print(
-                f"\nSe ha añadido a {paciente.nombre}, {paciente.edad} años, sexo {paciente.sexo}, entidad: {paciente.entidad}"
+def gestionar_ingresar_paciente(centro: Hospital):
+    menu_agregar_paciente()
+    opcion = escoger_opcion("Opción: ", [1, 2, 3])
+    if opcion == 1:
+        grado, nombre, sexo,edad, entidad = datos_generales_del_paciente(centro)
+        aspirante = Asp(grado, nombre, sexo, edad, entidad )
+        centro.añadir_paciente(aspirante)
+        guardar_datos()
+        print(
+                f"\nSe ha añadido al paciente: {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
             )
 
 
-def gestion_agregar_paciente():
-    menu_agregar_paciente()
-    opcion = escoger_opcion("Opción: ", [1,2, 3])
-    if opcion == 1:
-        
     
     
     
