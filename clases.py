@@ -99,10 +99,6 @@ class Hospital:
                 print(f"{i}. Nombre: {med.nombre} --- Especialidad: {med.especialidad}")
             print(f"\nTotal de médicos: {len(self.lista_medicos)}")
 
-    def lista_de_medicos(self):
-        print("\n_____RESUMEN DE MÉDICOS______")
-        print(f"\nHOSPITAL {self.nombre}\n")
-        self.mostrar_medico_ordenados_por_especialidad()
 
     def mostrar_pacientes_ordenados_por_nombre(self):
         lista_pacientes = self.extraer_pacientes_de_lista_pacientes()
