@@ -1,10 +1,13 @@
 from utilidades import validar_nombre
 
 
-class Persona:
-    def __init__(self, nombre, edad):
+class Paciente:
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad):
+        self.grado_militar = grado_militar
         self.nombre = nombre
         self.edad = edad
+        self.sexo = sexo
+        self.entidad = entidad
 
     def devolver_tipo(self):
         tipo = self.__class__.__name__
