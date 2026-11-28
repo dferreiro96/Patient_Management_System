@@ -27,13 +27,18 @@ class Piloto(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad):
         super().__init__(grado_militar, nombre, sexo, edad, entidad)
         
-class NC(Paciente):
+class Nc(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad):
         super().__init__(grado_militar, nombre, sexo, edad, entidad)
         
-class PB(Paciente):
+class Pb(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad):
         super().__init__(grado_militar, nombre, sexo, edad, entidad)
+
+class Pgm(Paciente):
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad):
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)
+
 
 class Hospital:
     def __init__(self, nombre):
