@@ -5,7 +5,7 @@ from menus import (
     menu_agregar_paciente,
     menu_seleccionar_tipo_de_tropas,
     menu_grados_armada,
-    menu_grados_terrestres, menu_escoger_sexo
+    menu_grados_terrestres, menu_escoger_sexo, menu_tipo_de_paciente
 )
 from persistencia import guardar_datos
 from utilidades import pedir_sexo, pedir_texto, pedir_edad, escoger_opcion, pedir_historia_clinica
@@ -113,7 +113,26 @@ def gestionar_ingresar_paciente(centro: Hospital):
     elif opcion == 2:
         grado, nombre, sexo, edad, entidad = datos_generales_del_paciente(centro) # type: ignore
         historia = pedir_historia_clinica(centro)
-        tipo_paciente = 
+        menu_tipo_de_paciente()
+        opcion = escoger_opcion("\nOpción: ", [1,2,3,4,5,6,7,8])
+        if opcion == 1:
+            paciente = "Buzo"
+            return paciente
+        elif opcion == 2:
+            paciente = "Piloto"
+            return paciente
+        elif opcion == 3:
+            paciente = "N/C"
+            return paciente
+        elif opcion == 4:
+            paciente = "TMA"
+            return paciente
+        elif opcion == 5:
+            paciente = "Nav."
+            return paciente
+        elif opcion == 2:
+            paciente = "Piloto"
+            return paciente        
         anual = Asp(grado, nombre, sexo, edad, entidad)
         centro.añadir_paciente(aspirante)
         #guardar_datos()
