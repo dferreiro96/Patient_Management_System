@@ -76,14 +76,14 @@ def menu_escoger_sexo():
   
 def menu_tipo_de_paciente():
     print("\n____Seleccionar especialidad____")
-    print("1. Piloto de caza.")
-    print("2. Piloto de helicóptero.")
-    print("3. Piloto de transporte.")
+    print("1. PC.")
+    print("2. PH.")
+    print("3. PT.")
     print("4. Buzo.")
     print("5. N/C")
     print("6. TMA")
     print("7. Nav.")
-    print("8. P. DRON")
+    print("8. P.DRON")
     print("9. P/B.")
     print("10. PGM")
     
