@@ -6,7 +6,7 @@ from lógica import (
     gestionar_busqueda_de_pacientes,
     gestionar_ingresar_paciente,
     mostrar_relacion_de_pacientes,
-    mostrar_resumen,
+    mostrar_resumen, gestionar_mostrar_pacientes
 )
 from menus import menu, menu_inicial
 from persistencia import exportar_datos, guardar_datos
@@ -28,7 +28,7 @@ def main():
                     gestionar_busqueda_de_pacientes(centro)
                     
                 case 3:
-                    gestionar_mostrar_pacientes()
+                    gestionar_mostrar_pacientes(centro)
                     if centro.lista_pacientes:
                         centro.mostrar_pacientes_ordenados_por_nombre(
                         )
