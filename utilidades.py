@@ -51,3 +51,4 @@ def pedir_sexo():
 
 def pedir_nombre():
     return input("\nNombre del contacto: ").title().strip()
+

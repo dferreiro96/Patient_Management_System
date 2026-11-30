@@ -166,14 +166,24 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
         menu_busqueda_de_pacientes()
         opcion = escoger_opcion("\nOpción: ", [1,2,3])
         if opcion == 1:
-            opcion_1_busqueda_de_contactos_por_nombre(centro)
+            busqueda_de_pacientes_por_nombre(centro)
         elif opcion == 2:
             buscar_contacto_por_numero(centro)
         elif opcion == 3:
             opcion_3_busqueda_de_contactos_por_etiquetas(centro)
         else:
             return
-    
+
+def buscar_paciente_por_historia_clinica(centro: Hospital):
+    historia_clinica = pedir_telefono()
+    paciente_buscado = mi_agenda.buscar_paciente_por_historia_clinica(historia_clinica)
+    if paciente_buscado:
+        print(paciente_buscado)
+    else:
+        print("\npaciente no existe")
+
+
+   
 def busqueda_de_pacientes_por_nombre(centro: Hospital):
     nombre = pedir_nombre()
     paciente = centro.comprobar_si_un_paciente_existe(nombre)
