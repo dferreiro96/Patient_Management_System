@@ -9,8 +9,10 @@ def guardar_datos(centro: Hospital):
     with open("Datos_hospital.json", "w", encoding="utf-8") as archivo:
         json.dump(datos, archivo, ensure_ascii=False, indent=4)
 
-def convertir_a_diccionario(lista_de_hospitales: list):
+def convertir_a_diccionario(centro: Hospital):
     datos_para_json = []
+    lista_unificada = []
+    lista_unificada.extend([centro.lista_pacientes, centro.lista_medicos])
     for hospital in lista_de_hospitales:
         diccionario_hospital = {"Nombre": hospital.nombre, "Personas": []}
         for persona in hospital.lista_personas:

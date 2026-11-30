@@ -1,20 +1,38 @@
 
 
-from clases import Hospital, Asp, PH, PT, PC, P_DRON, PB, PGM, Buzo, Nav, NC, TMA, Medico
+from clases import (
+    NC,
+    P_DRON,
+    PB,
+    PC,
+    PGM,
+    PH,
+    PT,
+    TMA,
+    Asp,
+    Buzo,
+    Hospital,
+    Medico,
+    Nav,
+)
 from menus import (
     menu_agregar_paciente,
+    menu_busqueda_de_pacientes,
     menu_escoger_sexo,
     menu_grados_armada,
     menu_grados_terrestres,
+    menu_mostrar_especialistas,
+    menu_mostrar_pacientes,
     menu_seleccionar_tipo_de_tropas,
-    menu_tipo_de_paciente, menu_busqueda_de_pacientes, menu_mostrar_pacientes, menu_mostrar_especialistas
+    menu_tipo_de_paciente,
 )
-from persistencia import guardar_datos
 from utilidades import (
     escoger_opcion,
     pedir_edad,
+    pedir_nombre,
+    pedir_numero_historia_clinica,
     pedir_texto,
-    validar_nombre, pedir_nombre, pedir_numero_historia_clinica
+    validar_nombre,
 )
 
 
