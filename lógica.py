@@ -225,26 +225,8 @@ def busqueda_de_pacientes_por_nombre(centro: Hospital):
         print("\nEl paciente no existe")
         
 def mostrar_resumen(centro: Hospital):
-    if len(centro.lista_pacientes) > 0:
+    if len(centro.lista_pacientes) > 0 or len(centro.lista_medicos) > 0:
         centro.mostrar_resumen()
     else:
         print("\nNo se ha guardado ningún dato todavía")
 
-
-
-def mostrar_relacion_de_pacientes(hospital_actual: Hospital):
-    lista_de_pacientes = hospital_actual.extraer_pacientes_de_lista_personas()
-    if len(lista_de_pacientes) > 0:
-        hospital_actual.lista_de_pacientes()
-    else:
-        print("\nNo se ha internado ningún paciente aún")
-
-
-def case1_menu_inicial(lista_de_hospitales: list[Hospital]):
-    nombre_del_hospital, bandera = introducir_nombre_hospital(
-        lista_de_hospitales,
-        "\nAñadir institución hospitalaria o presione 'S' para salir: ",
-    )
-    if bandera:
-        case1(nombre_del_hospital, lista_de_hospitales)
-        guardar_datos(lista_de_hospitales)
