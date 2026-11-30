@@ -1,13 +1,14 @@
 
 from clases import Hospital
 from lógica import (
-    case2,
+    gestionar_añadir_especialista,
     gestionar_busqueda_de_pacientes,
     gestionar_ingresar_paciente,
-    mostrar_relacion_de_pacientes,
-    mostrar_resumen, gestionar_mostrar_pacientes, gestionar_añadir_especialista, gestionar_mostrar_especialistas
+    gestionar_mostrar_especialistas,
+    gestionar_mostrar_pacientes,
+    mostrar_resumen,
 )
-from menus import menu, menu_inicial
+from menus import menu_inicial
 from persistencia import exportar_datos, guardar_datos
 from utilidades import escoger_opcion
 
@@ -33,13 +34,11 @@ def main():
                     gestionar_mostrar_especialistas(centro)
                 case 6:                 
                     mostrar_resumen(centro)
-                    case 6:
-                        break
-                    case 7:
-                        programa = False
-                        break
-                   # else:
-                        print("\nNo se ha añadido ningún centro médico. Añada uno primero.")
+                case 7:
+                    #exportar_datos
+                    pass
+                case 8:
+                    break
                 case 3:
                     try:
                         if lista_de_hospitales:
