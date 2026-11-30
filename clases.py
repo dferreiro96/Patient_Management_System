@@ -79,14 +79,13 @@ class Asp(Paciente):
 
         
 class Medico:
-    def __init__(self, grado_militar, nombre, especialidad):
+    def __init__(self, nombre, especialidad):
         
-        self.grado_militar = grado_militar
         self.nombre = nombre
         self.especialidad = especialidad
 
     def __str__(self):
-        return f"Dr(a): {self.grado_militar} {self.nombre}, {self.especialidad}"
+        return f"Dr(a): {self.nombre}, {self.especialidad}"
     
 
 class Hospital:
@@ -99,7 +98,7 @@ class Hospital:
     def validar_medico(self):
         while True:
             nombre = validar_nombre("\nIntroduzca el nombre del médico: ")
-            if any(m.nombre == nombre for m in self.lista_pacientes):
+            if any(m.nombre == nombre for m in self.lista_medicos):
                 return None
             else:
                 return nombre

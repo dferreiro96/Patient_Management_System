@@ -1,6 +1,6 @@
 
 
-from clases import Hospital, Asp, PH, PT, PC, P_DRON, PB, PGM, Buzo, Nav, NC, TMA
+from clases import Hospital, Asp, PH, PT, PC, P_DRON, PB, PGM, Buzo, Nav, NC, TMA, Medico
 from menus import (
     menu_agregar_paciente,
     menu_escoger_sexo,
@@ -37,6 +37,17 @@ def validar_especialidad_medica(nombre_del_medico):
     especialidad = validar_nombre(f"Introducir especialidad de {nombre_del_medico}: ")
     return especialidad
 
+def gestionar_añadir_especialista(centro: Hospital):
+    nombre_del_medico = centro.validar_medico()
+    especialidad = validar_especialidad_medica(nombre_del_medico)
+    medico = Medico(nombre_del_medico, especialidad)
+    centro.añadir_medico(medico1)
+    guardar_datos(lista_de_hospitales)
+    print(f"\nSe ha contratado al {medico1}")
+ 
+
+
+
 
 def mostrar_relacion_de_medicos(hospital_actual: Hospital):
     lista_de_medicos = hospital_actual.lista_medicos
@@ -46,15 +57,6 @@ def mostrar_relacion_de_medicos(hospital_actual: Hospital):
     else:
         return hospital_actual.lista_medicos
 
-
-def contratar_medico(lista_de_hospitales, hospital_actual: Hospital):
-    nombre_del_medico = hospital_actual.validar_medico()
-    edad = pedir_edad("Edad: ")
-    especialidad = validar_especialidad_medica(nombre_del_medico)
-    medico1 = Medico(nombre_del_medico, edad, especialidad)
-    hospital_actual.añadir_medico(medico1)
-    guardar_datos(lista_de_hospitales)
-    print(f"\nSe ha contratado al {medico1}")
 
 
 def datos_generales_del_paciente(nombre):

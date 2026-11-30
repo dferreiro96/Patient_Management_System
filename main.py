@@ -20,13 +20,12 @@ def main():
     try:
         while programa:
             menu_inicial()
-            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
+            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
             match opcion:
                 case 1:
                     gestionar_ingresar_paciente(centro)
                 case 2:
                     gestionar_busqueda_de_pacientes(centro)
-                    
                 case 3:
                     gestionar_mostrar_pacientes(centro)
                     if centro.lista_pacientes:
@@ -34,28 +33,25 @@ def main():
                         )
                     else:
                         print("No se han introducido datos")
-                        while True:
-                            menu()
-                            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
-                            if hospital_actual:
-                                match opcion:
-                                    case 1:
-                                        contratar_medico(
-                                            lista_de_hospitales, hospital_actual
-                                        )
-                                    case 2:
-                                        case2(hospital_actual, lista_de_hospitales)
-                                    case 3:
-                                        case3_mostrar_relacion_de_medicos(hospital_actual)
-                                    case 4:
-                                        mostrar_relacion_de_pacientes(hospital_actual)
-                                    case 5:
-                                        mostrar_resumen(hospital_actual)
-                                    case 6:
-                                        break
-                                    case 7:
-                                        programa = False
-                                        break
+                case 4:
+                    gestionar_añadir_especialista(centro)
+                    case 1:
+                        contratar_medico(
+                            lista_de_hospitales, hospital_actual
+                        )
+                    case 2:
+                        case2(hospital_actual, lista_de_hospitales)
+                    case 3:
+                        case3_mostrar_relacion_de_medicos(hospital_actual)
+                    case 4:
+                        mostrar_relacion_de_pacientes(hospital_actual)
+                    case 5:
+                        mostrar_resumen(hospital_actual)
+                    case 6:
+                        break
+                    case 7:
+                        programa = False
+                        break
                    # else:
                         print("\nNo se ha añadido ningún centro médico. Añada uno primero.")
                 case 3:

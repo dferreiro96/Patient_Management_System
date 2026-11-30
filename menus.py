@@ -13,7 +13,7 @@ def menu_inicial():
     print("1. Añadir paciente.")
     print("2. Buscar paciente.")
     print("3. Mostrar pacientes.")
-    print("4. Añadir paciente.")
+    print("4. Añadir especialista.")
     print("5. Mostrar especialistas.")
     print("6. Mostrar resumen.")
     print("7. Exportar datos.")
