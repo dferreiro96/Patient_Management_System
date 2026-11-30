@@ -52,3 +52,15 @@ def pedir_sexo():
 def pedir_nombre():
     return input("\nNombre del contacto: ").title().strip()
 
+def pedir_historia_clinica():
+    while True:
+        try:
+            historia = int(input("\nIntroduzca el número de historia clínica a buscar: "))
+        except ValueError:
+            print("\nNo válido. Introduzca un número entre 1 y 100000")
+            continue
+        if historia < 0 or historia > 100000:
+            print("\nNo válido. Introduzca un número entre 1 y 100000")
+            continue
+        return historia
+        
