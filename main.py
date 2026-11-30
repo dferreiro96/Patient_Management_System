@@ -27,7 +27,8 @@ def main():
                 case 2:
                     gestionar_busqueda_de_pacientes(centro)
                     
-                case 9:
+                case 3:
+                    gestionar_mostrar_pacientes()
                     if centro.lista_pacientes:
                         centro.mostrar_pacientes_ordenados_por_nombre(
                         )

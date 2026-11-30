@@ -89,7 +89,13 @@ def menu_tipo_de_paciente():
     
     
 def menu_busqueda_de_pacientes():
-    print("\n____Buscar contactos____\n")
+    print("\n____Buscar pacientes____\n")
     print("1. Buscar por nombre")
     print("2. Buscar por Historia clínica")
+    print("3. Salir")
+    
+def menu_mostrar_pacientes():
+    print("\n____Mostrar pacientes____\n")
+    print("1. Ordenados por nombre")
+    print("2. Ordenados por especialidad")
     print("3. Salir")

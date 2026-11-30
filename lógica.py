@@ -176,6 +176,13 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
             buscar_paciente_por_historia_clinica(centro)
         else:
             return
+        
+        
+def gestionar_mostrar_pacientes(centro):
+    
+    
+
+
 
 def buscar_paciente_por_historia_clinica(centro: Hospital):
     historia_clinica = pedir_numero_historia_clinica()
