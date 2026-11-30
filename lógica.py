@@ -178,14 +178,17 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
         
         
 def gestionar_mostrar_pacientes(centro: Hospital):
-    menu_mostrar_pacientes()
-    opcion = escoger_opcion("\nOpción: ", [1,2,3])
-    if opcion == 1:
-        centro.mostrar_pacientes_ordenados_por_nombre()  
-    elif opcion == 2:
-        centro.mostrar_pacientes_ordenados_por_especialidad()
+    if centro.lista_pacientes != []:
+        menu_mostrar_pacientes()
+        opcion = escoger_opcion("\nOpción: ", [1,2,3])
+        if opcion == 1:
+            centro.mostrar_pacientes_ordenados_por_nombre()  
+        elif opcion == 2:
+            centro.mostrar_pacientes_ordenados_por_especialidad()
+        else:
+            return
     else:
-        return
+        print("\nAún no se han añadido pacientes")
 
 
 def gestionar_mostrar_especialistas(centro: Hospital):
