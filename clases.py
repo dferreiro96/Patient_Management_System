@@ -134,7 +134,7 @@ class Hospital:
     def mostrar_medico_ordenados_por_especialidad(self):
             self.lista_medicos.sort(key=lambda x: x.especialidad)
             for i, med in enumerate(self.lista_medicos, start=1):
-                print(f"{i}. Nombre: {med.nombre} --- Especialidad: {med.especialidad}")
+                print(f"{i}. {med}")
             print(f"\nTotal de médicos: {len(self.lista_medicos)}")
 
 

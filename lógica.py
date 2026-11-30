@@ -7,7 +7,7 @@ from menus import (
     menu_grados_armada,
     menu_grados_terrestres,
     menu_seleccionar_tipo_de_tropas,
-    menu_tipo_de_paciente, menu_busqueda_de_pacientes, menu_mostrar_pacientes
+    menu_tipo_de_paciente, menu_busqueda_de_pacientes, menu_mostrar_pacientes, menu_mostrar_especialistas
 )
 from persistencia import guardar_datos
 from utilidades import (
@@ -182,6 +182,17 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
         
 def gestionar_mostrar_pacientes(centro: Hospital):
     menu_mostrar_pacientes()
+    opcion = escoger_opcion("\nOpción: ", [1,2,3])
+    if opcion == 1:
+        centro.mostrar_pacientes_ordenados_por_nombre()  
+    elif opcion == 2:
+        centro.mostrar_medico_ordenados_por_especialidad()
+    else:
+        return
+
+
+def gestionar_mostrar_especialistas(centro: Hospital):
+    menu_mostrar_especialistas()
     opcion = escoger_opcion("\nOpción: ", [1,2,3])
     if opcion == 1:
         centro.mostrar_pacientes_ordenados_por_nombre()  

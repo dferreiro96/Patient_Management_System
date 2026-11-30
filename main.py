@@ -34,6 +34,10 @@ def main():
                         print("No se han introducido datos")
                 case 4:
                     gestionar_añadir_especialista(centro)
+                case 5:
+                    gestionar_mostrar_especilistas
+                    
+                    
                     case 1:
                         contratar_medico(
                             lista_de_hospitales, hospital_actual
