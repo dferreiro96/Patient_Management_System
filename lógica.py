@@ -34,7 +34,7 @@ from utilidades import (
     pedir_texto,
     validar_nombre,
 )
-
+from persistencia import guardar_datos
 
 def pedir_historia_clinica(centro:Hospital):
     while True:
@@ -60,7 +60,7 @@ def gestionar_añadir_especialista(centro: Hospital):
     especialidad = validar_especialidad_medica(nombre_del_medico)
     medico = Medico(nombre_del_medico, especialidad)
     centro.añadir_medico(medico)
-    #guardar_datos(lista_de_hospitales)
+    guardar_datos(centro)
     print(f"\nSe ha contratado a {medico}")
  
 
@@ -145,7 +145,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
         grado, sexo, edad, entidad = datos_generales_del_paciente(nombre) # type: ignore
         aspirante = Asp(grado, nombre, sexo, edad, entidad)
         centro.añadir_paciente(aspirante)
-        #guardar_datos()
+        guardar_datos(centro)
         print(
             f"\nSe ha añadido al paciente: {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
         )
@@ -175,7 +175,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
         else:
             anual = PGM(grado, nombre, sexo, edad, entidad, historia)
         centro.añadir_paciente(anual)
-        #guardar_datos()
+        guardar_datos(centro)
         print(
             f"\nSe ha añadido al paciente: {anual.grado_militar} {anual.nombre}, {anual.edad} años, sexo {anual.sexo}, entidad: {anual.entidad}, historia clínica: {anual.historia}"
         )

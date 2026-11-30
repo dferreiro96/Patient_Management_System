@@ -1,7 +1,7 @@
 import csv
 import json
 
-from clases import Hospital, Medico, Paciente
+from clases import  NC, P_DRON,    PB,    PC,    PGM,    PH,    PT,    TMA,    Asp,    Buzo,    Hospital,    Medico,    Nav
 
 
 def guardar_datos(centro: Hospital):
@@ -66,70 +66,53 @@ def exportar_datos(lista_de_hospitales: list):
 
 def descargar_datos():
     try:
-        with open("Datos_hospital.json", "r", encoding="utf-8") as archivo:
+        with open("Datos_hospital.json", "r", encoding="utf-8-sig") as archivo:
+            lista_medicos = []
+            lista_pacientes = []
             datos_descargados = json.load(archivo)
-            if datos_descargados:
-                lista_de_hospitales = []
-                for cada_diccionario in datos_descargados:
-                    hospital = Hospital(cada_diccionario["Nombre"])
-
-                    for cada_persona in cada_diccionario[
-                        "Personas"
-                    ]:  # reconstruyendo medicos
-                        if cada_persona["Tipo"] == "Medico":
-                            medico = cada_persona["nombre"]
-                            edad = cada_persona["edad"]
-                            especialidad = cada_persona["especialidad"]
-                            nuevo_medico = Medico(medico, edad, especialidad)
-                            hospital.añadir_medico(nuevo_medico)
-
-                        # reconstruyendo pacientes
-
-                        else:
-                            nuevo_paciente = Paciente(
-                                cada_persona["nombre"],
-                                cada_persona["edad"],
-                                cada_persona["enfermedad"],
-                                None,
-                            )
-                            hospital.añadir_paciente(nuevo_paciente)
-
-                    # SEGUNDA PASADA: asignar los médicos a los pacientes
-                    buscador_medicos = {}
-                    for cada_persona_objeto in hospital.lista_personas:
-                        if isinstance(cada_persona_objeto, Medico):
-                            buscador_medicos[cada_persona_objeto.nombre] = (
-                                cada_persona_objeto
-                            )
-
-                    for cada_persona in cada_diccionario["Personas"]:
-                        if cada_persona["Tipo"] == "Paciente" and cada_persona.get(
-                            "medico_asignado"
-                        ):
-                            nombre_medico = cada_persona["medico_asignado"]
-                            # Buscamos al paciente
-                            for cada_objeto_paciente in hospital.lista_personas:
-                                if (
-                                    cada_objeto_paciente.nombre
-                                    == cada_persona["nombre"]
-                                ):
-                                    objeto_medico = buscador_medicos.get(nombre_medico)
-                                    if objeto_medico:
-                                        cada_objeto_paciente.asignar_medico(
-                                            objeto_medico
-                                        )
-                                    break
-
-                    lista_de_hospitales.append(hospital)
-                print("\nDatos cargados exitosamente")
-            else:
-                print("\nDatos corruptos. Se creará una nueva base de datos\n")
-                return []
-        return lista_de_hospitales
-
+            for d in datos_descargados:
+                if d["Tipo"] == "Medico":
+                    medico = Medico(d["nombre"], d["especialidad"])
+                    lista_medicos.append(medico)
+                elif d["Tipo"] == "Asp":
+                    aspirante = Asp(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"] )
+                    lista_pacientes.append(aspirante)
+                elif d["Tipo"] == "PGM":
+                    anual = PGM(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "PC":
+                    anual = PC(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "PH":
+                    anual = PH(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "PT":
+                    anual = PT(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "NC":
+                    anual = NC(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "Buzo":
+                    anual = Buzo(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "PB":
+                    anual = PB(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "Nav":
+                    anual = Nav(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "TMA":
+                    anual = TMA(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                else:
+                    anual = P_DRON(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                    
+            return lista_pacientes, lista_medicos    
+            
     except FileNotFoundError:
         print("\nNo existen datos previos. Se creará una nueva base de datos")
         return []
-    except json.JSONDecodeError:
+    except ValueError, TypeError, NameError:
         print("\nDatos corruptos. Se creará una nueva base de datos\n")
         return []
