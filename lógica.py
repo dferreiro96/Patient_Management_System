@@ -7,7 +7,7 @@ from menus import (
     menu_grados_armada,
     menu_grados_terrestres,
     menu_seleccionar_tipo_de_tropas,
-    menu_tipo_de_paciente,
+    menu_tipo_de_paciente, menu_busqueda_de_contactos
 )
 from persistencia import guardar_datos
 from utilidades import (
@@ -163,8 +163,8 @@ def gestionar_busqueda_de_pacientes(centro):
     if not centro.lista_de_contactos:
         print("\nNo existe registro de pacientes")
     else:
-        menu_filtar_contactos()
-        opcion = pedir_opcion([1, 2, 3, 4])
+        menu_busqueda_de_contactos()
+        opcion = escoger_opcion("\nOpción: ", [1,2,3])
         if opcion == 1:
             opcion_1_busqueda_de_contactos_por_nombre(centro)
         elif opcion == 2:
@@ -174,7 +174,14 @@ def gestionar_busqueda_de_pacientes(centro):
         else:
             return
     
-
+def opcion_1_busqueda_de_contactos_por_nombre(centro):
+    nombre = pedir_nombre()
+    contacto = mi_agenda.comprobar_si_un_contacto_existe(nombre)
+    if contacto:
+        print(contacto)
+    else:
+        print("\nEl contacto no existe")
+        
 def mostrar_resumen(hospital_actual: Hospital):
     if len(hospital_actual.lista_personas) > 0:
         hospital_actual.mostrar_resumen()
