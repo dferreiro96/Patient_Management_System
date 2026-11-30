@@ -1,16 +1,33 @@
-import time
 
-from clases import *
+
+from clases import Hospital, Asp, PH, PT, PC, P_DRON, PB, PGM, Buzo, Nav, NC, TMA
 from menus import (
     menu_agregar_paciente,
-    menu_seleccionar_tipo_de_tropas,
+    menu_escoger_sexo,
     menu_grados_armada,
-    menu_grados_terrestres, menu_escoger_sexo, menu_tipo_de_paciente
+    menu_grados_terrestres,
+    menu_seleccionar_tipo_de_tropas,
+    menu_tipo_de_paciente,
 )
 from persistencia import guardar_datos
-from utilidades import pedir_sexo, pedir_texto, pedir_edad, escoger_opcion, pedir_historia_clinica
+from utilidades import (
+    escoger_opcion,
+    pedir_edad,
+    pedir_texto,
+    validar_nombre,
+)
 
 
+def pedir_historia_clinica(centro:Hospital):
+    while True:
+        historia = int(input("Historia clínica: "))
+        if historia < 0 or historia > 100000:
+            print("No válido")
+            continue
+        if any (historia == p.historia for p in centro.lista_pacientes):
+            print("Ya existe un paciente registrado con esa HC")
+        return historia
+    
 def validar_especialidad_medica(nombre_del_medico):
     especialidad = validar_nombre(f"Introducir especialidad de {nombre_del_medico}: ")
     return especialidad

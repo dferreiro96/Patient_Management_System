@@ -1,4 +1,5 @@
-from clases import Hospital
+
+
 def validar_nombre(mensaje):
     while True:
         nombre = pedir_texto(mensaje)
@@ -47,12 +48,3 @@ def pedir_sexo():
             continue
         return sexo
     
-def pedir_historia_clinica(centro:Hospital):
-    while True:
-        historia = int(input("Historia clínica: "))
-        if historia < 0 or historia > 100000:
-            print("No válido")
-            continue
-        if any (historia == p.historia for p in centro.lista_pacientes):
-            print("Ya existe un paciente registrado con esa HC")
-        return historia
