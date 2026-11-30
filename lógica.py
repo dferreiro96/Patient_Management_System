@@ -14,7 +14,7 @@ from utilidades import (
     escoger_opcion,
     pedir_edad,
     pedir_texto,
-    validar_nombre,
+    validar_nombre, pedir_nombre
 )
 
 
@@ -176,11 +176,11 @@ def gestionar_busqueda_de_pacientes(centro):
     
 def opcion_1_busqueda_de_contactos_por_nombre(centro):
     nombre = pedir_nombre()
-    contacto = mi_agenda.comprobar_si_un_contacto_existe(nombre)
-    if contacto:
-        print(contacto)
+    paciente = centro.comprobar_si_un_paciente_existe(nombre)
+    if paciente:
+        print(paciente)
     else:
-        print("\nEl contacto no existe")
+        print("\nEl paciente no existe")
         
 def mostrar_resumen(hospital_actual: Hospital):
     if len(hospital_actual.lista_personas) > 0:

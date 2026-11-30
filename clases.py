@@ -116,6 +116,11 @@ class Hospital:
                 return None
             else:
                 return nombre
+            
+    def comprobar_si_un_paciente_existe(self, nombre):
+        for c in self.lista_pacientes:
+            if c.nombre == nombre:
+                return c
 
     def mostrar_medico_ordenados_por_especialidad(self):
             self.lista_medicos.sort(key=lambda x: x.especialidad)
