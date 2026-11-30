@@ -41,9 +41,9 @@ def gestionar_añadir_especialista(centro: Hospital):
     nombre_del_medico = centro.validar_medico()
     especialidad = validar_especialidad_medica(nombre_del_medico)
     medico = Medico(nombre_del_medico, especialidad)
-    centro.añadir_medico(medico1)
-    guardar_datos(lista_de_hospitales)
-    print(f"\nSe ha contratado al {medico1}")
+    centro.añadir_medico(medico)
+    #guardar_datos(lista_de_hospitales)
+    print(f"\nSe ha contratado a {medico}")
  
 
 
