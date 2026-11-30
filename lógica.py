@@ -110,7 +110,15 @@ def gestionar_ingresar_paciente(centro: Hospital):
         print(
             f"\nSe ha añadido al paciente: {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
         )
-
+    elif opcion == 2:
+        grado, nombre, sexo, edad, entidad = datos_generales_del_paciente(centro) # type: ignore
+        historia = 
+        aspirante = Asp(grado, nombre, sexo, edad, entidad)
+        centro.añadir_paciente(aspirante)
+        #guardar_datos()
+        print(
+            f"\nSe ha añadido al paciente: {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
+        )
 
 def mostrar_resumen(hospital_actual: Hospital):
     if len(hospital_actual.lista_personas) > 0:
