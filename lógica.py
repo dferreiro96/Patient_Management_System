@@ -189,14 +189,17 @@ def gestionar_mostrar_pacientes(centro: Hospital):
 
 
 def gestionar_mostrar_especialistas(centro: Hospital):
-    menu_mostrar_especialistas()
-    opcion = escoger_opcion("\nOpción: ", [1,2,3])
-    if opcion == 1:
-        centro.mostrar_medicos_ordenados_por_nombre()  
-    elif opcion == 2:
-        centro.mostrar_medicos_ordenados_por_especialidad()
+    if centro.lista_medicos != []:
+        menu_mostrar_especialistas()
+        opcion = escoger_opcion("\nOpción: ", [1,2,3])
+        if opcion == 1:
+            centro.mostrar_medicos_ordenados_por_nombre()  
+        elif opcion == 2:
+            centro.mostrar_medicos_ordenados_por_especialidad()
+        else:
+            return
     else:
-        return
+        print("\nNo se han registrado especialistas todavía")
 
 
 
