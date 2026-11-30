@@ -57,8 +57,7 @@ def contratar_medico(lista_de_hospitales, hospital_actual: Hospital):
     print(f"\nSe ha contratado al {medico1}")
 
 
-def datos_generales_del_paciente(centro: Hospital):
-    nombre = centro.validar_paciente()
+def datos_generales_del_paciente(centro: Hospital, nombre):
     menu_seleccionar_tipo_de_tropas()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
     if opcion == 1:
@@ -118,14 +117,15 @@ def datos_generales_del_paciente(centro: Hospital):
         return
     edad = pedir_edad(f"\nIntroducir edad de {nombre}: ")
     entidad = pedir_texto("\nEntidad: ")
-    return grado, nombre, sexo, edad, entidad # type: ignore
+    return grado, sexo, edad, entidad # type: ignore
 
 
 def gestionar_ingresar_paciente(centro: Hospital):
+    nombre = centro.validar_paciente()
     menu_agregar_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
-        grado, nombre, sexo, edad, entidad = datos_generales_del_paciente(centro) # type: ignore
+        grado, sexo, edad, entidad = datos_generales_del_paciente(centro, nombre) # type: ignore
         aspirante = Asp(grado, nombre, sexo, edad, entidad)
         centro.añadir_paciente(aspirante)
         #guardar_datos()
@@ -133,7 +133,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
             f"\nSe ha añadido al paciente: {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
         )
     elif opcion == 2:
-        grado, nombre, sexo, edad, entidad = datos_generales_del_paciente(centro) # type: ignore
+        grado, sexo, edad, entidad = datos_generales_del_paciente(centro, nombre) # type: ignore
         historia = pedir_historia_clinica(centro)
         menu_tipo_de_paciente()
         opcion = escoger_opcion("\nOpción: ", [1,2,3,4,5,6,7,8,9,10])
