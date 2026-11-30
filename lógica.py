@@ -8,7 +8,7 @@ from menus import (
     menu_grados_terrestres, menu_escoger_sexo
 )
 from persistencia import guardar_datos
-from utilidades import pedir_sexo, pedir_texto, pedir_edad, escoger_opcion
+from utilidades import pedir_sexo, pedir_texto, pedir_edad, escoger_opcion, pedir_historia_clinica
 
 
 def validar_especialidad_medica(nombre_del_medico):
@@ -112,8 +112,9 @@ def gestionar_ingresar_paciente(centro: Hospital):
         )
     elif opcion == 2:
         grado, nombre, sexo, edad, entidad = datos_generales_del_paciente(centro) # type: ignore
-        historia = 
-        aspirante = Asp(grado, nombre, sexo, edad, entidad)
+        historia = pedir_historia_clinica(centro)
+        tipo_paciente = 
+        anual = Asp(grado, nombre, sexo, edad, entidad)
         centro.añadir_paciente(aspirante)
         #guardar_datos()
         print(
