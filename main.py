@@ -27,11 +27,6 @@ def main():
                     gestionar_busqueda_de_pacientes(centro)
                 case 3:
                     gestionar_mostrar_pacientes(centro)
-                    if centro.lista_pacientes:
-                        centro.mostrar_pacientes_ordenados_por_nombre(
-                        )
-                    else:
-                        print("No se han introducido datos")
                 case 4:
                     gestionar_añadir_especialista(centro)
                 case 5:
