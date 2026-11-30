@@ -37,10 +37,10 @@ def contratar_medico(lista_de_hospitales, hospital_actual: Hospital):
 
 def datos_generales_del_paciente(centro):
     menu_seleccionar_tipo_de_tropas()
-    opcion = escoger_opcion("Opción: ", [1, 2, 3, 4])
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
     if opcion == 1:
         menu_grados_terrestres()
-        opcion = escoger_opcion("Opción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
         if opcion == 1:
             grado = "Cor."
         elif opcion == 2:
@@ -64,7 +64,7 @@ def datos_generales_del_paciente(centro):
 
     elif opcion == 2:
         menu_grados_armada()
-        opcion = escoger_opcion("Opción: ", [1, 2, 3, 4, 5, 6, 7, 8])
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
         if opcion == 1:
             grado = "Cap Navío."
         elif opcion == 2:
@@ -87,15 +87,15 @@ def datos_generales_del_paciente(centro):
         return
     nombre = centro.validar_paciente()
     menu_escoger_sexo()
-    opcion = escoger_opcion("Opción: ", [1, 2, 3])
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
         sexo = "M"
     elif opcion == 2:
         sexo = "F"
     else:
         return
-    edad = pedir_edad(f"Introducir edad de {nombre}: ")
-    entidad = pedir_texto("Entidad: ")
+    edad = pedir_edad(f"\nIntroducir edad de {nombre}: ")
+    entidad = pedir_texto("\nEntidad: ")
     return grado, nombre, sexo, edad, entidad # type: ignore
 
 
