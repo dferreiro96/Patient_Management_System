@@ -20,16 +20,6 @@ def menu_inicial():
     print("8. Salir")
 
 
-def menu():
-    print("\n____MENU____\n")
-    print("1. Contratar médico.")
-    print("2. Ingresar paciente")
-    print("3. Mostrar relación de médicos contratados")
-    print("4. Mostrar relación de pacientes.")
-    print("5. Mostrar Resumen.")
-    print("6. Cambiar / añadir institución hospitalaria.")
-    print("7. Salir")
-
 def menu_agregar_paciente():
     print("\n____SELECCIONE____\n")
     print("1. Aspirante.")

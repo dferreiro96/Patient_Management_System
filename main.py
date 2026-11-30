@@ -2,11 +2,10 @@
 from clases import Hospital
 from lógica import (
     case2,
-    contratar_medico,
     gestionar_busqueda_de_pacientes,
     gestionar_ingresar_paciente,
     mostrar_relacion_de_pacientes,
-    mostrar_resumen, gestionar_mostrar_pacientes
+    mostrar_resumen, gestionar_mostrar_pacientes, gestionar_añadir_especialista
 )
 from menus import menu, menu_inicial
 from persistencia import exportar_datos, guardar_datos
