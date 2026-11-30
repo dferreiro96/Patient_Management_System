@@ -161,10 +161,13 @@ class Hospital:
             print("No se han añadido pacientes todavía")
             
     def mostrar_pacientes_ordenados_por_especialidad(self):
+        if self.lista_pacientes != []:
             ordenados = sorted(self.lista_pacientes, key=lambda x: x.devolver_tipo())
             for i, pac in enumerate(ordenados, start=1):
                 print(f"{i}. {pac}")
             print(f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}")
+        else:
+            print("No se han añadido pacientes todavía")
 
 
     def mostrar_resumen(self):
