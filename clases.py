@@ -2,13 +2,13 @@ from utilidades import validar_nombre
 
 
 class Paciente:
-    def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia = None):
         self.grado_militar = grado_militar
         self.nombre = nombre
         self.edad = edad
         self.sexo = sexo
         self.entidad = entidad
-        self.historia = None
+        self.historia = historia
 
 
     def devolver_tipo(self):
@@ -74,8 +74,9 @@ class Nav(Paciente):
         self.historia = historia 
          
 class Asp(Paciente):
-    def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-            super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)    
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad):
+            super().__init__(grado_militar, nombre, sexo, edad, entidad)    
+
         
 class Medico:
     def __init__(self, grado_militar, nombre, especialidad):
