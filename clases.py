@@ -24,27 +24,35 @@ class Buzo(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
         super().__init__(grado_militar, nombre, sexo, edad, entidad)
 
-class Piloto(Paciente):
+class PC(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
         super().__init__(grado_militar, nombre, sexo, edad, entidad)
         
-class Nc(Paciente):
+class PH(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
         super().__init__(grado_militar, nombre, sexo, edad, entidad)
         
-class Pb(Paciente):
+class PT(Paciente):
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)
+        
+class NC(Paciente):
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
+        super().__init__(grado_militar, nombre, sexo, edad, entidad)
+        
+class PB(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
         super().__init__(grado_militar, nombre, sexo, edad, entidad)
 
-class Pgm(Paciente):
+class PGM(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
         super().__init__(grado_militar, nombre, sexo, edad, entidad)
 
-class Pdron(Paciente):
+class P_DRON(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
         super().__init__(grado_militar, nombre, sexo, edad, entidad)
         
-class Tma(Paciente):
+class TMA(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
         super().__init__(grado_militar, nombre, sexo, edad, entidad)        
         

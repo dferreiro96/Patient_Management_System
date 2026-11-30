@@ -114,25 +114,29 @@ def gestionar_ingresar_paciente(centro: Hospital):
         grado, nombre, sexo, edad, entidad = datos_generales_del_paciente(centro) # type: ignore
         historia = pedir_historia_clinica(centro)
         menu_tipo_de_paciente()
-        opcion = escoger_opcion("\nOpción: ", [1,2,3,4,5,6,7,8])
+        opcion = escoger_opcion("\nOpción: ", [1,2,3,4,5,6,7,8,9,10])
         if opcion == 1:
-            paciente = "Buzo"
-            return paciente
+            paciente = "PC"
+            anual = 
         elif opcion == 2:
-            paciente = "Piloto"
-            return paciente
+            paciente = "PH"
         elif opcion == 3:
-            paciente = "N/C"
-            return paciente
+            paciente = "PT"
         elif opcion == 4:
-            paciente = "TMA"
-            return paciente
+            paciente = "Buzo"
         elif opcion == 5:
+            paciente = "N/C."
+        elif opcion == 6:
+            paciente = "TMA"
+        elif opcion == 7:
             paciente = "Nav."
-            return paciente
-        elif opcion == 2:
-            paciente = "Piloto"
-            return paciente        
+        elif opcion == 8:
+            paciente = "P.Dron"
+        elif opcion == 9:
+            paciente = "P/B"
+        else:
+            paciente = "PGM"
+        
         anual = Asp(grado, nombre, sexo, edad, entidad)
         centro.añadir_paciente(aspirante)
         #guardar_datos()
