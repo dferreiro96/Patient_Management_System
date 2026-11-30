@@ -46,9 +46,6 @@ def gestionar_añadir_especialista(centro: Hospital):
     print(f"\nSe ha contratado a {medico}")
  
 
-
-
-
 def mostrar_relacion_de_medicos(hospital_actual: Hospital):
     lista_de_medicos = hospital_actual.lista_medicos
     if not lista_de_medicos:
@@ -186,7 +183,7 @@ def gestionar_mostrar_pacientes(centro: Hospital):
     if opcion == 1:
         centro.mostrar_pacientes_ordenados_por_nombre()  
     elif opcion == 2:
-        centro.mostrar_medico_ordenados_por_especialidad()
+        centro.mostrar_pacientes_ordenados_por_especialidad()
     else:
         return
 
@@ -195,9 +192,9 @@ def gestionar_mostrar_especialistas(centro: Hospital):
     menu_mostrar_especialistas()
     opcion = escoger_opcion("\nOpción: ", [1,2,3])
     if opcion == 1:
-        centro.mostrar_pacientes_ordenados_por_nombre()  
+        centro.mostrar_medicos_ordenados_por_nombre()  
     elif opcion == 2:
-        centro.mostrar_medico_ordenados_por_especialidad()
+        centro.mostrar_medicos_ordenados_por_especialidad()
     else:
         return
 
