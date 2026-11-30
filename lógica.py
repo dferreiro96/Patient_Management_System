@@ -125,7 +125,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
     menu_agregar_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
-        grado, sexo, edad, entidad = datos_generales_del_paciente(centro, nombre) # type: ignore
+        grado, sexo, edad, entidad = datos_generales_del_paciente(nombre) # type: ignore
         aspirante = Asp(grado, nombre, sexo, edad, entidad)
         centro.añadir_paciente(aspirante)
         #guardar_datos()
@@ -133,7 +133,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
             f"\nSe ha añadido al paciente: {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
         )
     elif opcion == 2:
-        grado, sexo, edad, entidad = datos_generales_del_paciente(centro, nombre) # type: ignore
+        grado, sexo, edad, entidad = datos_generales_del_paciente(nombre) # type: ignore
         historia = pedir_historia_clinica(centro)
         menu_tipo_de_paciente()
         opcion = escoger_opcion("\nOpción: ", [1,2,3,4,5,6,7,8,9,10])
@@ -183,7 +183,7 @@ def buscar_paciente_por_historia_clinica(centro: Hospital):
     if paciente_buscado:
         print(paciente_buscado)
     else:
-        print("\npaciente no existe")
+        print("\nPaciente no existe")
 
 
    
