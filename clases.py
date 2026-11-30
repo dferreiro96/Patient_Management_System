@@ -2,12 +2,13 @@ from utilidades import validar_nombre
 
 
 class Paciente:
-    def __init__(self, grado_militar, nombre, sexo, edad, entidad):
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
         self.grado_militar = grado_militar
         self.nombre = nombre
         self.edad = edad
         self.sexo = sexo
         self.entidad = entidad
+        self.historia = None
 
 
     def devolver_tipo(self):
@@ -18,62 +19,63 @@ class Paciente:
         return self.nombre
     
     def __str__(self):
-        return f"Paciente: {self.grado_militar} {self.nombre}, {self.sexo}, {self.edad}, {self.entidad}"
+        historia_a_mostrar = self.historia if self.historia else "Aspirante"
+        return f"Paciente: {self.grado_militar} {self.nombre}, Sexo {self.sexo}, {self.edad} años de edad. Entidad: {self.entidad}. Historia clínica: {historia_a_mostrar}"
 
 class Buzo(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
         self.historia = historia
     
 
 class PC(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
         self.historia = historia
         
 class PH(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
         self.historia = historia
         
 class PT(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
         self.historia = historia
         
 class NC(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
         self.historia = historia
         
 class PB(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
         self.historia = historia
 
 class PGM(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
         self.historia = historia
 
 class P_DRON(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad)
+        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)
         self.historia = historia
         
 class TMA(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad)      
+        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)      
         self.historia = historia  
         
 class Nav(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
-        super().__init__(grado_militar, nombre, sexo, edad, entidad)   
+        super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)   
         self.historia = historia 
          
 class Asp(Paciente):
-    def __init__(self, grado_militar, nombre, sexo, edad, entidad):
-            super().__init__(grado_militar, nombre, sexo, edad, entidad)    
+    def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia):
+            super().__init__(grado_militar, nombre, sexo, edad, entidad, historia)    
         
 class Medico:
     def __init__(self, grado_militar, nombre, especialidad):
