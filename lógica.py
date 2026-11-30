@@ -5,7 +5,7 @@ from menus import (
     menu_agregar_paciente,
     menu_seleccionar_tipo_de_tropas,
     menu_grados_armada,
-    menu_grados_terrestres,
+    menu_grados_terrestres, menu_escoger_sexo
 )
 from persistencia import guardar_datos
 from utilidades import pedir_sexo, pedir_texto, pedir_edad, escoger_opcion
@@ -86,7 +86,13 @@ def datos_generales_del_paciente(centro):
     else:
         return
     nombre = centro.validar_paciente()
-    sexo = pedir_sexo()
+    menu_escoger_sexo()
+    opcion = escoger_opcion("Opción: ", [1, 2, 3])
+    if opcion == 1:
+        sexo = "M"
+    elif opcion == 2:
+        sexo = "F"
+    
     edad = pedir_edad(f"Introducir edad de {nombre}: ")
     entidad = pedir_texto("Entidad: ")
     return grado, nombre, sexo, edad, entidad # type: ignore

@@ -72,4 +72,5 @@ def menu_escoger_sexo():
     print("\n____Seleccionar sexo____")
     print("1. Masculino")
     print("2. Femenino")   
+    print("3. Salir")  
   
