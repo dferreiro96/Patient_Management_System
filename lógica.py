@@ -92,7 +92,8 @@ def datos_generales_del_paciente(centro):
         sexo = "M"
     elif opcion == 2:
         sexo = "F"
-    
+    else:
+        return
     edad = pedir_edad(f"Introducir edad de {nombre}: ")
     entidad = pedir_texto("Entidad: ")
     return grado, nombre, sexo, edad, entidad # type: ignore
