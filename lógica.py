@@ -224,20 +224,12 @@ def busqueda_de_pacientes_por_nombre(centro: Hospital):
     else:
         print("\nEl paciente no existe")
         
-def mostrar_resumen(hospital_actual: Hospital):
-    if len(hospital_actual.lista_personas) > 0:
-        hospital_actual.mostrar_resumen()
+def mostrar_resumen(centro: Hospital):
+    if len(centro.lista_pacientes) > 0:
+        centro.mostrar_resumen()
     else:
         print("\nNo se ha guardado ningún dato todavía")
 
-
-def case2(hospital_actual: Hospital, lista_de_hospitales):
-    lista_medicos = hospital_actual.extraer_medicos_de_lista_personas()
-    if not lista_medicos:
-        print("\nDebe contratar al menos un médico primero")
-        return
-    else:
-        ingresar_paciente(hospital_actual, lista_de_hospitales)
 
 
 def mostrar_relacion_de_pacientes(hospital_actual: Hospital):

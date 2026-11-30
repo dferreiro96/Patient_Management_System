@@ -162,7 +162,7 @@ class Hospital:
         print(f"\n{self.nombre}\n")
         print("Lista de médicos contratados")
         print("__________________________\n")
-        self.mostrar_medico_ordenados_por_especialidad()
+        self.mostrar_medicos_ordenados_por_especialidad()
         print()
         print("\nLista de pacientes")
         print("____________________")

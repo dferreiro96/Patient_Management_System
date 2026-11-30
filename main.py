@@ -31,20 +31,8 @@ def main():
                     gestionar_añadir_especialista(centro)
                 case 5:
                     gestionar_mostrar_especialistas(centro)
-                    
-                    
-                    case 1:
-                        contratar_medico(
-                            lista_de_hospitales, hospital_actual
-                        )
-                    case 2:
-                        case2(hospital_actual, lista_de_hospitales)
-                    case 3:
-                        case3_mostrar_relacion_de_medicos(hospital_actual)
-                    case 4:
-                        mostrar_relacion_de_pacientes(hospital_actual)
-                    case 5:
-                        mostrar_resumen(hospital_actual)
+                case 6:                 
+                    mostrar_resumen(centro)
                     case 6:
                         break
                     case 7:
