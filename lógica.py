@@ -172,7 +172,7 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
         if opcion == 1:
             busqueda_de_pacientes_por_nombre(centro)
         elif opcion == 2:
-            buscar_contacto_por_numero(centro)
+            buscar_paciente_por_historia_clinica(centro)
         elif opcion == 3:
             opcion_3_busqueda_de_contactos_por_etiquetas(centro)
         else:
