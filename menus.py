@@ -88,7 +88,7 @@ def menu_tipo_de_paciente():
     print("10. PGM")
     
     
-def menu_busqueda_de_contactos():
+def menu_busqueda_de_pacientes():
     print("\n____Buscar contactos____\n")
     print("1. Buscar por nombre")
     print("2. Buscar por Historia clínica")

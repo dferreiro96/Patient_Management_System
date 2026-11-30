@@ -1,15 +1,15 @@
 
 from clases import Hospital
 from lógica import (
-    case1_menu_inicial,
     case2,
     contratar_medico,
+    gestionar_busqueda_de_pacientes,
     gestionar_ingresar_paciente,
-    mostrar_relacion_de_medicos,
     mostrar_relacion_de_pacientes,
-    mostrar_resumen,gestionar_busqueda_de_pacientes
+    mostrar_resumen,
+)
 from menus import menu, menu_inicial
-from persistencia import descargar_datos, exportar_datos, guardar_datos
+from persistencia import exportar_datos, guardar_datos
 from utilidades import escoger_opcion
 
 

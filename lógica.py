@@ -159,8 +159,8 @@ def gestionar_ingresar_paciente(centro: Hospital):
         )
 
 
-def gestionar_busqueda_de_pacientes(centro):
-    if not centro.lista_de_contactos:
+def gestionar_busqueda_de_pacientes(centro: Hospital):
+    if not centro.lista_pacientes:
         print("\nNo existe registro de pacientes")
     else:
         menu_busqueda_de_contactos()
@@ -174,7 +174,7 @@ def gestionar_busqueda_de_pacientes(centro):
         else:
             return
     
-def opcion_1_busqueda_de_contactos_por_nombre(centro):
+def opcion_1_busqueda_de_contactos_por_nombre(centro: Hospital):
     nombre = pedir_nombre()
     paciente = centro.comprobar_si_un_paciente_existe(nombre)
     if paciente:
