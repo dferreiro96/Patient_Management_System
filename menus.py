@@ -9,7 +9,7 @@ def menu_hospitales(lista_de_hospitales):
 
 
 def menu_inicial():
-    print("\n____MENU____")
+    print("\n____MENU____\n")
     print("1. Añadir paciente.")
     print("2. Buscar paciente.")
     print("3. Mostrar pacientes.")
@@ -20,7 +20,7 @@ def menu_inicial():
 
 
 def menu():
-    print("\n____MENU____")
+    print("\n____MENU____\n")
     print("1. Contratar médico.")
     print("2. Ingresar paciente")
     print("3. Mostrar relación de médicos contratados")
@@ -30,21 +30,21 @@ def menu():
     print("7. Salir")
 
 def menu_agregar_paciente():
-    print("\n____AGREGAR PACIENTE____")
+    print("\n____AGREGAR PACIENTE____\n")
     print("1. Aspirante.")
     print("2. Anual.")
     print("3. Salir")
     
 
 def menu_seleccionar_tipo_de_tropas():
-    print("\n____Seleccionar grado____")
+    print("\n____Seleccionar grado____\n")
     print("1. Tropas terrestres.")
     print("2. Marina.")
     print("3. Civil.")   
     print("4. Salir")
 
 def menu_grados_terrestres():
-    print("\n____Seleccionar grado____")
+    print("\n____Seleccionar grado____\n")
     print("1. Cor.")
     print("2. Tte Cor.")
     print("3. May.")
@@ -58,7 +58,7 @@ def menu_grados_terrestres():
     
     
 def menu_grados_armada():
-    print("\n____Seleccionar grado____")
+    print("\n____Seleccionar grado____\n")
     print("1. Cap. Navío")
     print("2. Cap. Frag.")
     print("3. Cap. Corb.")
@@ -69,13 +69,13 @@ def menu_grados_armada():
     print("8. Marinero.")
     
 def menu_escoger_sexo():
-    print("\n____Seleccionar sexo____")
+    print("\n____Seleccionar sexo____\n")
     print("1. Masculino")
     print("2. Femenino")   
     print("3. Salir")  
   
 def menu_tipo_de_paciente():
-    print("\n____Seleccionar especialidad____")
+    print("\n____Seleccionar especialidad____\n")
     print("1. PC.")
     print("2. PH.")
     print("3. PT.")

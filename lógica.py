@@ -57,7 +57,7 @@ def contratar_medico(lista_de_hospitales, hospital_actual: Hospital):
     print(f"\nSe ha contratado al {medico1}")
 
 
-def datos_generales_del_paciente(centro):
+def datos_generales_del_paciente(centro: Hospital):
     menu_seleccionar_tipo_de_tropas()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
     if opcion == 1:
@@ -123,7 +123,7 @@ def datos_generales_del_paciente(centro):
 
 def gestionar_ingresar_paciente(centro: Hospital):
     menu_agregar_paciente()
-    opcion = escoger_opcion("Opción: ", [1, 2, 3])
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
         grado, nombre, sexo, edad, entidad = datos_generales_del_paciente(centro) # type: ignore
         aspirante = Asp(grado, nombre, sexo, edad, entidad)

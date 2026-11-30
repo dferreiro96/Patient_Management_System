@@ -111,9 +111,10 @@ class Hospital:
 
     def validar_paciente(self):
         while True:
-            nombre = validar_nombre("\nIntroduzca el nombre del paciente: ")
+            nombre = validar_nombre("\nIntroduzca el nombre del paciente: ") .strip() .title()
             if any(m.nombre == nombre for m in self.lista_pacientes):
-                return None
+                print("\nYa registrado previamente")
+                continue
             else:
                 return nombre
             
