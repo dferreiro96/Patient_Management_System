@@ -11,17 +11,11 @@ def guardar_datos(centro: Hospital):
 
 def convertir_a_diccionario(centro: Hospital):
     datos_para_json = []
-    lista_unificada = []
-    lista_unificada.extend([centro.lista_pacientes, centro.lista_medicos])
-    for hospital in lista_de_hospitales:
-        diccionario_hospital = {"Nombre": hospital.nombre, "Personas": []}
-        for persona in hospital.lista_personas:
-            diccionario_personas = persona.__dict__.copy()
-            diccionario_personas["Tipo"] = persona.devolver_tipo()
-            if isinstance(persona, Paciente) and persona.medico_asignado:
-                diccionario_personas["medico_asignado"] = persona.medico_asignado.nombre
-            diccionario_hospital["Personas"].append(diccionario_personas)
-        datos_para_json.append(diccionario_hospital)
+    lista_unificada = centro.lista_pacientes + centro.lista_medicos
+    for persona in lista_unificada:
+        diccionario_personas = persona.__dict__.copy()
+        diccionario_personas["Tipo"] = persona.devolver_tipo()
+        datos_para_json.append(diccionario_personas)
     return datos_para_json
 
 

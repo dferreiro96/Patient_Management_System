@@ -1,8 +1,5 @@
 from utilidades import validar_nombre
 
-
-class Persona:
-    def __init__(self, nombre, sexo, edad, entidad, historia = None):
     
 
 class Paciente:
