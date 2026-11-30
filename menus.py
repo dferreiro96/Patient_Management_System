@@ -38,7 +38,7 @@ def menu_agregar_paciente():
 
 def menu_seleccionar_tipo_de_tropas():
     print("\n____Seleccionar grado____")
-    print("\n1. Tropas terrestres.")
+    print("1. Tropas terrestres.")
     print("2. Marina.")
     print("3. Civil.")   
     print("4. Salir")

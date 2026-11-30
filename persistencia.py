@@ -4,7 +4,7 @@ import json
 from clases import Hospital, Medico, Paciente
 
 
-def guardar_datos(lista_de_hospitales):
+def guardar_datos(centro: Hospital):
     datos = convertir_a_diccionario(lista_de_hospitales)
     with open("Datos_hospital.json", "w", encoding="utf-8") as archivo:
         json.dump(datos, archivo, ensure_ascii=False, indent=4)

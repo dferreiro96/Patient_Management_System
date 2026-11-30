@@ -52,7 +52,7 @@ def main():
                                     case 7:
                                         programa = False
                                         break
-                    else:
+                   # else:
                         print("\nNo se ha añadido ningún centro médico. Añada uno primero.")
                 case 3:
                     try:

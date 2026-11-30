@@ -103,10 +103,10 @@ def gestionar_ingresar_paciente(centro: Hospital):
     menu_agregar_paciente()
     opcion = escoger_opcion("Opción: ", [1, 2, 3])
     if opcion == 1:
-        grado, nombre, sexo, edad, entidad = datos_generales_del_paciente(centro)
+        grado, nombre, sexo, edad, entidad = datos_generales_del_paciente(centro) # type: ignore
         aspirante = Asp(grado, nombre, sexo, edad, entidad)
         centro.añadir_paciente(aspirante)
-        guardar_datos()
+        #guardar_datos()
         print(
             f"\nSe ha añadido al paciente: {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
         )
