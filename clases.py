@@ -1,4 +1,5 @@
 from utilidades import validar_nombre
+from lógica import descargar_datos
 
     
 
@@ -93,8 +94,8 @@ class Hospital:
     def __init__(self):
 
         self.nombre = "CEMAS"
-        self.lista_pacientes = []
-        self.lista_medicos = []
+        self.lista_pacientes, self.lista_medicos = descargar_datos()
+        
 
     def validar_medico(self):
         while True:

@@ -1,4 +1,5 @@
-
+import shutil
+import json
 
 from clases import (
     NC,
@@ -247,4 +248,64 @@ def mostrar_resumen(centro: Hospital):
         centro.mostrar_resumen()
     else:
         print("\nNo se ha guardado ningún dato todavía")
+
+
+def descargar_datos():
+    lista_medicos = []
+    lista_pacientes = []
+    try:
+        with open("Datos_hospital.json", "r", encoding="utf-8-sig") as archivo:
+            
+            datos_descargados = json.load(archivo)
+            for d in datos_descargados:
+                if d["Tipo"] == "Medico":
+                    medico = Medico(d["nombre"], d["especialidad"])
+                    lista_medicos.append(medico)
+                elif d["Tipo"] == "Asp":
+                    aspirante = Asp(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"] )
+                    lista_pacientes.append(aspirante)
+                elif d["Tipo"] == "PGM":
+                    anual = PGM(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "PC":
+                    anual = PC(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "PH":
+                    anual = PH(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "PT":
+                    anual = PT(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "NC":
+                    anual = NC(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "Buzo":
+                    anual = Buzo(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "PB":
+                    anual = PB(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "Nav":
+                    anual = Nav(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                elif d["Tipo"] == "TMA":
+                    anual = TMA(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                else:
+                    anual = P_DRON(d["grado"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                    lista_pacientes.append(anual)
+                    
+            return lista_pacientes, lista_medicos    
+            
+    except FileNotFoundError:
+        print("\nNo existen datos previos. Se creará una nueva base de datos")
+        return lista_pacientes, lista_medicos
+    
+    except ValueError, TypeError, KeyError:
+        print("\nDatos corruptos. Se creará una nueva base de datos\n")
+        shutil.copy("Datos.json", "Datos.back")
+        print(
+            "\nLos datos están corruptos. Se guardó una copia de seguridad en Datos.back"
+        )
+        return lista_pacientes, lista_medicos
 
