@@ -58,6 +58,7 @@ def contratar_medico(lista_de_hospitales, hospital_actual: Hospital):
 
 
 def datos_generales_del_paciente(centro: Hospital):
+    nombre = centro.validar_paciente()
     menu_seleccionar_tipo_de_tropas()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
     if opcion == 1:
@@ -107,7 +108,6 @@ def datos_generales_del_paciente(centro: Hospital):
         grado = "Civil"
     else:
         return
-    nombre = centro.validar_paciente()
     menu_escoger_sexo()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
