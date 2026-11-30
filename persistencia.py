@@ -1,6 +1,6 @@
 import csv
 import json
-
+import shutil
 from clases import  NC, P_DRON,    PB,    PC,    PGM,    PH,    PT,    TMA,    Asp,    Buzo,    Hospital,    Medico,    Nav
 
 
@@ -65,10 +65,11 @@ def exportar_datos(lista_de_hospitales: list):
 
 
 def descargar_datos():
+    lista_medicos = []
+    lista_pacientes = []
     try:
         with open("Datos_hospital.json", "r", encoding="utf-8-sig") as archivo:
-            lista_medicos = []
-            lista_pacientes = []
+            
             datos_descargados = json.load(archivo)
             for d in datos_descargados:
                 if d["Tipo"] == "Medico":
@@ -112,7 +113,12 @@ def descargar_datos():
             
     except FileNotFoundError:
         print("\nNo existen datos previos. Se creará una nueva base de datos")
-        return []
-    except ValueError, TypeError, NameError:
+        return lista_pacientes, lista_medicos
+    
+    except ValueError, TypeError, KeyError:
         print("\nDatos corruptos. Se creará una nueva base de datos\n")
-        return []
+        shutil.copy("Datos.json", "Datos.back")
+        print(
+            "\nLos datos están corruptos. Se guardó una copia de seguridad en Datos.back"
+        )
+        return lista_pacientes, lista_medicos
