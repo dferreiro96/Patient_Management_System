@@ -55,13 +55,13 @@ def main():
     except KeyboardInterrupt:
         print("\n\n[!] Programa interrumpido por el usuario (Ctrl+C).")
         print("Guardando datos...")
-        guardar_datos(lista_de_hospitales)
+        guardar_datos(centro)
         print("Datos guardados")
 
     except Exception as e:  # capturar errores inesperados  # noqa: BLE001
         print(f"\n[!] Ocurrió un error inesperado: {e}")
         print("Guardando datos...")
-        guardar_datos(lista_de_hospitales)
+        guardar_datos(centro)
         print("Datos guardados")
 
     print("\nHa salido satisfactoriamente del programa.\n")
