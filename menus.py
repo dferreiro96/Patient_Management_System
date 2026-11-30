@@ -67,4 +67,9 @@ def menu_grados_armada():
     print("6. Tte. Corb.")
     print("7. Alférez")
     print("8. Marinero.")
+    
+def menu_escoger_sexo():
+    print("\n____Seleccionar sexo____")
+    print("1. Masculino")
+    print("2. Femenino")   
   
