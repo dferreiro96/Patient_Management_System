@@ -7,8 +7,7 @@ from lógica import (
     gestionar_ingresar_paciente,
     mostrar_relacion_de_medicos,
     mostrar_relacion_de_pacientes,
-    mostrar_resumen,
-)
+    mostrar_resumen,gestionar_busqueda_de_pacientes
 from menus import menu, menu_inicial
 from persistencia import descargar_datos, exportar_datos, guardar_datos
 from utilidades import escoger_opcion
@@ -26,6 +25,9 @@ def main():
                 case 1:
                     gestionar_ingresar_paciente(centro)
                 case 2:
+                    gestionar_busqueda_de_pacientes(centro)
+                    
+                case 9:
                     if centro.lista_pacientes:
                         centro.mostrar_pacientes_ordenados_por_nombre(
                         )

@@ -158,6 +158,23 @@ def gestionar_ingresar_paciente(centro: Hospital):
             f"\nSe ha añadido al paciente: {anual.grado_militar} {anual.nombre}, {anual.edad} años, sexo {anual.sexo}, entidad: {anual.entidad}, historia clínica: {anual.historia}"
         )
 
+
+def gestionar_busqueda_de_pacientes(centro):
+    if not centro.lista_de_contactos:
+        print("\nNo existe registro de pacientes")
+    else:
+        menu_filtar_contactos()
+        opcion = pedir_opcion([1, 2, 3, 4])
+        if opcion == 1:
+            opcion_1_busqueda_de_contactos_por_nombre(centro)
+        elif opcion == 2:
+            buscar_contacto_por_numero(centro)
+        elif opcion == 3:
+            opcion_3_busqueda_de_contactos_por_etiquetas(centro)
+        else:
+            return
+    
+
 def mostrar_resumen(hospital_actual: Hospital):
     if len(hospital_actual.lista_personas) > 0:
         hospital_actual.mostrar_resumen()
