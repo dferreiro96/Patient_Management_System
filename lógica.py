@@ -14,13 +14,17 @@ from utilidades import (
     escoger_opcion,
     pedir_edad,
     pedir_texto,
-    validar_nombre, pedir_nombre
+    validar_nombre, pedir_nombre, pedir_historia_clinica
 )
 
 
 def pedir_historia_clinica(centro:Hospital):
     while True:
-        historia = int(input("\nHistoria clínica: "))
+        try:
+            historia = int(input("\nHistoria clínica: "))
+        except ValueError:
+            print("No válido")
+            continue
         if historia < 0 or historia > 100000:
             print("No válido")
             continue
@@ -175,7 +179,7 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
             return
 
 def buscar_paciente_por_historia_clinica(centro: Hospital):
-    historia_clinica = pedir_telefono()
+    historia_clinica = pedir_historia_clinica()
     paciente_buscado = mi_agenda.buscar_paciente_por_historia_clinica(historia_clinica)
     if paciente_buscado:
         print(paciente_buscado)
