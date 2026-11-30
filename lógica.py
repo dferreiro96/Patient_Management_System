@@ -7,7 +7,7 @@ from menus import (
     menu_grados_armada,
     menu_grados_terrestres,
     menu_seleccionar_tipo_de_tropas,
-    menu_tipo_de_paciente, menu_busqueda_de_contactos
+    menu_tipo_de_paciente, menu_busqueda_de_pacientes
 )
 from persistencia import guardar_datos
 from utilidades import (
@@ -163,7 +163,7 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
     if not centro.lista_pacientes:
         print("\nNo existe registro de pacientes")
     else:
-        menu_busqueda_de_contactos()
+        menu_busqueda_de_pacientes()
         opcion = escoger_opcion("\nOpción: ", [1,2,3])
         if opcion == 1:
             opcion_1_busqueda_de_contactos_por_nombre(centro)
@@ -174,7 +174,7 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
         else:
             return
     
-def opcion_1_busqueda_de_contactos_por_nombre(centro: Hospital):
+def busqueda_de_pacientes_por_nombre(centro: Hospital):
     nombre = pedir_nombre()
     paciente = centro.comprobar_si_un_paciente_existe(nombre)
     if paciente:
