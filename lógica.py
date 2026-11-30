@@ -14,7 +14,7 @@ from utilidades import (
     escoger_opcion,
     pedir_edad,
     pedir_texto,
-    validar_nombre, pedir_nombre, pedir_historia_clinica
+    validar_nombre, pedir_nombre, pedir_numero_historia_clinica
 )
 
 
@@ -179,8 +179,8 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
             return
 
 def buscar_paciente_por_historia_clinica(centro: Hospital):
-    historia_clinica = pedir_historia_clinica()
-    paciente_buscado = mi_agenda.buscar_paciente_por_historia_clinica(historia_clinica)
+    historia_clinica = pedir_numero_historia_clinica()
+    paciente_buscado = centro.buscar_paciente_por_historia_clinica(historia_clinica)
     if paciente_buscado:
         print(paciente_buscado)
     else:
