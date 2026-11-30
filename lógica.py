@@ -116,32 +116,29 @@ def gestionar_ingresar_paciente(centro: Hospital):
         menu_tipo_de_paciente()
         opcion = escoger_opcion("\nOpción: ", [1,2,3,4,5,6,7,8,9,10])
         if opcion == 1:
-            paciente = "PC"
-            anual = 
+            anual = PC(grado, nombre, sexo, edad, entidad, historia)
         elif opcion == 2:
-            paciente = "PH"
+            anual = PH(grado, nombre, sexo, edad, entidad, historia)
         elif opcion == 3:
-            paciente = "PT"
+            anual = PT(grado, nombre, sexo, edad, entidad, historia)
         elif opcion == 4:
-            paciente = "Buzo"
+            anual = Buzo(grado, nombre, sexo, edad, entidad, historia)
         elif opcion == 5:
-            paciente = "N/C."
+            anual = NC(grado, nombre, sexo, edad, entidad, historia)
         elif opcion == 6:
-            paciente = "TMA"
+            anual = TMA(grado, nombre, sexo, edad, entidad, historia)
         elif opcion == 7:
-            paciente = "Nav."
+            anual = Nav(grado, nombre, sexo, edad, entidad, historia)
         elif opcion == 8:
-            paciente = "P.Dron"
+            anual = P_DRON(grado, nombre, sexo, edad, entidad, historia)
         elif opcion == 9:
-            paciente = "P/B"
+            anual = PB(grado, nombre, sexo, edad, entidad, historia)
         else:
-            paciente = "PGM"
-        
-        anual = Asp(grado, nombre, sexo, edad, entidad)
-        centro.añadir_paciente(aspirante)
+            anual = PGM(grado, nombre, sexo, edad, entidad, historia)
+        centro.añadir_paciente(anual)
         #guardar_datos()
         print(
-            f"\nSe ha añadido al paciente: {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
+            f"\nSe ha añadido al paciente: {anual.grado_militar} {anual.nombre}, {anual.edad} años, sexo {anual.sexo}, entidad: {anual.entidad}, historia clínica: {anual.historia}"
         )
 
 def mostrar_resumen(hospital_actual: Hospital):
