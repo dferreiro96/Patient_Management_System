@@ -30,6 +30,7 @@ def pedir_historia_clinica(centro:Hospital):
             continue
         if any (historia == p.historia for p in centro.lista_pacientes):
             print("Ya existe un paciente registrado con esa HC")
+            continue
         return historia
     
 def validar_especialidad_medica(nombre_del_medico):
