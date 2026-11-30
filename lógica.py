@@ -20,7 +20,7 @@ from utilidades import (
 
 def pedir_historia_clinica(centro:Hospital):
     while True:
-        historia = int(input("Historia clínica: "))
+        historia = int(input("\nHistoria clínica: "))
         if historia < 0 or historia > 100000:
             print("No válido")
             continue
