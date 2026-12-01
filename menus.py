@@ -40,6 +40,12 @@ def menu_editar_por():
     print("5. Cambiar especialidad")
     print("6. Salir")
     
+def menu_editar_por_especialistas():
+    print("\n____Editar_____\n")
+    print("1. Editar nombre")
+    print("2. Editar especialidad")
+    print("3. Salir")
+    
     
 def menu_seleccionar_tipo_de_tropas():
     print("\n____Seleccionar grado____\n")
