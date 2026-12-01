@@ -8,7 +8,7 @@ from lógica import (
     gestionar_mostrar_pacientes,
     mostrar_resumen,
 )
-from menus import menu_inicial
+from menus import menu_inicial, menu_modulos
 from persistencia import exportar_datos, guardar_datos
 from utilidades import escoger_opcion
 
@@ -19,7 +19,8 @@ def main():
     centro = Hospital()
     try:
         while programa:
-            menu_inicial()
+            menu_modulos()
+            opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
             match opcion:
                 case 1:
