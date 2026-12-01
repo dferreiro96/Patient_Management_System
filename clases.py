@@ -279,6 +279,11 @@ class Hospital:
         guardar_datos(centro)
         return True
     
+    def modificar_especialidad_medica(self, centro, medico, nueva_especialidad):
+        medico.especialidad = nueva_especialidad
+        guardar_datos(centro)
+        return True
+    
     def modificar_historia(self, centro, paciente, nueva_historia):
         paciente.historia = nueva_historia
         guardar_datos(centro)
