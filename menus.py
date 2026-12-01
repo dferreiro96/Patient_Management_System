@@ -6,13 +6,13 @@ def menu_modulos():
     print("4. Mostrar resumen.")  
     print("5. Salir")
 
-def menu_inicial_paciente():
-    print("\n____MENU____\n")
-    print("1. Añadir paciente.")
-    print("2. Buscar paciente.")
-    print("3. Mostrar pacientes.")
-    print("4. Editar pacientes.")
-    print("5. Borrar paciente.")
+def menu_inicial_pacientes():
+    print("\n____MENU PACIENTES____\n")
+    print("1. Añadir")
+    print("2. Buscar")
+    print("3. Mostrar")
+    print("4. Editar")
+    print("5. Borrar")
     print("6. Salir")
 
 

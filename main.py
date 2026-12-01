@@ -8,7 +8,7 @@ from lógica import (
     gestionar_mostrar_pacientes,
     mostrar_resumen,
 )
-from menus import menu_inicial, menu_modulos
+from menus import menu_inicial_pacientes, menu_modulos
 from persistencia import exportar_datos, guardar_datos
 from utilidades import escoger_opcion
 
@@ -22,7 +22,7 @@ def main():
             menu_modulos()
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
             if opcion == 1:
-                
+                menu_inicial_pacientes()
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
             match opcion:
                 case 1:
