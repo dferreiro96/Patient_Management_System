@@ -261,19 +261,16 @@ class Hospital:
                 return True
             return False
     
-    def modificar_telefono(self, contacto, nuevo_numero):
-        nuevo_numero_formateado = formatear_numero_de_telefono(nuevo_numero)
-        repetido = self.comprobar_telefono(nuevo_numero_formateado)
-        if not repetido:
-            contacto.telefono = nuevo_numero_formateado
-            self.guardar_json()
-            return True
-        return False
+    def modificar_entidad(self, centro, paciente, nuevo_entidad):
+        paciente.entidad = nuevo_entidad
+        guardar_datos(centro)
+        return True
+
     
     def modificar_correo_electronico(self, contacto, nuevo_email):
         repetido = self.comprobar_correo(nuevo_email)
         if not repetido:
             contacto.correo_electronico = nuevo_email
-            self.guardar_json()
+            guardar_datos()
             return True
         return False
