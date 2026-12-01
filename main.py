@@ -6,7 +6,7 @@ from lógica import (
     gestionar_ingresar_paciente,
     gestionar_mostrar_especialistas,
     gestionar_mostrar_pacientes,
-    mostrar_resumen,
+    mostrar_resumen, gestionar_editar_pacientes
 )
 from menus import menu_inicial_pacientes, menu_modulos
 from persistencia import exportar_datos, guardar_datos

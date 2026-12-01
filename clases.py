@@ -280,3 +280,17 @@ class Hospital:
         paciente.grado_militar = nuevo_grado
         guardar_datos(centro)
         return True
+    
+    def eliminar_contactos(self, retorno):
+        if retorno:
+            self.lista_de_contactos.clear()
+            self.guardar_json()
+            return True
+        return False
+    
+    def eliminar_contactos_por_nombre(self, contacto, retorno):
+        if retorno:
+            self.lista_de_contactos.remove(contacto)
+            self.guardar_json()
+            return True
+        return False
