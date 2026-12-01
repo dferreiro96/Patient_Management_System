@@ -123,7 +123,7 @@ class Hospital:
             else:
                 return nombre
             
-    def comprobar_si_un_paciente_existe(self, nombre):
+    def buscar_paciente_por_nombre(self, nombre):
         for c in self.lista_pacientes:
             if c.nombre == nombre:
                 return c

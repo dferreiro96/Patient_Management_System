@@ -23,14 +23,16 @@ def main():
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
             if opcion == 1:
                 menu_inicial_pacientes()
-            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
-            match opcion:
-                case 1:
-                    gestionar_ingresar_paciente(centro)
-                case 2:
-                    gestionar_busqueda_de_pacientes(centro)
-                case 3:
-                    gestionar_mostrar_pacientes(centro)
+                opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
+                match opcion:
+                    case 1:
+                        gestionar_ingresar_paciente(centro)
+                    case 2:
+                        gestionar_busqueda_de_pacientes(centro)
+                    case 3:
+                        gestionar_mostrar_pacientes(centro)
+                    case 4:
+                        gestionar_editar_pacientes(centro)
                 case 4:
                     gestionar_añadir_especialista(centro)
                 case 5:

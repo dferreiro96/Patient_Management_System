@@ -223,7 +223,50 @@ def gestionar_mostrar_especialistas(centro: Hospital):
     else:
         print("\nNo se han registrado especialistas todavía")
 
-
+def gestionar_editar_pacientes(centro: Hospital):
+    nombre = pedir_nombre()
+    paciente = centro.buscar_paciente_por_nombre(nombre)
+    if paciente is not None:
+        menu_editar_por()
+        opcion = pedir_opcion([1, 2, 3, 4, 5, 6])
+        match opcion:
+            case 1:
+                nuevo_nombre = pedir_nombre()
+                modificar_generica(
+                    centro.modificar_nombre(paciente, nuevo_nombre),
+                    "el nombre del paciente",
+                    "ese nombre",
+                )
+                return True
+            case 2:
+                nuevo_numero = pedir_telefono()
+                modificar_generica(
+                    centro.modificar_telefono(paciente, nuevo_numero),
+                    "el número de teléfono",
+                    "ese número de teléfono",
+                )
+                return True
+            case 3:
+                nuevo_email = pedir_correo_electronico()
+                modificar_generica(
+                    centro.modificar_correo_electronico(paciente, nuevo_email),
+                    "la dirección de correo electrónica",
+                    "esa dirección de correo electrónica",
+                )
+                return True
+            case 4:
+                modificar_fecha_de_cumpleaños(centro, nombre)
+                return True
+            case 5:
+                modificar_etiquetas(centro, nombre)
+            case 6:
+                return
+    else:
+        print("\npaciente no existe")
+        return False
+    
+    
+    
 
 def buscar_paciente_por_historia_clinica(centro: Hospital):
     historia_clinica = pedir_numero_historia_clinica()
