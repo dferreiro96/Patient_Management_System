@@ -398,7 +398,7 @@ def eliminar_especialista(centro: Hospital):
             retorno = confirmacion_borrar(
             f"\n¿Está seguro que desea eliminar el especialista {especialista.nombre} (s/n)?: "
         )
-            eliminado = centro.eliminar_paciente_por_nombre(especialista, retorno, centro)
+            eliminado = centro.eliminar_especialista_por_nombre(especialista, retorno, centro)
             if eliminado:
                 guardar_datos(centro)
                 print(f"\nSe ha eliminado el especialista {especialista.nombre}")
@@ -406,7 +406,7 @@ def eliminar_especialista(centro: Hospital):
             else:
                 print("\nRegresando al menú principal")
                 return
-        print("\nespecialista no existe")
+        print("\nEspecialista no existe")
 
 
 def eliminar_todos_los_pacientes(centro: Hospital):
