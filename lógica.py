@@ -280,7 +280,7 @@ def buscar_paciente_por_historia_clinica(centro: Hospital):
    
 def busqueda_de_pacientes_por_nombre(centro: Hospital):
     nombre = pedir_nombre()
-    paciente = centro.comprobar_si_un_paciente_existe(nombre)
+    paciente = centro.buscar_paciente_por_nombre(nombre)
     if paciente:
         print(paciente)
     else:
