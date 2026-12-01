@@ -312,3 +312,10 @@ class Hospital:
             guardar_datos(centro)
             return True
         return False
+    
+    def eliminar_especialista_por_nombre(self, contacto, retorno, centro):
+        if retorno:
+            self.lista_medicos.remove(contacto)
+            guardar_datos(centro)
+            return True
+        return False

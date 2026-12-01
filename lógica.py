@@ -33,7 +33,7 @@ from utilidades import (
     pedir_nombre,
     pedir_numero_historia_clinica,
     pedir_texto,
-    validar_nombre, modificar_generica, confirmacion_borrar_paciente
+    validar_nombre, modificar_generica, confirmacion_borrar
 )
 from persistencia import guardar_datos
 
@@ -375,7 +375,7 @@ def eliminar_paciente(centro: Hospital):
         nombre = pedir_nombre()
         paciente = centro.buscar_paciente_por_nombre(nombre)
         if paciente is not None:
-            retorno = confirmacion_borrar_paciente(
+            retorno = confirmacion_borrar(
             "\n¿Está seguro que desea eliminar el paciente (s/n)?: "
         )
             eliminado = centro.eliminar_paciente_por_nombre(paciente, retorno, centro)
@@ -395,10 +395,10 @@ def eliminar_especialista(centro: Hospital):
         nombre = pedir_nombre()
         especialista = centro.buscar_especialista_por_nombre(nombre)
         if especialista is not None:
-            retorno = confirmacion_borrar_paciente(
-            "\n¿Está seguro que desea eliminar el especialista (s/n)?: "
+            retorno = confirmacion_borrar(
+            f"\n¿Está seguro que desea eliminar el especialista {especialista.nombre} (s/n)?: "
         )
-            eliminado = centro.eliminar_especialista_por_nombre(especialista, retorno, centro)
+            eliminado = centro.eliminar_paciente_por_nombre(especialista, retorno, centro)
             if eliminado:
                 guardar_datos(centro)
                 print(f"\nSe ha eliminado el especialista {especialista.nombre}")
