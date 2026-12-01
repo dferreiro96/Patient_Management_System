@@ -8,7 +8,7 @@ from lógica import (
     gestionar_mostrar_pacientes,
     mostrar_resumen, gestionar_editar_pacientes, gestionar_eliminar_pacientes
 )
-from menus import menu_inicial_pacientes, menu_modulos
+from menus import menu_inicial_pacientes, menu_modulos, menu_inicial_especialistas
 from persistencia import exportar_datos, guardar_datos
 from utilidades import escoger_opcion
 
@@ -37,8 +37,23 @@ def main():
                         gestionar_eliminar_pacientes(centro)
                     case 6:
                         break
+                    
             elif opcion == 2:
-                
+                menu_inicial_especialistas()
+                opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
+                match opcion:
+                    case 1:
+                        gestionar_añadir_especialista(centro)
+                    case 2:
+                        gestionar_busqueda_de_pacientes(centro)
+                    case 3:
+                        gestionar_mostrar_especialistas(centro)
+                    case 4:
+                        gestionar_editar_pacientes(centro)
+                    case 5:
+                        gestionar_eliminar_pacientes(centro)
+                    case 6:
+                        break 
 
                 case 3:
                     try:

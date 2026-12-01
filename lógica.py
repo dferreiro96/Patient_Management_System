@@ -296,9 +296,7 @@ def gestionar_editar_pacientes(centro: Hospital):
     else:
         print("\nPaciente no existe")
         return False
-    
-    
-    
+        
 
 def buscar_paciente_por_historia_clinica(centro: Hospital):
     historia_clinica = pedir_numero_historia_clinica()
@@ -307,7 +305,6 @@ def buscar_paciente_por_historia_clinica(centro: Hospital):
         print(paciente_buscado)
     else:
         print("\nPaciente no existe")
-
 
    
 def busqueda_de_pacientes_por_nombre(centro: Hospital):
@@ -370,3 +367,15 @@ def gestionar_eliminar_pacientes(centro):
     else:
         return
         
+def gestionar_busqueda_de_especialistas(centro: Hospital):
+    if not centro.lista_medicos:
+        print("\nNo existe registro de médicos")
+    else:
+        menu_busqueda_de_pacientes()
+        opcion = escoger_opcion("\nOpción: ", [1,2,3])
+        if opcion == 1:
+            busqueda_de_pacientes_por_nombre(centro)
+        elif opcion == 2:
+            buscar_paciente_por_historia_clinica(centro)
+        else:
+            return
