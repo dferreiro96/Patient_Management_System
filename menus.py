@@ -102,6 +102,13 @@ def menu_mostrar_pacientes():
     print("2. Ordenados por especialidad")
     print("3. Salir")
     
+def menu_eliminar():
+    print("\n____ELIMINAR____\n")
+    print("1. Paciente específico")
+    print("2. Todos los pacientes")
+    print("3. Salir")
+    
+
 def menu_mostrar_especialistas():
     print("\n____Mostrar especialistas____\n")
     print("1. Ordenados por nombre")
