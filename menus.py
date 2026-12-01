@@ -2,18 +2,18 @@ def menu_modulos():
     print("\n____MENU____\n")
     print("1. Módulo 'Pacientes'.")
     print("2. Módulo 'Médicos'.")
-    print("3. Salir")
+    print("3. Exportar datos.")  
+    print("4. Mostrar resumen.")  
+    print("5. Salir")
 
-def menu_inicial():
+def menu_inicial_paciente():
     print("\n____MENU____\n")
     print("1. Añadir paciente.")
     print("2. Buscar paciente.")
     print("3. Mostrar pacientes.")
-    print("4. Añadir especialista.")
-    print("5. Mostrar especialistas.")
-    print("6. Mostrar resumen.")
-    print("7. Exportar datos.")
-    print("8. Salir")
+    print("4. Editar pacientes.")
+    print("5. Borrar paciente.")
+    print("6. Salir")
 
 
 def menu_agregar_paciente():

@@ -21,6 +21,8 @@ def main():
         while programa:
             menu_modulos()
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
+            if opcion == 1:
+                
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
             match opcion:
                 case 1:
