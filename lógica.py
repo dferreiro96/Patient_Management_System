@@ -25,7 +25,7 @@ from menus import (
     menu_mostrar_especialistas,
     menu_mostrar_pacientes,
     menu_seleccionar_tipo_de_tropas,
-    menu_tipo_de_paciente, menu_editar_por
+    menu_tipo_de_paciente, menu_editar_por, menu_seleccionar_tipo_de_tropas_modificado
 )
 from utilidades import (
     escoger_opcion,
@@ -95,27 +95,7 @@ def datos_generales_del_paciente(nombre):
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
     if opcion == 1:
         menu_grados_terrestres()
-        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
-        if opcion == 1:
-            grado = "Cor."
-        elif opcion == 2:
-            grado = "Tte Cor."
-        elif opcion == 3:
-            grado = "May."
-        elif opcion == 4:
-            grado = "Cap."
-        elif opcion == 5:
-            grado = "1er Tte."
-        elif opcion == 6:
-            grado = "Tte."
-        elif opcion == 7:
-            grado = "Sub Tte."
-        elif opcion == 8:
-            grado = "SO."
-        elif opcion == 9:
-            grado = "Comb."
-        elif opcion == 10:
-            grado = "Sold."
+       
 
     elif opcion == 2:
         menu_grados_armada()
@@ -152,7 +132,30 @@ def datos_generales_del_paciente(nombre):
     entidad = pedir_texto("\nEntidad: ")
     return grado, sexo, edad, entidad # type: ignore
 
-
+def seleccionar_grados_terrestres():
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    if opcion == 1:
+        grado = "Cor."
+    elif opcion == 2:
+        grado = "Tte Cor."
+    elif opcion == 3:
+        grado = "May."
+    elif opcion == 4:
+        grado = "Cap."
+    elif opcion == 5:
+        grado = "1er Tte."
+    elif opcion == 6:
+        grado = "Tte."
+    elif opcion == 7:
+        grado = "Sub Tte."
+    elif opcion == 8:
+        grado = "SO."
+    elif opcion == 9:
+        grado = "Comb."
+    else:
+        grado = "Sold."
+    return grado
+    
 def gestionar_ingresar_paciente(centro: Hospital):
     nombre = centro.validar_paciente()
     menu_agregar_paciente()
@@ -270,7 +273,10 @@ def gestionar_editar_pacientes(centro: Hospital):
                 )
                 return True
             case 4:
-                menu_seleccionar_tipo_de_tropas()
+                menu_seleccionar_tipo_de_tropas_modificado()
+                opcion = escoger_opcion("\nOpción: ", [1,2,3])
+                if opcion == 1:
+                    
                 nuevo_grado = pedir_ci(centro)
                 modificar_generica(
                     centro.modificar_ci(centro, paciente, nuevo_ci),
