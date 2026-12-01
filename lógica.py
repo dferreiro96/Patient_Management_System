@@ -262,7 +262,7 @@ def gestionar_editar_pacientes(centro: Hospital):
             case 6:
                 return
     else:
-        print("\npaciente no existe")
+        print("\nPaciente no existe")
         return False
     
     
