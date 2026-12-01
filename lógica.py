@@ -94,10 +94,9 @@ def datos_generales_del_paciente(nombre):
     menu_seleccionar_tipo_de_tropas()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
     if opcion == 1:
-        menu_grados_terrestres()
         grado = seleccionar_grados_terrestres()
     elif opcion == 2:
-       
+       grado = seleccionar_grados_armada()
     elif opcion == 3:
         grado = "Civil"
     else:
@@ -115,6 +114,7 @@ def datos_generales_del_paciente(nombre):
     return grado, sexo, edad, entidad # type: ignore
 
 def seleccionar_grados_terrestres():
+    menu_grados_terrestres()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     if opcion == 1:
         grado = "Cor."
