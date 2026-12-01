@@ -1,11 +1,4 @@
-def menu_hospitales(lista_de_hospitales):
-    lista_de_hospitales.sort(key=lambda x: x.nombre)
-    cantidad_de_hospitales_en_la_lista = len(lista_de_hospitales)
-    print("\n____Institución Hospitalaria____\n")
-    for i, hosp in enumerate(lista_de_hospitales, start=1):
-        print(f"{i}. {hosp.nombre}")
-    print("-------------------")
-    print(f"{cantidad_de_hospitales_en_la_lista + 1}. Salir")
+
 
 
 def menu_inicial():
