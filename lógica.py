@@ -25,7 +25,7 @@ from menus import (
     menu_mostrar_especialistas,
     menu_mostrar_pacientes,
     menu_seleccionar_tipo_de_tropas,
-    menu_tipo_de_paciente, menu_editar_por, menu_seleccionar_tipo_de_tropas_modificado
+    menu_tipo_de_paciente, menu_editar_por, menu_seleccionar_tipo_de_tropas_modificado, menu_eliminar
 )
 from utilidades import (
     escoger_opcion,
@@ -325,7 +325,7 @@ def mostrar_resumen(centro: Hospital):
         print("\nNo se ha guardado ningún dato todavía")
 
 
-def eliminar_contacto(centro: Hospital):
+def eliminar_paciente(centro: Hospital):
     if not centro.lista_pacientes:
         print("\nAún no ha registrado ningún paciente")
     else:
@@ -337,6 +337,7 @@ def eliminar_contacto(centro: Hospital):
         )
             eliminado = centro.eliminar_paciente_por_nombre(paciente, retorno, centro)
             if eliminado:
+                guardar_datos(centro)
                 print(f"\nSe ha eliminado el paciente {paciente.nombre}")
                 return
             else:
@@ -354,9 +355,18 @@ def eliminar_todos_los_pacientes(centro: Hospital):
         )
         eliminado = centro.eliminar_pacientes(retorno, centro)
         if eliminado:
+            guardar_datos(centro)
             print("\nSe han eliminado todos los pacientes")
         else:
             print("\nRegresando al menú principal")
 
-def gestionar_eliminar_pacientes():
-    
+def gestionar_eliminar_pacientes(centro):
+    menu_eliminar()
+    opcion = escoger_opcion("\nOpción: ", [1,2,3])
+    if opcion == 1:
+        eliminar_paciente(centro)
+    elif opcion == 2:
+        eliminar_todos_los_pacientes(centro)
+    else:
+        return
+        
