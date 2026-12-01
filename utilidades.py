@@ -69,3 +69,13 @@ def modificar_generica(funcion, mensaje, mensaje2):
         print(f"\nHa editado {mensaje} correctamente.")
     else:
         print(f"\nYa existe un contacto con {mensaje2}")
+        
+def confirmacion_borrar_paciente(mensaje):
+    while True:
+        seguro = input(mensaje).strip().lower()
+        if seguro in ("s", "si", "sí"):
+            return True
+        elif seguro in ("n", "no"):
+            return False
+        else:
+            print("\nNo válido")
