@@ -95,27 +95,9 @@ def datos_generales_del_paciente(nombre):
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
     if opcion == 1:
         menu_grados_terrestres()
-       
-
+        grado = seleccionar_grados_terrestres()
     elif opcion == 2:
-        menu_grados_armada()
-        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
-        if opcion == 1:
-            grado = "Cap Navío."
-        elif opcion == 2:
-            grado = "Cap Frag."
-        elif opcion == 3:
-            grado = "Cap Corb."
-        elif opcion == 4:
-            grado = "Tte Navío."
-        elif opcion == 5:
-            grado = "Tte Frag."
-        elif opcion == 6:
-            grado = "Tte Corb."
-        elif opcion == 7:
-            grado = "Alférez."
-        elif opcion == 8:
-            grado = "Marinero"
+       
     elif opcion == 3:
         grado = "Civil"
     else:
@@ -155,7 +137,28 @@ def seleccionar_grados_terrestres():
     else:
         grado = "Sold."
     return grado
-    
+ 
+def seleccionar_grados_armada():
+    menu_grados_armada()
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
+    if opcion == 1:
+        grado = "Cap Navío."
+    elif opcion == 2:
+        grado = "Cap Frag."
+    elif opcion == 3:
+        grado = "Cap Corb."
+    elif opcion == 4:
+        grado = "Tte Navío."
+    elif opcion == 5:
+        grado = "Tte Frag."
+    elif opcion == 6:
+        grado = "Tte Corb."
+    elif opcion == 7:
+        grado = "Alférez."
+    else:
+        grado = "Marinero"
+    return grado
+   
 def gestionar_ingresar_paciente(centro: Hospital):
     nombre = centro.validar_paciente()
     menu_agregar_paciente()
