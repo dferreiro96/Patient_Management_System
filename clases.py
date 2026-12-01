@@ -98,11 +98,12 @@ class Hospital:
         self.lista_pacientes, self.lista_medicos = self.descargar_datos()
         
     
-    def comprobar_nombre(self, nombre):
+    def comprobar_nombre_paciente(self, nombre):
         return bool(
-            any(nombre == contacto.nombre for contacto in self.lista_de_contactos)
+            any(nombre == paciente.nombre for paciente in self.lista_pacientes)
         )
         
+    
     def validar_medico(self):
         while True:
             nombre = validar_nombre("\nIntroduzca el nombre del médico: ")
