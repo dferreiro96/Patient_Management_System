@@ -138,6 +138,11 @@ class Hospital:
             if c.nombre == nombre:
                 return c
             
+    def buscar_especialista_por_nombre(self, nombre):
+        for c in self.lista_medicos:
+            if c.nombre == nombre:
+                return c
+            
     def buscar_paciente_por_historia_clinica(self, historia):
         for c in self.lista_pacientes:
             if c.historia == historia:
