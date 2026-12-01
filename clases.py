@@ -265,12 +265,3 @@ class Hospital:
         paciente.entidad = nuevo_entidad
         guardar_datos(centro)
         return True
-
-    
-    def modificar_correo_electronico(self, contacto, nuevo_email):
-        repetido = self.comprobar_correo(nuevo_email)
-        if not repetido:
-            contacto.correo_electronico = nuevo_email
-            guardar_datos()
-            return True
-        return False
