@@ -297,6 +297,61 @@ def gestionar_editar_pacientes(centro: Hospital):
         print("\nPaciente no existe")
         return False
         
+def gestionar_editar_especialistas(centro: Hospital):
+    nombre = pedir_nombre()
+    especialista = centro.buscar_especialista_por_nombre(nombre)
+    if especialista is not None:
+        menu_editar_por()
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
+        match opcion:
+            case 1:
+                nuevo_nombre = pedir_nombre()
+                modificar_generica(
+                    centro.modificar_nombre(centro, paciente, nuevo_nombre),
+                    "el nombre del paciente",
+                    "ese nombre",
+                )
+                return True
+            case 2:
+                nueva_historia = pedir_historia_clinica(centro)
+                modificar_generica(
+                    centro.modificar_historia(centro, paciente, nueva_historia),
+                    "el número de historia clínica",
+                    "ese número de historia clínica",
+                )
+                return True
+            case 3:
+                nuevo_ci = pedir_ci(centro)
+                modificar_generica(
+                    centro.modificar_ci(centro, paciente, nuevo_ci),
+                    "el número de identidad",
+                    "ese número de identidad",
+                )
+                return True
+            case 4:
+                menu_seleccionar_tipo_de_tropas_modificado()
+                opcion = escoger_opcion("\nOpción: ", [1,2,3])
+                if opcion == 1:
+                    grado = seleccionar_grados_terrestres()
+                elif opcion == 2:
+                    grado = seleccionar_grados_armada()
+                else:
+                    return
+                modificar_generica(
+                    centro.modificar_grado(centro, paciente, grado),
+                    "el grado militar",
+                    "ese grado militar",
+                )
+                return True
+            case 5:
+                pass
+            case 6:
+                return
+    else:
+        print("\nPaciente no existe")
+        return False
+        
+
 
 def buscar_paciente_por_historia_clinica(centro: Hospital):
     historia_clinica = pedir_numero_historia_clinica()

@@ -6,7 +6,7 @@ from lógica import (
     gestionar_ingresar_paciente,
     gestionar_mostrar_especialistas,
     gestionar_mostrar_pacientes,
-    mostrar_resumen, gestionar_editar_pacientes, gestionar_eliminar_pacientes
+    mostrar_resumen, gestionar_editar_pacientes, gestionar_eliminar_pacientes, gestionar_busqueda_de_especialistas
 )
 from menus import menu_inicial_pacientes, menu_modulos, menu_inicial_especialistas
 from persistencia import exportar_datos, guardar_datos
@@ -45,7 +45,7 @@ def main():
                     case 1:
                         gestionar_añadir_especialista(centro)
                     case 2:
-                        gestionar_busqueda_de_pacientes(centro)
+                        gestionar_busqueda_de_especialistas(centro)
                     case 3:
                         gestionar_mostrar_especialistas(centro)
                     case 4:
