@@ -325,7 +325,7 @@ def mostrar_resumen(centro: Hospital):
         print("\nNo se ha guardado ningún dato todavía")
 
 
-def gestionar_eliminar_contacto(centro: Hospital):
+def eliminar_contacto(centro: Hospital):
     if not centro.lista_pacientes:
         print("\nAún no ha registrado ningún paciente")
     else:
@@ -335,25 +335,28 @@ def gestionar_eliminar_contacto(centro: Hospital):
             retorno = confirmacion_borrar_paciente(
             "\n¿Está seguro que desea eliminar el paciente (s/n)?: "
         )
-            eliminado = centro.eliminar_pacientes_por_nombre(paciente, retorno)
+            eliminado = centro.eliminar_paciente_por_nombre(paciente, retorno, centro)
             if eliminado:
                 print(f"\nSe ha eliminado el paciente {paciente.nombre}")
                 return
             else:
                 print("\nRegresando al menú principal")
                 return
-        print("\npaciente no existe")
+        print("\nPaciente no existe")
 
 
-def gestionar_eliminar_todos_los_pacientes(centro: Hospital):
-    if not centro.lista_de_pacientes:
+def eliminar_todos_los_pacientes(centro: Hospital):
+    if not centro.lista_pacientes:
         print("\nAún no ha guardado ningún paciente")
     else:
-        retorno = confirmacion_borrar_pacientes(
+        retorno = confirmacion_borrar_paciente(
             "\n¿Está seguro que desea eliminar TODOS los pacientes (s/n)?: "
         )
-        eliminado = centro.eliminar_pacientes(retorno)
+        eliminado = centro.eliminar_pacientes(retorno, centro)
         if eliminado:
             print("\nSe han eliminado todos los pacientes")
         else:
             print("\nRegresando al menú principal")
+
+def gestionar_eliminar_pacientes():
+    
