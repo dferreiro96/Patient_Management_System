@@ -1,7 +1,7 @@
 from utilidades import validar_nombre
 import shutil
 import json
-
+from persistencia import guardar_datos
     
 
 class Paciente:
@@ -253,11 +253,11 @@ class Hospital:
         self.mostrar_pacientes_ordenados_por_nombre()
 
 
-    def modificar_nombre(self, contacto, nuevo_nombre):
-            repetido = self.comprobar_nombre(nuevo_nombre)
+    def modificar_nombre(self, centro, paciente, nuevo_nombre):
+            repetido = self.comprobar_nombre_paciente(nuevo_nombre)
             if not repetido:
-                contacto.nombre = nuevo_nombre
-                self.guardar_json()
+                paciente.nombre = nuevo_nombre
+                guardar_datos(centro)
                 return True
             return False
     
