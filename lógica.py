@@ -33,7 +33,7 @@ from utilidades import (
     pedir_nombre,
     pedir_numero_historia_clinica,
     pedir_texto,
-    validar_nombre,
+    validar_nombre, modificar_generica
 )
 from persistencia import guardar_datos
 

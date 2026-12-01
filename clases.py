@@ -97,7 +97,12 @@ class Hospital:
         self.nombre = "CEMAS"
         self.lista_pacientes, self.lista_medicos = self.descargar_datos()
         
-
+    
+    def comprobar_nombre(self, nombre):
+        return bool(
+            any(nombre == contacto.nombre for contacto in self.lista_de_contactos)
+        )
+        
     def validar_medico(self):
         while True:
             nombre = validar_nombre("\nIntroduzca el nombre del médico: ")
@@ -241,3 +246,29 @@ class Hospital:
         print("\nLista de pacientes")
         print("____________________")
         self.mostrar_pacientes_ordenados_por_nombre()
+
+
+    def modificar_nombre(self, contacto, nuevo_nombre):
+            repetido = self.comprobar_nombre(nuevo_nombre)
+            if not repetido:
+                contacto.nombre = nuevo_nombre
+                self.guardar_json()
+                return True
+            return False
+    
+    def modificar_telefono(self, contacto, nuevo_numero):
+        nuevo_numero_formateado = formatear_numero_de_telefono(nuevo_numero)
+        repetido = self.comprobar_telefono(nuevo_numero_formateado)
+        if not repetido:
+            contacto.telefono = nuevo_numero_formateado
+            self.guardar_json()
+            return True
+        return False
+    
+    def modificar_correo_electronico(self, contacto, nuevo_email):
+        repetido = self.comprobar_correo(nuevo_email)
+        if not repetido:
+            contacto.correo_electronico = nuevo_email
+            self.guardar_json()
+            return True
+        return False
