@@ -70,7 +70,7 @@ def modificar_generica(funcion, mensaje, mensaje2):
     else:
         print(f"\nYa existe un contacto con {mensaje2}")
         
-def confirmacion_borrar_paciente(mensaje):
+def confirmacion_borrar(mensaje):
     while True:
         seguro = input(mensaje).strip().lower()
         if seguro in ("s", "si", "sí"):
