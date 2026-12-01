@@ -282,15 +282,15 @@ def gestionar_editar_pacientes(centro: Hospital):
                 elif opcion == 2:
                     grado = seleccionar_grados_armada()
                 else:
-                    pass
+                    return
                 modificar_generica(
-                    centro.modificar_ci(centro, paciente, nuevo_ci),
-                    "el número de identidad",
-                    "ese número de identidad",
+                    centro.modificar_grado(centro, paciente, grado),
+                    "el grado militar",
+                    "ese grado militar",
                 )
                 return True
             case 5:
-                modificar_etiquetas(centro, nombre)
+                pass
             case 6:
                 return
     else:
