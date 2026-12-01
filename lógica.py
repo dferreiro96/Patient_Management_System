@@ -323,6 +323,14 @@ def busqueda_de_especialistas_por_nombre(centro: Hospital):
     else:
         print("\nEl especialista no existe")
         
+def busqueda_de_especialistas_por_especialidad(centro: Hospital):
+    especialidad = pedir_texto("\nEspecialidad: ")
+    especialista = centro.buscar_especialista_por_especialidad(especialidad)
+    if especialista:
+        print(especialista)
+    else:
+        print("\nEl especialista no existe")
+        
 def mostrar_resumen(centro: Hospital):
     if len(centro.lista_pacientes) > 0 or len(centro.lista_medicos) > 0:
         centro.mostrar_resumen()
@@ -382,7 +390,7 @@ def gestionar_busqueda_de_especialistas(centro: Hospital):
         menu_busqueda_de_especialistas()
         opcion = escoger_opcion("\nOpción: ", [1,2,3])
         if opcion == 1:
-            busqueda_de_pacientes_por_nombre(centro)
+            busqueda_de_especialistas_por_nombre(centro)
         elif opcion == 2:
             buscar_paciente_por_historia_clinica(centro)
         else:
