@@ -434,11 +434,8 @@ def gestionar_eliminar_pacientes(centro):
         return
     
 def gestionar_eliminar_especialista(centro):
-    eliminar_paciente(centro)
-    elif opcion == 2:
-        eliminar_todos_los_pacientes(centro)
-    else:
-        return
+    eliminar_especialista(centro)
+    return True
         
         
 def gestionar_busqueda_de_especialistas(centro: Hospital):
