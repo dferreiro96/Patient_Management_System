@@ -33,7 +33,7 @@ from utilidades import (
     pedir_nombre,
     pedir_numero_historia_clinica,
     pedir_texto,
-    validar_nombre, modificar_generica
+    validar_nombre, modificar_generica, confirmacion_borrar_paciente
 )
 from persistencia import guardar_datos
 
@@ -332,7 +332,7 @@ def gestionar_eliminar_contacto(centro: Hospital):
         nombre = pedir_nombre()
         paciente = centro.buscar_paciente_por_nombre(nombre)
         if paciente is not None:
-            retorno = confirmacion_borrar_pacientes(
+            retorno = confirmacion_borrar_paciente(
             "\n¿Está seguro que desea eliminar el paciente (s/n)?: "
         )
             eliminado = centro.eliminar_pacientes_por_nombre(paciente, retorno)

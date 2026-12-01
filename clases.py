@@ -281,16 +281,16 @@ class Hospital:
         guardar_datos(centro)
         return True
     
-    def eliminar_contactos(self, retorno):
+    def eliminar_pacientes(self, retorno, centro):
         if retorno:
-            self.lista_de_contactos.clear()
-            self.guardar_json()
+            self.lista_pacientes.clear()
+            guardar_datos(centro)
             return True
         return False
     
-    def eliminar_contactos_por_nombre(self, contacto, retorno):
+    def eliminar_paciente_por_nombre(self, contacto, retorno, centro):
         if retorno:
-            self.lista_de_contactos.remove(contacto)
-            self.guardar_json()
+            self.lista_pacientes.remove(contacto)
+            guardar_datos(centro)
             return True
         return False
