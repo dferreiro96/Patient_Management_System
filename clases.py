@@ -265,3 +265,13 @@ class Hospital:
         paciente.entidad = nuevo_entidad
         guardar_datos(centro)
         return True
+    
+    def modificar_historia(self, centro, paciente, nueva_historia):
+        paciente.historia = nueva_historia
+        guardar_datos(centro)
+        return True
+    
+    def modificar_ci(self, centro, paciente, nuevo_ci):
+        paciente.ci = nuevo_ci
+        guardar_datos(centro)
+        return True
