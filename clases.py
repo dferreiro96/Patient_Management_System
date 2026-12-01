@@ -103,6 +103,10 @@ class Hospital:
             any(nombre == paciente.nombre for paciente in self.lista_pacientes)
         )
         
+    def comprobar_nombre_medicos(self, nombre):
+        return bool(
+            any(nombre == medico.nombre for medico in self.lista_medicos)
+        )       
     
     def validar_medico(self):
         while True:
