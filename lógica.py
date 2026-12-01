@@ -52,6 +52,21 @@ def pedir_historia_clinica(centro:Hospital):
             continue
         return historia
     
+def pedir_ci(centro:Hospital):
+    while True:
+        try:
+            ci = int(input("\nCarné de identidad: "))
+        except ValueError:
+            print("No válido")
+            continue
+        if ci < 100000 or ci > 99999999999:
+            print("No válido")
+            continue
+        if any (ci == p.ci for p in centro.lista_pacientes):
+            print("Ya existe un paciente registrado con ese carné de identidad")
+            continue
+        return ci
+    
 def validar_especialidad_medica(nombre_del_medico):
     especialidad = validar_nombre(f"Introducir especialidad de {nombre_del_medico}: ")
     return especialidad
@@ -228,7 +243,7 @@ def gestionar_editar_pacientes(centro: Hospital):
     paciente = centro.buscar_paciente_por_nombre(nombre)
     if paciente is not None:
         menu_editar_por()
-        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
         match opcion:
             case 1:
                 nuevo_nombre = pedir_nombre()
@@ -239,19 +254,19 @@ def gestionar_editar_pacientes(centro: Hospital):
                 )
                 return True
             case 2:
-                nuevo_numero = pedir_telefono()
+                nueva_historia = pedir_historia_clinica(centro)
                 modificar_generica(
-                    centro.modificar_telefono(paciente, nuevo_numero),
+                    centro.modificar_historia(centro, paciente, nueva_historia),
                     "el número de teléfono",
                     "ese número de teléfono",
                 )
                 return True
             case 3:
-                nuevo_email = pedir_correo_electronico()
+                nuevo_ci = pedir_ci
                 modificar_generica(
-                    centro.modificar_correo_electronico(paciente, nuevo_email),
-                    "la dirección de correo electrónica",
-                    "esa dirección de correo electrónica",
+                    centro.modificar_historia(centro, paciente, nueva_historia),
+                    "el número de teléfono",
+                    "ese número de teléfono",
                 )
                 return True
             case 4:
