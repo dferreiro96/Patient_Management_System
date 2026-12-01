@@ -392,6 +392,6 @@ def gestionar_busqueda_de_especialistas(centro: Hospital):
         if opcion == 1:
             busqueda_de_especialistas_por_nombre(centro)
         elif opcion == 2:
-            buscar_paciente_por_historia_clinica(centro)
+            busqueda_de_especialistas_por_especialidad(centro)
         else:
             return
