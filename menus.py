@@ -25,12 +25,11 @@ def menu_agregar_paciente():
 def menu_editar_por():
     print("\n____Editar_____\n")
     print("1. Editar nombre")
-    print("2. Editar número de teléfono")
-    print("3. Editar número de historia clínica")
-    print("4. Editar carné de identidad")
-    print("5. Editar grado militar")
-    print("6. Cambiar especialidad")
-    print("7. Salir")
+    print("2. Editar número de historia clínica")
+    print("3. Editar carné de identidad")
+    print("4. Editar grado militar")
+    print("5. Cambiar especialidad")
+    print("6. Salir")
     
     
 def menu_seleccionar_tipo_de_tropas():

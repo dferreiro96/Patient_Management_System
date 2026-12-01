@@ -233,7 +233,7 @@ def gestionar_editar_pacientes(centro: Hospital):
             case 1:
                 nuevo_nombre = pedir_nombre()
                 modificar_generica(
-                    centro.modificar_nombre(paciente, nuevo_nombre),
+                    centro.modificar_nombre(centro, paciente, nuevo_nombre),
                     "el nombre del paciente",
                     "ese nombre",
                 )
