@@ -315,12 +315,13 @@ def gestionar_editar_especialistas(centro: Hospital):
             case 2:
                 nuevo_nombre = pedir_texto("\nEspecialidad: ")
                 modificar_generica(
-                    centro.modificar_nombre(centro, especialista, nuevo_nombre),
+                    centro.modificar_especialidad_medica(centro, especialista, nuevo_nombre),
                     "el nombre del especialista",
                     "ese nombre",
                 )
                 return True
-                return
+            case 3:
+                return True
     else:
         print("\nPaciente no existe")
         return False
@@ -411,6 +412,14 @@ def gestionar_eliminar_pacientes(centro):
         eliminar_todos_los_pacientes(centro)
     else:
         return
+    
+def gestionar_eliminar_especialista(centro):
+    eliminar_paciente(centro)
+    elif opcion == 2:
+        eliminar_todos_los_pacientes(centro)
+    else:
+        return
+        
         
 def gestionar_busqueda_de_especialistas(centro: Hospital):
     if not centro.lista_medicos:
