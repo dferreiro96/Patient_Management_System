@@ -257,20 +257,26 @@ def gestionar_editar_pacientes(centro: Hospital):
                 nueva_historia = pedir_historia_clinica(centro)
                 modificar_generica(
                     centro.modificar_historia(centro, paciente, nueva_historia),
-                    "el número de teléfono",
-                    "ese número de teléfono",
+                    "el número de historia clínica",
+                    "ese número de historia clínica",
                 )
                 return True
             case 3:
-                nuevo_ci = pedir_ci
+                nuevo_ci = pedir_ci(centro)
                 modificar_generica(
-                    centro.modificar_historia(centro, paciente, nueva_historia),
-                    "el número de teléfono",
-                    "ese número de teléfono",
+                    centro.modificar_ci(centro, paciente, nuevo_ci),
+                    "el número de identidad",
+                    "ese número de identidad",
                 )
                 return True
             case 4:
-                modificar_fecha_de_cumpleaños(centro, nombre)
+                menu_seleccionar_tipo_de_tropas()
+                nuevo_grado = pedir_ci(centro)
+                modificar_generica(
+                    centro.modificar_ci(centro, paciente, nuevo_ci),
+                    "el número de identidad",
+                    "ese número de identidad",
+                )
                 return True
             case 5:
                 modificar_etiquetas(centro, nombre)
