@@ -25,7 +25,7 @@ from menus import (
     menu_mostrar_especialistas,
     menu_mostrar_pacientes,
     menu_seleccionar_tipo_de_tropas,
-    menu_tipo_de_paciente, menu_editar_por, menu_seleccionar_tipo_de_tropas_modificado, menu_eliminar
+    menu_tipo_de_paciente, menu_editar_por, menu_seleccionar_tipo_de_tropas_modificado, menu_eliminar, menu_busqueda_de_especialistas
 )
 from utilidades import (
     escoger_opcion,
@@ -315,6 +315,14 @@ def busqueda_de_pacientes_por_nombre(centro: Hospital):
     else:
         print("\nEl paciente no existe")
         
+def busqueda_de_especialistas_por_nombre(centro: Hospital):
+    nombre = pedir_nombre()
+    especialista = centro.buscar_especialista_por_nombre(nombre)
+    if especialista:
+        print(especialista)
+    else:
+        print("\nEl especialista no existe")
+        
 def mostrar_resumen(centro: Hospital):
     if len(centro.lista_pacientes) > 0 or len(centro.lista_medicos) > 0:
         centro.mostrar_resumen()
@@ -371,7 +379,7 @@ def gestionar_busqueda_de_especialistas(centro: Hospital):
     if not centro.lista_medicos:
         print("\nNo existe registro de médicos")
     else:
-        menu_busqueda_de_pacientes()
+        menu_busqueda_de_especialistas()
         opcion = escoger_opcion("\nOpción: ", [1,2,3])
         if opcion == 1:
             busqueda_de_pacientes_por_nombre(centro)
