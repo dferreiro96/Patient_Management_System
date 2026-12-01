@@ -14,6 +14,15 @@ def menu_inicial_pacientes():
     print("4. Editar")
     print("5. Borrar")
     print("6. Salir")
+    
+def menu_inicial_especialistas():
+    print("\n____MENU ESPECIALISTAS____\n")
+    print("1. Añadir")
+    print("2. Buscar")
+    print("3. Mostrar")
+    print("4. Editar")
+    print("5. Borrar")
+    print("6. Salir")
 
 
 def menu_agregar_paciente():

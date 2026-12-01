@@ -6,7 +6,7 @@ from lógica import (
     gestionar_ingresar_paciente,
     gestionar_mostrar_especialistas,
     gestionar_mostrar_pacientes,
-    mostrar_resumen, gestionar_editar_pacientes
+    mostrar_resumen, gestionar_editar_pacientes, gestionar_eliminar_pacientes
 )
 from menus import menu_inicial_pacientes, menu_modulos
 from persistencia import exportar_datos, guardar_datos
@@ -33,17 +33,13 @@ def main():
                         gestionar_mostrar_pacientes(centro)
                     case 4:
                         gestionar_editar_pacientes(centro)
-                case 4:
-                    gestionar_añadir_especialista(centro)
-                case 5:
-                    gestionar_mostrar_especialistas(centro)
-                case 6:                 
-                    mostrar_resumen(centro)
-                case 7:
-                    #exportar_datos
-                    pass
-                case 8:
-                    break
+                    case 5:
+                        gestionar_eliminar_pacientes(centro)
+                    case 6:
+                        break
+            elif opcion == 2:
+                
+
                 case 3:
                     try:
                         if lista_de_hospitales:
