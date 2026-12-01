@@ -275,3 +275,8 @@ class Hospital:
         paciente.ci = nuevo_ci
         guardar_datos(centro)
         return True
+
+    def modificar_grado(self, centro, paciente, nuevo_grado):
+        paciente.grado_militar = nuevo_grado
+        guardar_datos(centro)
+        return True

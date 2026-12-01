@@ -202,7 +202,6 @@ def gestionar_ingresar_paciente(centro: Hospital):
             f"\nSe ha añadido al paciente: {anual.grado_militar} {anual.nombre}, {anual.edad} años, sexo {anual.sexo}, entidad: {anual.entidad}, historia clínica: {anual.historia}"
         )
 
-
 def gestionar_busqueda_de_pacientes(centro: Hospital):
     if not centro.lista_pacientes:
         print("\nNo existe registro de pacientes")
@@ -279,8 +278,11 @@ def gestionar_editar_pacientes(centro: Hospital):
                 menu_seleccionar_tipo_de_tropas_modificado()
                 opcion = escoger_opcion("\nOpción: ", [1,2,3])
                 if opcion == 1:
-                    
-                nuevo_grado = pedir_ci(centro)
+                    grado = seleccionar_grados_terrestres()
+                elif opcion == 2:
+                    grado = seleccionar_grados_armada()
+                else:
+                    pass
                 modificar_generica(
                     centro.modificar_ci(centro, paciente, nuevo_ci),
                     "el número de identidad",
