@@ -25,7 +25,7 @@ from menus import (
     menu_mostrar_especialistas,
     menu_mostrar_pacientes,
     menu_seleccionar_tipo_de_tropas,
-    menu_tipo_de_paciente,
+    menu_tipo_de_paciente, menu_editar_por
 )
 from utilidades import (
     escoger_opcion,
@@ -228,7 +228,7 @@ def gestionar_editar_pacientes(centro: Hospital):
     paciente = centro.buscar_paciente_por_nombre(nombre)
     if paciente is not None:
         menu_editar_por()
-        opcion = pedir_opcion([1, 2, 3, 4, 5, 6])
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
         match opcion:
             case 1:
                 nuevo_nombre = pedir_nombre()
