@@ -2,7 +2,6 @@ import csv
 import json
 
 
-
 def guardar_datos(centro):
     datos = convertir_a_diccionario(centro)
     with open("Datos_hospital.json", "w", encoding="utf-8-sig") as archivo:
@@ -30,6 +29,8 @@ def exportar_datos_pacientes(centro):
             "Nombre",
             "Sexo",
             "Edad",
+            "Carné de identidad",
+            "Dirección",
             "Entidad",
             "Historia Clínica",
         ]
@@ -45,6 +46,8 @@ def exportar_datos_pacientes(centro):
                     "Nombre": persona.nombre,
                     "Sexo": persona.sexo,
                     "Edad": persona.edad,
+                    "Carné de identidad": persona.carne_de_identidad,
+                    "Dirección" : persona.direccion,
                     "Entidad": persona.entidad,
                     "Historia Clínica": persona.historia
                     if persona.historia
