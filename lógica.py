@@ -28,7 +28,7 @@ from menus import (
     menu_mostrar_pacientes,
     menu_seleccionar_tipo_de_tropas,
     menu_seleccionar_tipo_de_tropas_modificado,
-    menu_tipo_de_paciente,
+    menu_tipo_de_paciente,menu_inicial_pacientes
 )
 from persistencia import guardar_datos
 from utilidades import (
@@ -578,3 +578,22 @@ def cambiar_tipo_de_paciente(centro, paciente_viejo):
     print(f"\nLa especialidad del paciente ahora es {nuevo_paciente.devolver_tipo()}")
     print()
     print(nuevo_paciente)
+
+
+def modulo_pacientes(centro):
+    menu_inicial_pacientes()
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
+    match opcion:
+        case 1:
+            gestionar_ingresar_paciente(centro)
+        case 2:
+            gestionar_busqueda_de_pacientes(centro)
+        case 3:
+            gestionar_mostrar_pacientes(centro)
+        case 4:
+            gestionar_editar_pacientes(centro)
+        case 5:
+            gestionar_eliminar_pacientes(centro)
+        case 6:
+            pass
+    
