@@ -313,9 +313,9 @@ def gestionar_editar_especialistas(centro: Hospital):
                 )
                 return True
             case 2:
-                nuevo_nombre = pedir_texto("\nEspecialidad: ")
+                nueva_especialidad = pedir_texto("\nEspecialidad: ")
                 modificar_generica(
-                    centro.modificar_especialidad_medica(centro, especialista, nuevo_nombre),
+                    centro.modificar_especialidad_medica(centro, especialista, nueva_especialidad),
                     "el nombre del especialista",
                     "ese nombre",
                 )
