@@ -1,7 +1,7 @@
 def menu_modulos():
     print("\n____MENU____\n")
     print("1. Módulo 'Pacientes'.")
-    print("2. Módulo 'Médicos'.")
+    print("2. Módulo 'Especialistas'.")
     print("3. Exportar datos.")
     print("4. Mostrar resumen.")
     print("5. Salir")
