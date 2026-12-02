@@ -1,12 +1,7 @@
 from clases import Hospital
-from lógica import (
-    modulo_especialistas,
-    modulo_pacientes,
-)
+from lógica import exportar_datos, modulo_especialistas, modulo_pacientes
 from menus import menu_modulos
 from persistencia import (
-    exportar_datos_especialistas,
-    exportar_datos_pacientes,
     guardar_datos,
 )
 from utilidades import escoger_opcion
@@ -20,16 +15,17 @@ def main():
         while programa:
             menu_modulos()
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5])
-            if opcion == 1:
-                modulo_pacientes(centro)
-            elif opcion == 2:
-                modulo_especialistas(centro)
-            elif opcion == 3:
-                
-            elif opcion == 4:
-                centro.mostrar_resumen()
-            else:
-                break
+            match opcion:
+                case 1:
+                    modulo_pacientes(centro)
+                case 2:
+                    modulo_especialistas(centro)
+                case 3:
+                    exportar_datos(centro)
+                case 4:
+                    centro.mostrar_resumen()
+                case 5:
+                    break
 
     except KeyboardInterrupt:
         print("\n\n[!] Programa interrumpido por el usuario (Ctrl+C).")
