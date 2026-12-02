@@ -263,7 +263,7 @@ def gestionar_editar_pacientes(centro: Hospital):
     nombre = pedir_nombre()
     paciente = centro.buscar_paciente_por_nombre(nombre)
     if paciente is not None:
-        if paciente.devolver_tipo() is not Asp:
+        if paciente.devolver_tipo() != "Asp":
             menu_editar_por()
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
             match opcion:
