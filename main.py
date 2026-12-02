@@ -65,12 +65,10 @@ def main():
                 try:
                     if centro.lista_pacientes:
                         exportar_datos_pacientes(centro)
-                        print("\nSe han exportado los datos de los pacientes.")
                     else:
                         print("\nNo se ha añadido ningún paciente. Añada uno primero.")
                     if centro.lista_medicos:
                         exportar_datos_especialistas(centro)
-                        print("\nSe han exportado los datos de los especialistas.")
                     else:
                         print(
                             "\nNo se ha añadido ningún especialista. Añada uno primero."
