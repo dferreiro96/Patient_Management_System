@@ -1,4 +1,3 @@
-
 from clases import (
     NC,
     P_DRON,
@@ -178,7 +177,9 @@ def gestionar_ingresar_paciente(centro: Hospital):
     menu_agregar_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
-        sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(nombre, centro)  # type: ignore
+        sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
+            nombre, centro
+        )  # type: ignore
         aspirante = Asp(grado, nombre, sexo, edad, ci, direccion, entidad)
         centro.añadir_paciente(aspirante)
         guardar_datos(centro)
@@ -186,7 +187,9 @@ def gestionar_ingresar_paciente(centro: Hospital):
             f"\nSe ha añadido al paciente: {aspirante.devolver_tipo()} {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
         )
     elif opcion == 2:
-        sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(nombre, centro)  # type: ignore
+        sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
+            nombre, centro
+        )  # type: ignore
         historia = pedir_historia_clinica(centro)
         menu_tipo_de_paciente()
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
@@ -274,7 +277,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el nombre del paciente",
                         "ese nombre",
                     )
-                    print (paciente)
+                    print(paciente)
                     return True
                 case 2:
                     nueva_historia = pedir_historia_clinica(centro)
@@ -283,7 +286,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el número de historia clínica",
                         "ese número de historia clínica",
                     )
-                    print (paciente)
+                    print(paciente)
                     return True
                 case 3:
                     nuevo_ci = pedir_ci(centro)
@@ -292,7 +295,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el número de identidad",
                         "ese número de identidad",
                     )
-                    print (paciente)
+                    print(paciente)
                 case 4:
                     nueva_direccion = pedir_texto("\nNueva dirección: ")
                     modificar_generica(
@@ -300,7 +303,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "la dirección",
                         "esa dirección",
                     )
-                    print (paciente)
+                    print(paciente)
                     return True
                 case 5:
                     menu_seleccionar_tipo_de_tropas_modificado()
@@ -316,7 +319,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el grado militar",
                         "ese grado militar",
                     )
-                    print (paciente)
+                    print(paciente)
                     return True
                 case 6:
                     pass
@@ -333,7 +336,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el nombre del paciente",
                         "ese nombre",
                     )
-                    print (paciente)
+                    print(paciente)
                     return True
                 case 2:
                     nuevo_ci = pedir_ci(centro)
@@ -342,7 +345,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el número de identidad",
                         "ese número de identidad",
                     )
-                    print (paciente)
+                    print(paciente)
                     return True
 
                 case 3:
@@ -359,7 +362,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el grado militar",
                         "ese grado militar",
                     )
-                    print (paciente)
+                    print(paciente)
                     return True
                 case 4:
                     nueva_direccion = pedir_texto("\nNueva dirección: ")
@@ -368,7 +371,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "la dirección",
                         "esa dirección",
                     )
-                    print (paciente)
+                    print(paciente)
                     return True
                 case 5:
                     return
@@ -536,3 +539,36 @@ def gestionar_busqueda_de_especialistas(centro: Hospital):
             busqueda_de_especialistas_por_especialidad(centro)
         else:
             return
+
+
+def cambiar_tipo_de_paciente(centro, paciente_viejo):
+    opciones = {
+        "1": Asp,
+        "2": PC,
+        "3": PH,
+        "4": PT,
+        "5": Buzo,
+        "6": NC,
+        "7": PB,
+        "8": TMA,
+        "9": Nav,
+        "10": PGM,
+        "11": P_DRON,
+    }
+
+    print("\nSeleccione la nueva especialidad:")
+    for num, clase in opciones.items():
+        print(f"{num}. {clase.__name__}")
+
+    opcion = str(escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]))
+    clase_elegida = opciones[opcion]
+    datos_viejos = paciente_viejo.__dict__.copy()
+    nuevo_paciente = clase_elegida(**datos_viejos)
+
+    for i, p in enumerate(centro.lista_pacientes):
+        if p == paciente_viejo:
+            centro.lista_pacientes[i] = nuevo_paciente
+            break
+
+    centro.guardar_json()
+    print(f"\nLa especialidad del paciente ahora es {nuevo_paciente.devolver_tipo()}")
