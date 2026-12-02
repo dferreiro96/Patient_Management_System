@@ -422,6 +422,7 @@ def buscar_paciente_por_historia_clinica(centro: Hospital):
     historia_clinica = pedir_numero_historia_clinica()
     paciente_buscado = centro.buscar_paciente_por_historia_clinica(historia_clinica)
     if paciente_buscado:
+        print()
         print(paciente_buscado)
     else:
         print("\nPaciente no existe")
@@ -431,6 +432,7 @@ def busqueda_de_pacientes_por_nombre(centro: Hospital):
     nombre = pedir_nombre()
     paciente = centro.buscar_paciente_por_nombre(nombre)
     if paciente:
+        print()
         print(paciente)
     else:
         print("\nEl paciente no existe")
@@ -440,6 +442,7 @@ def busqueda_de_especialistas_por_nombre(centro: Hospital):
     nombre = pedir_nombre()
     especialista = centro.buscar_especialista_por_nombre(nombre)
     if especialista:
+        print()
         print(especialista)
     else:
         print("\nEl especialista no existe")
@@ -449,6 +452,7 @@ def busqueda_de_especialistas_por_especialidad(centro: Hospital):
     especialidad = pedir_texto("\nEspecialidad: ")
     especialista = centro.buscar_especialista_por_especialidad(especialidad)
     if especialista:
+        print()
         print(especialista)
     else:
         print("\nEl especialista no existe")
