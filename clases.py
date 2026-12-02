@@ -250,7 +250,7 @@ class Hospital:
                     else:
                         anual = P_DRON(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["carne_de_identidad"], d["direccion"], d["entidad"], d["historia"])
                         lista_pacientes.append(anual)
-                        
+                print("\nDatos recuperados correctamente")        
                 return lista_pacientes, lista_medicos    
                 
         except FileNotFoundError:
