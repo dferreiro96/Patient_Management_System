@@ -89,7 +89,7 @@ def gestionar_añadir_especialista(centro: Hospital):
         guardar_datos(centro)
         print(f"\nSe ha contratado a {medico}")
     else:
-        print("Ya existe un médico registrado con ese noombre")        
+        print("Ya existe un médico registrado con ese nombre")        
 
 
 def mostrar_relacion_de_medicos(hospital_actual: Hospital):
