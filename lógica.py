@@ -400,6 +400,7 @@ def gestionar_editar_especialistas(centro: Hospital):
                     "el nombre del especialista",
                     "ese nombre",
                 )
+                print(f"\n{especialista}")
                 return True
             case 2:
                 nueva_especialidad = pedir_texto("\nEspecialidad: ")
@@ -410,11 +411,12 @@ def gestionar_editar_especialistas(centro: Hospital):
                     "el nombre del especialista",
                     "ese nombre",
                 )
+                print(f"\n{especialista}")
                 return True
             case 3:
                 return True
     else:
-        print("\nPaciente no existe")
+        print("\nEspecialista no existe")
         return False
 
 
