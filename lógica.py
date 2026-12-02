@@ -322,7 +322,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                     print(paciente)
                     return True
                 case 6:
-                    pass
+                    cambiar_tipo_de_paciente(centro, paciente)
                 case 7:
                     return
         else:
