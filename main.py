@@ -54,19 +54,17 @@ def main():
                         gestionar_eliminar_especialista(centro)
                     case 6:
                         break 
+            elif opcion == 3:
+                try:
+                    if centro.lista_pacientes:
+                        exportar_datos(lista_de_hospitales)
+                    else: 
+                        print("\nNo se ha añadido ningún paciente. Añada uno primero.")
+                except PermissionError:
+                    print(
+                        "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
+                    )
 
-                case 3:
-                    try:
-                        if lista_de_hospitales:
-                            exportar_datos(lista_de_hospitales)
-                        else: 
-                            print("\nNo se ha añadido ningún centro médico. Añada uno primero.")
-                    except PermissionError:
-                        print(
-                            "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
-                        )
-                case 4:
-                    break
 
     except KeyboardInterrupt:
         print("\n\n[!] Programa interrumpido por el usuario (Ctrl+C).")
