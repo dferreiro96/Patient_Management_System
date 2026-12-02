@@ -43,7 +43,7 @@ def menu_editar_por():
     print("5. Editar grado militar")
     print("6. Cambiar especialidad")
     print("7. Salir")
-    
+
 
 def menu_editar_por_asp():
     print("\n____Editar_____\n")
