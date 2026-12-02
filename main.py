@@ -1,15 +1,22 @@
-
 from clases import Hospital
 from lógica import (
     gestionar_añadir_especialista,
+    gestionar_busqueda_de_especialistas,
     gestionar_busqueda_de_pacientes,
+    gestionar_editar_especialistas,
+    gestionar_editar_pacientes,
+    gestionar_eliminar_especialista,
+    gestionar_eliminar_pacientes,
     gestionar_ingresar_paciente,
     gestionar_mostrar_especialistas,
     gestionar_mostrar_pacientes,
-    mostrar_resumen, gestionar_editar_pacientes, gestionar_eliminar_pacientes, gestionar_busqueda_de_especialistas, gestionar_editar_especialistas, gestionar_eliminar_especialista
 )
-from menus import menu_inicial_pacientes, menu_modulos, menu_inicial_especialistas
-from persistencia import exportar_datos_pacientes, exportar_datos_especialistas, guardar_datos
+from menus import menu_inicial_especialistas, menu_inicial_pacientes, menu_modulos
+from persistencia import (
+    exportar_datos_especialistas,
+    exportar_datos_pacientes,
+    guardar_datos,
+)
 from utilidades import escoger_opcion
 
 
@@ -37,7 +44,7 @@ def main():
                         gestionar_eliminar_pacientes(centro)
                     case 6:
                         break
-                    
+
             elif opcion == 2:
                 menu_inicial_especialistas()
                 opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
@@ -53,19 +60,21 @@ def main():
                     case 5:
                         gestionar_eliminar_especialista(centro)
                     case 6:
-                        break 
+                        break
             elif opcion == 3:
                 try:
                     if centro.lista_pacientes:
                         exportar_datos_pacientes(centro)
                         print("\nSe han exportado los datos de los pacientes.")
-                    else: 
+                    else:
                         print("\nNo se ha añadido ningún paciente. Añada uno primero.")
                     if centro.lista_medicos:
                         exportar_datos_especialistas(centro)
                         print("\nSe han exportado los datos de los especialistas.")
-                    else: 
-                        print("\nNo se ha añadido ningún especialista. Añada uno primero.")
+                    else:
+                        print(
+                            "\nNo se ha añadido ningún especialista. Añada uno primero."
+                        )
                 except PermissionError:
                     print(
                         "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
@@ -74,7 +83,6 @@ def main():
                 centro.mostrar_resumen()
             else:
                 break
-
 
     except KeyboardInterrupt:
         print("\n\n[!] Programa interrumpido por el usuario (Ctrl+C).")
