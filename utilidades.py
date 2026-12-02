@@ -1,5 +1,3 @@
-
-
 def validar_nombre(mensaje):
     while True:
         nombre = pedir_texto(mensaje)
@@ -40,22 +38,26 @@ def pedir_texto(mensaje):
     nombre = input(mensaje).strip()
     return nombre
 
+
 def pedir_sexo():
     while True:
-        sexo = input("Introduzca el sexo (F/M): ") .strip() .title()
+        sexo = input("Introduzca el sexo (F/M): ").strip().title()
         if sexo not in ("M", "F"):
             print("Introduzca 'F' para femenino o 'M' para masculino según corresponda")
             continue
         return sexo
-    
+
 
 def pedir_nombre():
     return input("\nNombre del paciente: ").title().strip()
 
+
 def pedir_numero_historia_clinica():
     while True:
         try:
-            historia = int(input("\nIntroduzca el número de historia clínica a buscar: "))
+            historia = int(
+                input("\nIntroduzca el número de historia clínica a buscar: ")
+            )
         except ValueError:
             print("\nNo válido. Introduzca un número entre 1 y 100000")
             continue
@@ -63,13 +65,15 @@ def pedir_numero_historia_clinica():
             print("\nNo válido. Introduzca un número entre 1 y 100000")
             continue
         return historia
-        
+
+
 def modificar_generica(funcion, mensaje, mensaje2):
     if funcion:
         print(f"\nHa editado {mensaje} correctamente.")
     else:
         print(f"\nYa existe un contacto con {mensaje2}")
-        
+
+
 def confirmacion_borrar(mensaje):
     while True:
         seguro = input(mensaje).strip().lower()
