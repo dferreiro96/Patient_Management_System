@@ -274,6 +274,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el nombre del paciente",
                         "ese nombre",
                     )
+                    print (paciente)
                     return True
                 case 2:
                     nueva_historia = pedir_historia_clinica(centro)
@@ -282,6 +283,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el número de historia clínica",
                         "ese número de historia clínica",
                     )
+                    print (paciente)
                     return True
                 case 3:
                     nuevo_ci = pedir_ci(centro)
@@ -290,6 +292,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el número de identidad",
                         "ese número de identidad",
                     )
+                    print (paciente)
                     return True
                 case 4:
                     menu_seleccionar_tipo_de_tropas_modificado()
@@ -305,6 +308,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el grado militar",
                         "ese grado militar",
                     )
+                    print (paciente)
                     return True
                 case 5:
                     pass
@@ -321,6 +325,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el nombre del paciente",
                         "ese nombre",
                     )
+                    print (paciente)
                     return True
                 case 2:
                     nuevo_ci = pedir_ci(centro)
@@ -329,6 +334,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el número de identidad",
                         "ese número de identidad",
                     )
+                    print (paciente)
                     return True
 
                 case 3:
@@ -345,6 +351,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "el grado militar",
                         "ese grado militar",
                     )
+                    print (paciente)
                     return True
                 case 4:
                     nueva_direccion = pedir_texto("\nNueva dirección: ")
@@ -353,6 +360,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "la dirección",
                         "esa dirección",
                     )
+                    print (paciente)
                     return True
                 case 5:
                     return

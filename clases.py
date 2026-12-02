@@ -308,9 +308,9 @@ class Hospital:
         return True
     
     def modificar_direccion(self, centro, paciente, nueva_direccion):
-            paciente.direccion = nueva_direccion
-            guardar_datos(centro)
-            return True
+        paciente.direccion = nueva_direccion
+        guardar_datos(centro)
+        return True
     
     def eliminar_pacientes(self, retorno, centro):
         if retorno:
