@@ -69,9 +69,9 @@ def pedir_numero_historia_clinica():
 
 def modificar_generica(funcion, mensaje, mensaje2):
     if funcion:
-        print(f"\nHa editado {mensaje} correctamente.")
+        print(f"\nHa editado {mensaje} correctamente.\n")
     else:
-        print(f"\nYa existe un contacto con {mensaje2}")
+        print(f"\nYa existe un contacto con {mensaje2}\n")
 
 
 def confirmacion_borrar(mensaje):
