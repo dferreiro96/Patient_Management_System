@@ -42,6 +42,15 @@ def menu_editar_por():
     print("4. Editar grado militar")
     print("5. Cambiar especialidad")
     print("6. Salir")
+    
+
+def menu_editar_por_asp():
+    print("\n____Editar_____\n")
+    print("1. Editar nombre")
+    print("2. Editar carné de identidad")
+    print("3. Editar grado militar")
+    print("4. Cambiar especialidad")
+    print("5. Salir")
 
 
 def menu_editar_por_especialistas():
