@@ -570,5 +570,5 @@ def cambiar_tipo_de_paciente(centro, paciente_viejo):
             centro.lista_pacientes[i] = nuevo_paciente
             break
 
-    centro.guardar_json()
+    guardar_datos(centro)
     print(f"\nLa especialidad del paciente ahora es {nuevo_paciente.devolver_tipo()}")
