@@ -183,7 +183,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
         centro.añadir_paciente(aspirante)
         guardar_datos(centro)
         print(
-            f"\nSe ha añadido al paciente: {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
+            f"\nSe ha añadido al paciente: {aspirante.devolver_tipo()} {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
         )
     elif opcion == 2:
         sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(nombre, centro)  # type: ignore
@@ -213,7 +213,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
         centro.añadir_paciente(anual)
         guardar_datos(centro)
         print(
-            f"\nSe ha añadido al paciente: {anual.grado_militar} {anual.nombre}, {anual.edad} años, sexo {anual.sexo}, entidad: {anual.entidad}, historia clínica: {anual.historia}"
+            f"\nSe ha añadido al paciente: {anual.devolver_tipo()} {anual.grado_militar} {anual.nombre}, {anual.edad} años, sexo {anual.sexo}, entidad: {anual.entidad}, historia clínica: {anual.historia}"
         )
 
 
