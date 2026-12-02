@@ -1,12 +1,16 @@
 import csv
 import json
-from clases import  NC, P_DRON,    PB,    PC,    PGM,    PH,    PT,    TMA,    Asp,    Buzo,    Hospital,    Medico,    Nav
+
+from clases import (
+    Hospital,
+)
 
 
 def guardar_datos(centro: Hospital):
     datos = convertir_a_diccionario(centro)
     with open("Datos_hospital.json", "w", encoding="utf-8-sig") as archivo:
         json.dump(datos, archivo, ensure_ascii=False, indent=4)
+
 
 def convertir_a_diccionario(centro: Hospital):
     datos_para_json = []
@@ -18,10 +22,8 @@ def convertir_a_diccionario(centro: Hospital):
     return datos_para_json
 
 
-
-
 def exportar_datos_pacientes(centro: Hospital):
-    
+
     nombre_del_archivo = "Reporte_Pacientes.csv"
     with open(nombre_del_archivo, mode="w", encoding="utf-8", newline="") as archivo:
         columnas = [
@@ -36,9 +38,8 @@ def exportar_datos_pacientes(centro: Hospital):
         ]
         escritor = csv.DictWriter(archivo, fieldnames=columnas)
         escritor.writeheader()
-        
+
         for persona in centro.lista_pacientes:
-            
             escritor.writerow(
                 {
                     "Centro": centro.nombre,
@@ -47,7 +48,9 @@ def exportar_datos_pacientes(centro: Hospital):
                     "Sexo": persona.sexo,
                     "Edad": persona.edad,
                     "Entidad": persona.entidad,
-                    "Historia Clínica": persona.historia if persona.historia else "Ninguna"
+                    "Historia Clínica": persona.historia
+                    if persona.historia
+                    else "Ninguna",
                 }
             )
 
@@ -57,30 +60,22 @@ def exportar_datos_pacientes(centro: Hospital):
 
 
 def exportar_datos_especialistas(centro: Hospital):
-    
+
     nombre_del_archivo = "Reporte_Especialistas.csv"
     with open(nombre_del_archivo, mode="w", encoding="utf-8", newline="") as archivo:
-        columnas = [
-            "Centro",
-            "Especialidad",
-            "Nombre"
-        ]
+        columnas = ["Centro", "Especialidad", "Nombre"]
         escritor = csv.DictWriter(archivo, fieldnames=columnas)
         escritor.writeheader()
-        
+
         for persona in centro.lista_medicos:
-            
             escritor.writerow(
                 {
                     "Centro": centro.nombre,
                     "Especialidad": persona.especialidad,
-                    "Nombre": persona.nombre
+                    "Nombre": persona.nombre,
                 }
             )
 
         print(
             f"\nSe han exportado los datos correctamente al archivo llamado: {nombre_del_archivo}"
         )
-
-
-
