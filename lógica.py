@@ -390,6 +390,7 @@ def gestionar_editar_especialistas(centro: Hospital):
     nombre = pedir_nombre()
     especialista = centro.buscar_especialista_por_nombre(nombre)
     if especialista is not None:
+        print(f"\n{especialista}")
         menu_editar_por_especialistas()
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
         match opcion:
@@ -400,7 +401,7 @@ def gestionar_editar_especialistas(centro: Hospital):
                     "el nombre del especialista",
                     "ese nombre",
                 )
-                print(f"\n{especialista}")
+                print(especialista)
                 return True
             case 2:
                 nueva_especialidad = pedir_texto("\nEspecialidad: ")
@@ -411,7 +412,7 @@ def gestionar_editar_especialistas(centro: Hospital):
                     "el nombre del especialista",
                     "ese nombre",
                 )
-                print(f"\n{especialista}")
+                print(especialista)
                 return True
             case 3:
                 return True
