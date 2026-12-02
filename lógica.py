@@ -82,11 +82,14 @@ def validar_especialidad_medica(nombre_del_medico):
 
 def gestionar_añadir_especialista(centro: Hospital):
     nombre_del_medico = centro.validar_medico()
-    especialidad = validar_especialidad_medica(nombre_del_medico)
-    medico = Medico(nombre_del_medico, especialidad)
-    centro.añadir_medico(medico)
-    guardar_datos(centro)
-    print(f"\nSe ha contratado a {medico}")
+    if nombre_del_medico is not None:
+        especialidad = validar_especialidad_medica(nombre_del_medico)
+        medico = Medico(nombre_del_medico, especialidad)
+        centro.añadir_medico(medico)
+        guardar_datos(centro)
+        print(f"\nSe ha contratado a {medico}")
+    else:
+        print("Ya existe un médico registrado con ese noombre")        
 
 
 def mostrar_relacion_de_medicos(hospital_actual: Hospital):
