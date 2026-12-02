@@ -69,7 +69,7 @@ def pedir_ci(centro: Hospital):
         if ci < 100000 or ci > 99999999999:
             print("No válido")
             continue
-        if any(ci == p.ci for p in centro.lista_pacientes):
+        if any(ci == p.carne_de_identidad for p in centro.lista_pacientes):
             print("Ya existe un paciente registrado con ese carné de identidad")
             continue
         return ci
@@ -118,6 +118,7 @@ def datos_generales_del_paciente(nombre):
     else:
         return
     edad = pedir_edad(f"\nIntroducir edad de {nombre}: ")
+    ci = pedir_ci()
     entidad = pedir_texto("\nEntidad: ")
     return grado, sexo, edad, entidad  # type: ignore
 
@@ -176,7 +177,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
         grado, sexo, edad, entidad = datos_generales_del_paciente(nombre)  # type: ignore
-        aspirante = Asp(grado, nombre, sexo, edad, entidad)
+        aspirante = Asp(grado, nombre, sexo, edad, carne, direccion, entidad)
         centro.añadir_paciente(aspirante)
         guardar_datos(centro)
         print(
