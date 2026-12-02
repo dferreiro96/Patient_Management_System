@@ -265,6 +265,7 @@ def gestionar_mostrar_especialistas(centro: Hospital):
 def gestionar_editar_pacientes(centro: Hospital):
     nombre = pedir_nombre()
     paciente = centro.buscar_paciente_por_nombre(nombre)
+    print (paciente)
     if paciente is not None:
         if paciente.devolver_tipo() != "Asp":
             menu_editar_por()
@@ -572,3 +573,4 @@ def cambiar_tipo_de_paciente(centro, paciente_viejo):
 
     guardar_datos(centro)
     print(f"\nLa especialidad del paciente ahora es {nuevo_paciente.devolver_tipo()}")
+    print(nuevo_paciente)
