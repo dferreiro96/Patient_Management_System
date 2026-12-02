@@ -98,7 +98,15 @@ def mostrar_relacion_de_medicos(hospital_actual: Hospital):
         return hospital_actual.lista_medicos
 
 
-def datos_generales_del_paciente(nombre):
+def datos_generales_del_paciente(nombre, centro):
+    menu_escoger_sexo()
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
+    if opcion == 1:
+        sexo = "M"
+    elif opcion == 2:
+        sexo = "F"
+    else:
+        return
     menu_seleccionar_tipo_de_tropas()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
     if opcion == 1:
@@ -109,18 +117,11 @@ def datos_generales_del_paciente(nombre):
         grado = "Civil"
     else:
         return
-    menu_escoger_sexo()
-    opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
-    if opcion == 1:
-        sexo = "M"
-    elif opcion == 2:
-        sexo = "F"
-    else:
-        return
     edad = pedir_edad(f"\nIntroducir edad de {nombre}: ")
-    ci = pedir_ci()
+    ci = pedir_ci(centro)
+    direccion = pedir_texto("\nDirección: ")
     entidad = pedir_texto("\nEntidad: ")
-    return grado, sexo, edad, entidad  # type: ignore
+    return sexo, grado, edad, ci, direccion, entidad  # type: ignore
 
 
 def seleccionar_grados_terrestres():
