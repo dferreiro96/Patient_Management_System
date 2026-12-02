@@ -1,5 +1,3 @@
-import shutil
-import json
 
 from clases import (
     NC,
@@ -18,26 +16,34 @@ from clases import (
 )
 from menus import (
     menu_agregar_paciente,
+    menu_busqueda_de_especialistas,
     menu_busqueda_de_pacientes,
+    menu_editar_por,
+    menu_editar_por_especialistas,
+    menu_eliminar,
     menu_escoger_sexo,
     menu_grados_armada,
     menu_grados_terrestres,
     menu_mostrar_especialistas,
     menu_mostrar_pacientes,
     menu_seleccionar_tipo_de_tropas,
-    menu_tipo_de_paciente, menu_editar_por, menu_seleccionar_tipo_de_tropas_modificado, menu_eliminar, menu_busqueda_de_especialistas, menu_editar_por_especialistas
+    menu_seleccionar_tipo_de_tropas_modificado,
+    menu_tipo_de_paciente,
 )
+from persistencia import guardar_datos
 from utilidades import (
+    confirmacion_borrar,
     escoger_opcion,
+    modificar_generica,
     pedir_edad,
     pedir_nombre,
     pedir_numero_historia_clinica,
     pedir_texto,
-    validar_nombre, modificar_generica, confirmacion_borrar
+    validar_nombre,
 )
-from persistencia import guardar_datos
 
-def pedir_historia_clinica(centro:Hospital):
+
+def pedir_historia_clinica(centro: Hospital):
     while True:
         try:
             historia = int(input("\nHistoria clínica: "))
@@ -47,12 +53,13 @@ def pedir_historia_clinica(centro:Hospital):
         if historia < 0 or historia > 100000:
             print("No válido")
             continue
-        if any (historia == p.historia for p in centro.lista_pacientes):
+        if any(historia == p.historia for p in centro.lista_pacientes):
             print("Ya existe un paciente registrado con esa HC")
             continue
         return historia
-    
-def pedir_ci(centro:Hospital):
+
+
+def pedir_ci(centro: Hospital):
     while True:
         try:
             ci = int(input("\nCarné de identidad: "))
@@ -62,14 +69,16 @@ def pedir_ci(centro:Hospital):
         if ci < 100000 or ci > 99999999999:
             print("No válido")
             continue
-        if any (ci == p.ci for p in centro.lista_pacientes):
+        if any(ci == p.ci for p in centro.lista_pacientes):
             print("Ya existe un paciente registrado con ese carné de identidad")
             continue
         return ci
-    
+
+
 def validar_especialidad_medica(nombre_del_medico):
     especialidad = validar_nombre(f"Introducir especialidad de {nombre_del_medico}: ")
     return especialidad
+
 
 def gestionar_añadir_especialista(centro: Hospital):
     nombre_del_medico = centro.validar_medico()
@@ -78,7 +87,7 @@ def gestionar_añadir_especialista(centro: Hospital):
     centro.añadir_medico(medico)
     guardar_datos(centro)
     print(f"\nSe ha contratado a {medico}")
- 
+
 
 def mostrar_relacion_de_medicos(hospital_actual: Hospital):
     lista_de_medicos = hospital_actual.lista_medicos
@@ -89,14 +98,13 @@ def mostrar_relacion_de_medicos(hospital_actual: Hospital):
         return hospital_actual.lista_medicos
 
 
-
 def datos_generales_del_paciente(nombre):
     menu_seleccionar_tipo_de_tropas()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
     if opcion == 1:
         grado = seleccionar_grados_terrestres()
     elif opcion == 2:
-       grado = seleccionar_grados_armada()
+        grado = seleccionar_grados_armada()
     elif opcion == 3:
         grado = "Civil"
     else:
@@ -111,7 +119,8 @@ def datos_generales_del_paciente(nombre):
         return
     edad = pedir_edad(f"\nIntroducir edad de {nombre}: ")
     entidad = pedir_texto("\nEntidad: ")
-    return grado, sexo, edad, entidad # type: ignore
+    return grado, sexo, edad, entidad  # type: ignore
+
 
 def seleccionar_grados_terrestres():
     menu_grados_terrestres()
@@ -137,7 +146,8 @@ def seleccionar_grados_terrestres():
     else:
         grado = "Sold."
     return grado
- 
+
+
 def seleccionar_grados_armada():
     menu_grados_armada()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
@@ -158,13 +168,14 @@ def seleccionar_grados_armada():
     else:
         grado = "Marinero"
     return grado
-   
+
+
 def gestionar_ingresar_paciente(centro: Hospital):
     nombre = centro.validar_paciente()
     menu_agregar_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
-        grado, sexo, edad, entidad = datos_generales_del_paciente(nombre) # type: ignore
+        grado, sexo, edad, entidad = datos_generales_del_paciente(nombre)  # type: ignore
         aspirante = Asp(grado, nombre, sexo, edad, entidad)
         centro.añadir_paciente(aspirante)
         guardar_datos(centro)
@@ -172,10 +183,10 @@ def gestionar_ingresar_paciente(centro: Hospital):
             f"\nSe ha añadido al paciente: {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
         )
     elif opcion == 2:
-        grado, sexo, edad, entidad = datos_generales_del_paciente(nombre) # type: ignore
+        grado, sexo, edad, entidad = datos_generales_del_paciente(nombre)  # type: ignore
         historia = pedir_historia_clinica(centro)
         menu_tipo_de_paciente()
-        opcion = escoger_opcion("\nOpción: ", [1,2,3,4,5,6,7,8,9,10])
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
         if opcion == 1:
             anual = PC(grado, nombre, sexo, edad, entidad, historia)
         elif opcion == 2:
@@ -202,26 +213,27 @@ def gestionar_ingresar_paciente(centro: Hospital):
             f"\nSe ha añadido al paciente: {anual.grado_militar} {anual.nombre}, {anual.edad} años, sexo {anual.sexo}, entidad: {anual.entidad}, historia clínica: {anual.historia}"
         )
 
+
 def gestionar_busqueda_de_pacientes(centro: Hospital):
     if not centro.lista_pacientes:
         print("\nNo existe registro de pacientes")
     else:
         menu_busqueda_de_pacientes()
-        opcion = escoger_opcion("\nOpción: ", [1,2,3])
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
         if opcion == 1:
             busqueda_de_pacientes_por_nombre(centro)
         elif opcion == 2:
             buscar_paciente_por_historia_clinica(centro)
         else:
             return
-        
-        
+
+
 def gestionar_mostrar_pacientes(centro: Hospital):
     if centro.lista_pacientes != []:
         menu_mostrar_pacientes()
-        opcion = escoger_opcion("\nOpción: ", [1,2,3])
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
         if opcion == 1:
-            centro.mostrar_pacientes_ordenados_por_nombre()  
+            centro.mostrar_pacientes_ordenados_por_nombre()
         elif opcion == 2:
             centro.mostrar_pacientes_ordenados_por_especialidad()
         else:
@@ -233,15 +245,16 @@ def gestionar_mostrar_pacientes(centro: Hospital):
 def gestionar_mostrar_especialistas(centro: Hospital):
     if centro.lista_medicos != []:
         menu_mostrar_especialistas()
-        opcion = escoger_opcion("\nOpción: ", [1,2,3])
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
         if opcion == 1:
-            centro.mostrar_medicos_ordenados_por_nombre()  
+            centro.mostrar_medicos_ordenados_por_nombre()
         elif opcion == 2:
             centro.mostrar_medicos_ordenados_por_especialidad()
         else:
             return
     else:
         print("\nNo se han registrado especialistas todavía")
+
 
 def gestionar_editar_pacientes(centro: Hospital):
     nombre = pedir_nombre()
@@ -276,7 +289,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                 return True
             case 4:
                 menu_seleccionar_tipo_de_tropas_modificado()
-                opcion = escoger_opcion("\nOpción: ", [1,2,3])
+                opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
                 if opcion == 1:
                     grado = seleccionar_grados_terrestres()
                 elif opcion == 2:
@@ -296,7 +309,8 @@ def gestionar_editar_pacientes(centro: Hospital):
     else:
         print("\nPaciente no existe")
         return False
-        
+
+
 def gestionar_editar_especialistas(centro: Hospital):
     nombre = pedir_nombre()
     especialista = centro.buscar_especialista_por_nombre(nombre)
@@ -315,7 +329,9 @@ def gestionar_editar_especialistas(centro: Hospital):
             case 2:
                 nueva_especialidad = pedir_texto("\nEspecialidad: ")
                 modificar_generica(
-                    centro.modificar_especialidad_medica(centro, especialista, nueva_especialidad),
+                    centro.modificar_especialidad_medica(
+                        centro, especialista, nueva_especialidad
+                    ),
                     "el nombre del especialista",
                     "ese nombre",
                 )
@@ -325,7 +341,6 @@ def gestionar_editar_especialistas(centro: Hospital):
     else:
         print("\nPaciente no existe")
         return False
-        
 
 
 def buscar_paciente_por_historia_clinica(centro: Hospital):
@@ -336,7 +351,7 @@ def buscar_paciente_por_historia_clinica(centro: Hospital):
     else:
         print("\nPaciente no existe")
 
-   
+
 def busqueda_de_pacientes_por_nombre(centro: Hospital):
     nombre = pedir_nombre()
     paciente = centro.buscar_paciente_por_nombre(nombre)
@@ -344,7 +359,8 @@ def busqueda_de_pacientes_por_nombre(centro: Hospital):
         print(paciente)
     else:
         print("\nEl paciente no existe")
-        
+
+
 def busqueda_de_especialistas_por_nombre(centro: Hospital):
     nombre = pedir_nombre()
     especialista = centro.buscar_especialista_por_nombre(nombre)
@@ -352,7 +368,8 @@ def busqueda_de_especialistas_por_nombre(centro: Hospital):
         print(especialista)
     else:
         print("\nEl especialista no existe")
-        
+
+
 def busqueda_de_especialistas_por_especialidad(centro: Hospital):
     especialidad = pedir_texto("\nEspecialidad: ")
     especialista = centro.buscar_especialista_por_especialidad(especialidad)
@@ -360,7 +377,8 @@ def busqueda_de_especialistas_por_especialidad(centro: Hospital):
         print(especialista)
     else:
         print("\nEl especialista no existe")
-        
+
+
 def mostrar_resumen(centro: Hospital):
     if len(centro.lista_pacientes) > 0 or len(centro.lista_medicos) > 0:
         centro.mostrar_resumen()
@@ -376,8 +394,8 @@ def eliminar_paciente(centro: Hospital):
         paciente = centro.buscar_paciente_por_nombre(nombre)
         if paciente is not None:
             retorno = confirmacion_borrar(
-            "\n¿Está seguro que desea eliminar el paciente (s/n)?: "
-        )
+                "\n¿Está seguro que desea eliminar el paciente (s/n)?: "
+            )
             eliminado = centro.eliminar_paciente_por_nombre(paciente, retorno, centro)
             if eliminado:
                 print(f"\nSe ha eliminado el paciente {paciente.nombre}")
@@ -386,7 +404,8 @@ def eliminar_paciente(centro: Hospital):
                 print("\nRegresando al menú principal")
                 return
         print("\nPaciente no existe")
-        
+
+
 def eliminar_especialista(centro: Hospital):
     if not centro.lista_medicos:
         print("\nAún no ha registrado ningún especialista")
@@ -395,9 +414,11 @@ def eliminar_especialista(centro: Hospital):
         especialista = centro.buscar_especialista_por_nombre(nombre)
         if especialista is not None:
             retorno = confirmacion_borrar(
-            f"\n¿Está seguro que desea eliminar el especialista {especialista.nombre} (s/n)?: "
-        )
-            eliminado = centro.eliminar_especialista_por_nombre(especialista, retorno, centro)
+                f"\n¿Está seguro que desea eliminar el especialista {especialista.nombre} (s/n)?: "
+            )
+            eliminado = centro.eliminar_especialista_por_nombre(
+                especialista, retorno, centro
+            )
             if eliminado:
                 print(f"\nSe ha eliminado el especialista {especialista.nombre}")
                 return
@@ -420,27 +441,29 @@ def eliminar_todos_los_pacientes(centro: Hospital):
         else:
             print("\nRegresando al menú principal")
 
+
 def gestionar_eliminar_pacientes(centro):
     menu_eliminar()
-    opcion = escoger_opcion("\nOpción: ", [1,2,3])
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
         eliminar_paciente(centro)
     elif opcion == 2:
         eliminar_todos_los_pacientes(centro)
     else:
         return
-    
+
+
 def gestionar_eliminar_especialista(centro):
     eliminar_especialista(centro)
     return True
-        
-        
+
+
 def gestionar_busqueda_de_especialistas(centro: Hospital):
     if not centro.lista_medicos:
         print("\nNo existe registro de médicos")
     else:
         menu_busqueda_de_especialistas()
-        opcion = escoger_opcion("\nOpción: ", [1,2,3])
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
         if opcion == 1:
             busqueda_de_especialistas_por_nombre(centro)
         elif opcion == 2:
