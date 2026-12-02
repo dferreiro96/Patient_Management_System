@@ -9,7 +9,7 @@ from lógica import (
     mostrar_resumen, gestionar_editar_pacientes, gestionar_eliminar_pacientes, gestionar_busqueda_de_especialistas, gestionar_editar_especialistas, gestionar_eliminar_especialista
 )
 from menus import menu_inicial_pacientes, menu_modulos, menu_inicial_especialistas
-from persistencia import exportar_datos, guardar_datos
+from persistencia import exportar_datos_pacientes, exportar_datos_especialistas, guardar_datos
 from utilidades import escoger_opcion
 
 
@@ -57,9 +57,15 @@ def main():
             elif opcion == 3:
                 try:
                     if centro.lista_pacientes:
-                        exportar_datos(lista_de_hospitales)
+                        exportar_datos_pacientes(centro)
+                        print("\nSe han exportado los datos de los pacientes.")
                     else: 
                         print("\nNo se ha añadido ningún paciente. Añada uno primero.")
+                    if centro.lista_medicos:
+                        exportar_datos_especialistas(centro)
+                        print("\nSe han exportado los datos de los especialistas.")
+                    else: 
+                        print("\nNo se ha añadido ningún especialista. Añada uno primero.")
                 except PermissionError:
                     print(
                         "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
