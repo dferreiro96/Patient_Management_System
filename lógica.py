@@ -218,6 +218,8 @@ def gestionar_ingresar_paciente(centro: Hospital):
         print(
             f"\nSe ha añadido al paciente: {anual.devolver_tipo()} {anual.grado_militar} {anual.nombre}, {anual.edad} años, sexo {anual.sexo}, entidad: {anual.entidad}, historia clínica: {anual.historia}"
         )
+    else:
+        pass
 
 
 def gestionar_busqueda_de_pacientes(centro: Hospital):
@@ -231,7 +233,7 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
         elif opcion == 2:
             buscar_paciente_por_historia_clinica(centro)
         else:
-            return
+            pass
 
 
 def gestionar_mostrar_pacientes(centro: Hospital):
@@ -325,7 +327,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                 case 6:
                     cambiar_tipo_de_paciente(centro, paciente)
                 case 7:
-                    return
+                    return False
         else:
             menu_editar_por_asp()
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5])
@@ -517,10 +519,12 @@ def gestionar_eliminar_pacientes(centro):
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
         eliminar_paciente(centro)
+        return True
     elif opcion == 2:
         eliminar_todos_los_pacientes(centro)
+        return True
     else:
-        return
+        return False
 
 
 def gestionar_eliminar_especialista(centro):

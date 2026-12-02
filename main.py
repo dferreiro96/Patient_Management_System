@@ -43,7 +43,7 @@ def main():
                     case 5:
                         gestionar_eliminar_pacientes(centro)
                     case 6:
-                        break
+                        pass
 
             elif opcion == 2:
                 menu_inicial_especialistas()
@@ -60,7 +60,7 @@ def main():
                     case 5:
                         gestionar_eliminar_especialista(centro)
                     case 6:
-                        break
+                        pass
             elif opcion == 3:
                 try:
                     if centro.lista_pacientes:
