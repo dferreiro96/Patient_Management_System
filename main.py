@@ -9,7 +9,7 @@ from lógica import (
     gestionar_eliminar_pacientes,
     gestionar_ingresar_paciente,
     gestionar_mostrar_especialistas,
-    gestionar_mostrar_pacientes,
+    gestionar_mostrar_pacientes, modulo_pacientes
 )
 from menus import menu_inicial_especialistas, menu_inicial_pacientes, menu_modulos
 from persistencia import (
@@ -29,23 +29,9 @@ def main():
             menu_modulos()
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5])
             if opcion == 1:
-                
+                modulo_pacientes(centro)
             elif opcion == 2:
-                menu_inicial_especialistas()
-                opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
-                match opcion:
-                    case 1:
-                        gestionar_añadir_especialista(centro)
-                    case 2:
-                        gestionar_busqueda_de_especialistas(centro)
-                    case 3:
-                        gestionar_mostrar_especialistas(centro)
-                    case 4:
-                        gestionar_editar_especialistas(centro)
-                    case 5:
-                        gestionar_eliminar_especialista(centro)
-                    case 6:
-                        pass
+                
             elif opcion == 3:
                 try:
                     if centro.lista_pacientes:
