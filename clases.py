@@ -254,7 +254,7 @@ class Hospital:
             return lista_pacientes, lista_medicos
         
         except ValueError, TypeError, KeyError:
-            print("\nDatos corruptos. Se creará una nueva base de datos\n")
+            print("\nDatos corruptos. Se creará una nueva base de datos")
             shutil.copy("Datos_hospital.json", "Datos.back")
             print(
                 "\nSe guardó una copia de seguridad en Datos.back"
