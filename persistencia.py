@@ -41,13 +41,14 @@ def exportar_datos_pacientes(centro):
                 {
                     "Centro": centro.nombre,
                     "Especialidad": persona.devolver_tipo(),
+                    "Grado Militar": persona.grado_militar,
                     "Nombre": persona.nombre,
                     "Sexo": persona.sexo,
                     "Edad": persona.edad,
                     "Entidad": persona.entidad,
                     "Historia Clínica": persona.historia
                     if persona.historia
-                    else "Ninguna",
+                    else "Aspirante",
                 }
             )
 
