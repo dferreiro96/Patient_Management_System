@@ -24,13 +24,19 @@ from menus import (
     menu_escoger_sexo,
     menu_grados_armada,
     menu_grados_terrestres,
+    menu_inicial_especialistas,
+    menu_inicial_pacientes,
     menu_mostrar_especialistas,
     menu_mostrar_pacientes,
     menu_seleccionar_tipo_de_tropas,
     menu_seleccionar_tipo_de_tropas_modificado,
-    menu_tipo_de_paciente,menu_inicial_pacientes, menu_inicial_especialistas
+    menu_tipo_de_paciente,
 )
-from persistencia import guardar_datos, exportar_datos_especialistas, exportar_datos_pacientes
+from persistencia import (
+    exportar_datos_especialistas,
+    exportar_datos_pacientes,
+    guardar_datos,
+)
 from utilidades import (
     confirmacion_borrar,
     escoger_opcion,
@@ -76,7 +82,11 @@ def pedir_ci(centro: Hospital):
 
 
 def validar_especialidad_medica(nombre_del_medico):
-    especialidad = validar_nombre(f"Introducir especialidad de {nombre_del_medico}: ") .strip() .title()
+    especialidad = (
+        validar_nombre(f"Introducir especialidad de {nombre_del_medico}: ")
+        .strip()
+        .title()
+    )
     return especialidad
 
 
@@ -89,7 +99,7 @@ def gestionar_añadir_especialista(centro: Hospital):
         guardar_datos(centro)
         print(f"\nSe ha contratado a {medico}")
     else:
-        print("Ya existe un médico registrado con ese nombre")        
+        print("Ya existe un médico registrado con ese nombre")
 
 
 def mostrar_relacion_de_medicos(hospital_actual: Hospital):
@@ -270,7 +280,7 @@ def gestionar_mostrar_especialistas(centro: Hospital):
 def gestionar_editar_pacientes(centro: Hospital):
     nombre = pedir_nombre()
     paciente = centro.buscar_paciente_por_nombre(nombre)
-    print (paciente)
+    print(paciente)
     if paciente is not None:
         if paciente.devolver_tipo() != "Asp":
             menu_editar_por()
@@ -607,7 +617,8 @@ def modulo_pacientes(centro):
             gestionar_eliminar_pacientes(centro)
         case 6:
             pass
-        
+
+
 def modulo_especialistas(centro):
     menu_inicial_especialistas()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
@@ -624,7 +635,8 @@ def modulo_especialistas(centro):
             gestionar_eliminar_especialista(centro)
         case 6:
             pass
-    
+
+
 def exportar_datos(centro):
     try:
         if centro.lista_pacientes:
@@ -634,10 +646,8 @@ def exportar_datos(centro):
         if centro.lista_medicos:
             exportar_datos_especialistas(centro)
         else:
-            print(
-                "\nNo se ha añadido ningún especialista. Añada uno primero."
-            )
+            print("\nNo se ha añadido ningún especialista. Añada uno primero.")
     except PermissionError:
         print(
             "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
-        )    
+        )
