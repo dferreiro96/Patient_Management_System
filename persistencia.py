@@ -1,18 +1,15 @@
 import csv
 import json
 
-from clases import (
-    Hospital,
-)
 
 
-def guardar_datos(centro: Hospital):
+def guardar_datos(centro):
     datos = convertir_a_diccionario(centro)
     with open("Datos_hospital.json", "w", encoding="utf-8-sig") as archivo:
         json.dump(datos, archivo, ensure_ascii=False, indent=4)
 
 
-def convertir_a_diccionario(centro: Hospital):
+def convertir_a_diccionario(centro):
     datos_para_json = []
     lista_unificada = centro.lista_pacientes + centro.lista_medicos
     for persona in lista_unificada:
@@ -22,7 +19,7 @@ def convertir_a_diccionario(centro: Hospital):
     return datos_para_json
 
 
-def exportar_datos_pacientes(centro: Hospital):
+def exportar_datos_pacientes(centro):
 
     nombre_del_archivo = "Reporte_Pacientes.csv"
     with open(nombre_del_archivo, mode="w", encoding="utf-8", newline="") as archivo:
@@ -59,7 +56,7 @@ def exportar_datos_pacientes(centro: Hospital):
         )
 
 
-def exportar_datos_especialistas(centro: Hospital):
+def exportar_datos_especialistas(centro):
 
     nombre_del_archivo = "Reporte_Especialistas.csv"
     with open(nombre_del_archivo, mode="w", encoding="utf-8", newline="") as archivo:
