@@ -76,7 +76,7 @@ def pedir_ci(centro: Hospital):
 
 
 def validar_especialidad_medica(nombre_del_medico):
-    especialidad = validar_nombre(f"Introducir especialidad de {nombre_del_medico}: ")
+    especialidad = validar_nombre(f"Introducir especialidad de {nombre_del_medico}: ") .strip() .title()
     return especialidad
 
 
