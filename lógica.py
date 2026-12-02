@@ -495,6 +495,7 @@ def eliminar_especialista(centro: Hospital):
         nombre = pedir_nombre()
         especialista = centro.buscar_especialista_por_nombre(nombre)
         if especialista is not None:
+            print(f"\n{especialista}")
             retorno = confirmacion_borrar(
                 f"\n¿Está seguro que desea eliminar el especialista {especialista.nombre} (s/n)?: "
             )
