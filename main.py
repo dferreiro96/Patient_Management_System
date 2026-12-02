@@ -70,6 +70,10 @@ def main():
                     print(
                         "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
                     )
+            elif opcion == 4:
+                centro.mostrar_resumen()
+            else:
+                break
 
 
     except KeyboardInterrupt:
