@@ -30,7 +30,7 @@ from menus import (
     menu_seleccionar_tipo_de_tropas_modificado,
     menu_tipo_de_paciente,menu_inicial_pacientes, menu_inicial_especialistas
 )
-from persistencia import guardar_datos
+from persistencia import guardar_datos, exportar_datos_especialistas, exportar_datos_pacientes
 from utilidades import (
     confirmacion_borrar,
     escoger_opcion,
@@ -614,3 +614,19 @@ def modulo_especialistas(centro):
         case 6:
             pass
     
+def exportar_datos(centro):
+    try:
+        if centro.lista_pacientes:
+            exportar_datos_pacientes(centro)
+        else:
+            print("\nNo se ha añadido ningún paciente. Añada uno primero.")
+        if centro.lista_medicos:
+            exportar_datos_especialistas(centro)
+        else:
+            print(
+                "\nNo se ha añadido ningún especialista. Añada uno primero."
+            )
+    except PermissionError:
+        print(
+            "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
+        )    

@@ -1,17 +1,9 @@
 from clases import Hospital
 from lógica import (
-    gestionar_añadir_especialista,
-    gestionar_busqueda_de_especialistas,
-    gestionar_busqueda_de_pacientes,
-    gestionar_editar_especialistas,
-    gestionar_editar_pacientes,
-    gestionar_eliminar_especialista,
-    gestionar_eliminar_pacientes,
-    gestionar_ingresar_paciente,
-    gestionar_mostrar_especialistas,
-    gestionar_mostrar_pacientes, modulo_pacientes
+    modulo_especialistas,
+    modulo_pacientes,
 )
-from menus import menu_inicial_especialistas, menu_inicial_pacientes, menu_modulos
+from menus import menu_modulos
 from persistencia import (
     exportar_datos_especialistas,
     exportar_datos_pacientes,
@@ -31,23 +23,9 @@ def main():
             if opcion == 1:
                 modulo_pacientes(centro)
             elif opcion == 2:
-                
+                modulo_especialistas(centro)
             elif opcion == 3:
-                try:
-                    if centro.lista_pacientes:
-                        exportar_datos_pacientes(centro)
-                    else:
-                        print("\nNo se ha añadido ningún paciente. Añada uno primero.")
-                    if centro.lista_medicos:
-                        exportar_datos_especialistas(centro)
-                    else:
-                        print(
-                            "\nNo se ha añadido ningún especialista. Añada uno primero."
-                        )
-                except PermissionError:
-                    print(
-                        "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
-                    )
+                
             elif opcion == 4:
                 centro.mostrar_resumen()
             else:
