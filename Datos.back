@@ -1,0 +1,47 @@
+﻿[
+    {
+        "grado_militar": "Civil",
+        "nombre": "Pedro",
+        "edad": 34,
+        "sexo": "M",
+        "entidad": "sermar",
+        "historia": null,
+        "Tipo": "Asp"
+    },
+    {
+        "grado_militar": "Cap Frag.",
+        "nombre": "Juñio",
+        "edad": 23,
+        "sexo": "M",
+        "entidad": "um 2100",
+        "historia": 34567,
+        "Tipo": "Buzo"
+    },
+    {
+        "grado_militar": "Civil",
+        "nombre": "Julio",
+        "edad": 76,
+        "sexo": "F",
+        "entidad": "aerogav",
+        "historia": 12345,
+        "Tipo": "PT"
+    },
+    {
+        "grado_militar": "Civil",
+        "nombre": "Daniel",
+        "edad": 34,
+        "sexo": "M",
+        "entidad": "sermar",
+        "historia": null,
+        "Tipo": "Asp"
+    },
+    {
+        "grado_militar": "Cap Corb.",
+        "nombre": "Yaima",
+        "edad": 45,
+        "sexo": "F",
+        "entidad": "um 2100",
+        "historia": 23456,
+        "Tipo": "TMA"
+    }
+]

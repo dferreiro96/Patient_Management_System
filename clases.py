@@ -214,37 +214,37 @@ class Hospital:
                         medico = Medico(d["nombre"], d["especialidad"])
                         lista_medicos.append(medico)
                     elif d["Tipo"] == "Asp":
-                        aspirante = Asp(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["entidad"] )
+                        aspirante = Asp(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["carne_de_identidad"], d["direccion"], d["entidad"])
                         lista_pacientes.append(aspirante)
                     elif d["Tipo"] == "PGM":
-                        anual = PGM(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                        anual = PGM(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["carne_de_identidad"], d["direccion"], d["entidad"], d["historia"])
                         lista_pacientes.append(anual)
                     elif d["Tipo"] == "PC":
-                        anual = PC(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                        anual = PC(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["carne_de_identidad"], d["direccion"], d["entidad"], d["historia"])
                         lista_pacientes.append(anual)
                     elif d["Tipo"] == "PH":
-                        anual = PH(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                        anual = PH(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["carne_de_identidad"], d["direccion"], d["entidad"], d["historia"])
                         lista_pacientes.append(anual)
                     elif d["Tipo"] == "PT":
-                        anual = PT(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                        anual = PT(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["carne_de_identidad"], d["direccion"], d["entidad"], d["historia"])
                         lista_pacientes.append(anual)
                     elif d["Tipo"] == "NC":
-                        anual = NC(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                        anual = NC(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["carne_de_identidad"], d["direccion"], d["entidad"], d["historia"])
                         lista_pacientes.append(anual)
                     elif d["Tipo"] == "Buzo":
-                        anual = Buzo(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                        anual = Buzo(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["carne_de_identidad"], d["direccion"], d["entidad"], d["historia"])
                         lista_pacientes.append(anual)
                     elif d["Tipo"] == "PB":
-                        anual = PB(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                        anual = PB(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["carne_de_identidad"], d["direccion"], d["entidad"], d["historia"])
                         lista_pacientes.append(anual)
                     elif d["Tipo"] == "Nav":
-                        anual = Nav(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                        anual = Nav(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["carne_de_identidad"], d["direccion"], d["entidad"], d["historia"])
                         lista_pacientes.append(anual)
                     elif d["Tipo"] == "TMA":
-                        anual = TMA(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                        anual = TMA(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["carne_de_identidad"], d["direccion"], d["entidad"], d["historia"])
                         lista_pacientes.append(anual)
                     else:
-                        anual = P_DRON(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["entidad"], d["historia"])
+                        anual = P_DRON(d["grado_militar"], d["nombre"], d["sexo"], d["edad"], d["carne_de_identidad"], d["direccion"], d["entidad"], d["historia"])
                         lista_pacientes.append(anual)
                         
                 return lista_pacientes, lista_medicos    
@@ -257,7 +257,7 @@ class Hospital:
             print("\nDatos corruptos. Se creará una nueva base de datos\n")
             shutil.copy("Datos_hospital.json", "Datos.back")
             print(
-                "\nLos datos están corruptos. Se guardó una copia de seguridad en Datos.back"
+                "\nSe guardó una copia de seguridad en Datos.back"
             )
             return lista_pacientes, lista_medicos
 
