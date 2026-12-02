@@ -20,43 +20,36 @@ def convertir_a_diccionario(centro: Hospital):
 
 
 
-def exportar_datos(lista_de_hospitales: list):
-    nombre_del_archivo = "Reporte_Global.csv"
+def exportar_datos_pacientes(centro: Hospital):
+    
+    nombre_del_archivo = "Reporte_Pacientes.csv"
     with open(nombre_del_archivo, mode="w", encoding="utf-8", newline="") as archivo:
         columnas = [
-            "Hospital",
-            "Clase",
+            "Centro",
+            "Especialidad",
+            "Grado Militar",
             "Nombre",
+            "Sexo",
             "Edad",
-            "Especialidad/Afección",
-            "Médico Asignado",
+            "Entidad",
+            "Historia Clínica",
         ]
         escritor = csv.DictWriter(archivo, fieldnames=columnas)
         escritor.writeheader()
-
-        for hospital in lista_de_hospitales:
-            for persona in hospital.lista_personas:
-                if isinstance(persona, Medico):
-                    especialidad_afeccion = persona.especialidad
-                    medico_asignado = "-"
-                else:
-                    especialidad_afeccion = persona.enfermedad
-                    medico_asignado = (
-                        persona.medico_asignado.nombre
-                        if persona.medico_asignado
-                        else "Ninguno"
-                    )
-
-                escritor.writerow(
-                    {
-                        "Hospital": hospital.nombre,
-                        "Clase": persona.devolver_tipo(),
-                        "Nombre": persona.nombre,
-                        "Edad": persona.edad,
-                        "Especialidad/Afección": especialidad_afeccion,
-                        "Médico Asignado": medico_asignado,
-                    }
-                )
+        
+        for persona in centro.lista_pacientes:
+            
+            escritor.writerow(
+                {
+                    "Centro": centro.nombre,
+                    "Especialidad": persona.devolver_tipo(),
+                    "Nombre": persona.nombre,
+                    "Sexo": persona.sexo,
+                    "Edad": persona.edad,
+                    "Entidad": persona.entidad,
+                    "Historia Clínica": persona.historia if persona.historia else "Ninguna"
+                }
+            )
 
         print(
             f"\nSe han exportado los datos correctamente al archivo llamado: {nombre_del_archivo}"
