@@ -1,4 +1,4 @@
-def menu_modulos():
+def menu_inicial():
     print("\n____MENU____\n")
     print("1. Módulo 'Pacientes'.")
     print("2. Módulo 'Especialistas'.")

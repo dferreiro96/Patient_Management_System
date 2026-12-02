@@ -1,6 +1,6 @@
 from clases import Hospital
 from lógica import exportar_datos, modulo_especialistas, modulo_pacientes
-from menus import menu_modulos
+from menus import menu_inicial
 from persistencia import (
     guardar_datos,
 )
@@ -13,7 +13,7 @@ def main():
     centro = Hospital()
     try:
         while programa:
-            menu_modulos()
+            menu_inicial()
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5])
             match opcion:
                 case 1:
