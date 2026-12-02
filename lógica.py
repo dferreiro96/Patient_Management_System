@@ -19,6 +19,7 @@ from menus import (
     menu_busqueda_de_especialistas,
     menu_busqueda_de_pacientes,
     menu_editar_por,
+    menu_editar_por_asp,
     menu_editar_por_especialistas,
     menu_eliminar,
     menu_escoger_sexo,
@@ -310,8 +311,8 @@ def gestionar_editar_pacientes(centro: Hospital):
                 case 6:
                     return
         else:
-            menu_editar_por()
-            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
+            menu_editar_por_asp()
+            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5])
             match opcion:
                 case 1:
                     nuevo_nombre = pedir_nombre()
@@ -322,14 +323,6 @@ def gestionar_editar_pacientes(centro: Hospital):
                     )
                     return True
                 case 2:
-                    nueva_historia = pedir_historia_clinica(centro)
-                    modificar_generica(
-                        centro.modificar_historia(centro, paciente, nueva_historia),
-                        "el número de historia clínica",
-                        "ese número de historia clínica",
-                    )
-                    return True
-                case 3:
                     nuevo_ci = pedir_ci(centro)
                     modificar_generica(
                         centro.modificar_ci(centro, paciente, nuevo_ci),
@@ -337,7 +330,8 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "ese número de identidad",
                     )
                     return True
-                case 4:
+
+                case 3:
                     menu_seleccionar_tipo_de_tropas_modificado()
                     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
                     if opcion == 1:
@@ -352,9 +346,13 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "ese grado militar",
                     )
                     return True
+                case 4:
+                    nueva_direccion = pedir_texto("\nNueva dirección: ")
+                    modificar_generica(
+                        centro.modificar_direccion(centro, paciente, grado),
+                        "el grado militar",
+                        "ese grado militar",
                 case 5:
-                    pass
-                case 6:
                     return
     elif paciente is not None and paciente.devolver_tipo() is Asp:
         menu_editar_por()

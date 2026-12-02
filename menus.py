@@ -49,7 +49,7 @@ def menu_editar_por_asp():
     print("1. Editar nombre")
     print("2. Editar carné de identidad")
     print("3. Editar grado militar")
-    print("4. Cambiar especialidad")
+    print("4. Editar dirección")
     print("5. Salir")
 
 
