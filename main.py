@@ -1,3 +1,4 @@
+
 from clases import Hospital
 from lógica import (
     gestionar_añadir_especialista,
@@ -44,7 +45,7 @@ def main():
                         gestionar_eliminar_pacientes(centro)
                     case 6:
                         break
-
+                    
             elif opcion == 2:
                 menu_inicial_especialistas()
                 opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
@@ -60,21 +61,19 @@ def main():
                     case 5:
                         gestionar_eliminar_especialista(centro)
                     case 6:
-                        break
+                        break 
             elif opcion == 3:
                 try:
                     if centro.lista_pacientes:
                         exportar_datos_pacientes(centro)
                         print("\nSe han exportado los datos de los pacientes.")
-                    else:
+                    else: 
                         print("\nNo se ha añadido ningún paciente. Añada uno primero.")
                     if centro.lista_medicos:
                         exportar_datos_especialistas(centro)
                         print("\nSe han exportado los datos de los especialistas.")
-                    else:
-                        print(
-                            "\nNo se ha añadido ningún especialista. Añada uno primero."
-                        )
+                    else: 
+                        print("\nNo se ha añadido ningún especialista. Añada uno primero.")
                 except PermissionError:
                     print(
                         "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."

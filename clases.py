@@ -1,8 +1,9 @@
-from utilidades import validar_nombre
-import shutil
 import json
+import shutil
+
 from persistencia import guardar_datos
-    
+from utilidades import validar_nombre
+
 
 class Paciente:
     def __init__(self, grado_militar, nombre, sexo, edad, entidad, historia = None):
