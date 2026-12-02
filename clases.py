@@ -105,6 +105,10 @@ class Hospital:
         return bool(
             any(nombre == paciente.nombre for paciente in self.lista_pacientes)
         )
+    def comprobar_carne_de_identidad(self, ci):
+            return bool(
+                any(ci == paciente.carne_de_identidad for paciente in self.lista_pacientes)
+            )
         
     def comprobar_nombre_medicos(self, nombre):
         return bool(
