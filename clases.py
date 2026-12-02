@@ -25,8 +25,9 @@ class Paciente:
         return self.nombre
     
     def __str__(self):
-        historia_a_mostrar = self.historia if self.historia else "Aspirante"
-        return f"Paciente: {self.grado_militar} {self.nombre}, Sexo {self.sexo}, {self.edad} años de edad. Entidad: {self.entidad}. Historia clínica: {historia_a_mostrar}"
+        tipo = self.devolver_tipo()
+        historia_a_mostrar = self.historia if self.historia != None else "Aspirante"
+        return f"Paciente: {tipo} {self.grado_militar} {self.nombre}, Sexo {self.sexo}, {self.edad} años de edad. Entidad: {self.entidad}. Historia clínica: {historia_a_mostrar}"
 
 class Buzo(Paciente):
     def __init__(self, grado_militar, nombre, sexo, edad, carne_de_identidad, direccion,entidad, historia):
