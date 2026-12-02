@@ -94,6 +94,9 @@ class Medico:
     def __str__(self):
         return f"Dr(a): {self.nombre}, {self.especialidad}"
     
+    def devolver_tipo(self):
+        return self.__class__.__name__
+    
 
 class Hospital:
     def __init__(self):
