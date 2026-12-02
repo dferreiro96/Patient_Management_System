@@ -265,7 +265,7 @@ def gestionar_editar_pacientes(centro: Hospital):
     if paciente is not None:
         if paciente.devolver_tipo() != "Asp":
             menu_editar_por()
-            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
+            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
             match opcion:
                 case 1:
                     nuevo_nombre = pedir_nombre()
@@ -293,8 +293,16 @@ def gestionar_editar_pacientes(centro: Hospital):
                         "ese número de identidad",
                     )
                     print (paciente)
-                    return True
                 case 4:
+                    nueva_direccion = pedir_texto("\nNueva dirección: ")
+                    modificar_generica(
+                        centro.modificar_direccion(centro, paciente, nueva_direccion),
+                        "la dirección",
+                        "esa dirección",
+                    )
+                    print (paciente)
+                    return True
+                case 5:
                     menu_seleccionar_tipo_de_tropas_modificado()
                     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
                     if opcion == 1:
@@ -310,9 +318,9 @@ def gestionar_editar_pacientes(centro: Hospital):
                     )
                     print (paciente)
                     return True
-                case 5:
-                    pass
                 case 6:
+                    pass
+                case 7:
                     return
         else:
             menu_editar_por_asp()

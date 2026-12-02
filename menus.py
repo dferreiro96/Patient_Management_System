@@ -39,9 +39,10 @@ def menu_editar_por():
     print("1. Editar nombre")
     print("2. Editar número de historia clínica")
     print("3. Editar carné de identidad")
-    print("4. Editar grado militar")
-    print("5. Cambiar especialidad")
-    print("6. Salir")
+    print("4. Editar dirección")
+    print("5. Editar grado militar")
+    print("6. Cambiar especialidad")
+    print("7. Salir")
     
 
 def menu_editar_por_asp():
