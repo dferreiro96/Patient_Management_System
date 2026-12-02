@@ -56,3 +56,31 @@ def exportar_datos_pacientes(centro: Hospital):
         )
 
 
+def exportar_datos_especialistas(centro: Hospital):
+    
+    nombre_del_archivo = "Reporte_Especialistas.csv"
+    with open(nombre_del_archivo, mode="w", encoding="utf-8", newline="") as archivo:
+        columnas = [
+            "Centro",
+            "Especialidad",
+            "Nombre"
+        ]
+        escritor = csv.DictWriter(archivo, fieldnames=columnas)
+        escritor.writeheader()
+        
+        for persona in centro.lista_medicos:
+            
+            escritor.writerow(
+                {
+                    "Centro": centro.nombre,
+                    "Especialidad": persona.especialidad,
+                    "Nombre": persona.nombre
+                }
+            )
+
+        print(
+            f"\nSe han exportado los datos correctamente al archivo llamado: {nombre_del_archivo}"
+        )
+
+
+
