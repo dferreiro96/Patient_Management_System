@@ -121,7 +121,7 @@ class Hospital:
     
     def validar_medico(self):
         while True:
-            nombre = validar_nombre("\nIntroduzca el nombre del médico: ")
+            nombre = validar_nombre("\nIntroduzca el nombre del médico: ") .strip() .title()
             if any(m.nombre == nombre for m in self.lista_medicos):
                 return None
             else:
