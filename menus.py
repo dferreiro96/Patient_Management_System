@@ -2,9 +2,10 @@ def menu_modulos():
     print("\n____MENU____\n")
     print("1. Módulo 'Pacientes'.")
     print("2. Módulo 'Médicos'.")
-    print("3. Exportar datos.")  
-    print("4. Mostrar resumen.")  
+    print("3. Exportar datos.")
+    print("4. Mostrar resumen.")
     print("5. Salir")
+
 
 def menu_inicial_pacientes():
     print("\n____MENU PACIENTES____\n")
@@ -14,7 +15,8 @@ def menu_inicial_pacientes():
     print("4. Editar")
     print("5. Borrar")
     print("6. Salir")
-    
+
+
 def menu_inicial_especialistas():
     print("\n____MENU ESPECIALISTAS____\n")
     print("1. Añadir")
@@ -30,7 +32,8 @@ def menu_agregar_paciente():
     print("1. Aspirante.")
     print("2. Anual.")
     print("3. Salir")
-    
+
+
 def menu_editar_por():
     print("\n____Editar_____\n")
     print("1. Editar nombre")
@@ -39,26 +42,29 @@ def menu_editar_por():
     print("4. Editar grado militar")
     print("5. Cambiar especialidad")
     print("6. Salir")
-    
+
+
 def menu_editar_por_especialistas():
     print("\n____Editar_____\n")
     print("1. Editar nombre")
     print("2. Editar especialidad")
     print("3. Salir")
-    
-    
+
+
 def menu_seleccionar_tipo_de_tropas():
     print("\n____Seleccionar grado____\n")
     print("1. Tropas terrestres.")
     print("2. Marina.")
-    print("3. Civil.")   
+    print("3. Civil.")
     print("4. Salir")
-    
+
+
 def menu_seleccionar_tipo_de_tropas_modificado():
     print("\n____Seleccionar grado____\n")
     print("1. Tropas terrestres.")
-    print("2. Marina.")   
-    print("3. Salir")   
+    print("2. Marina.")
+    print("3. Salir")
+
 
 def menu_grados_terrestres():
     print("\n____Seleccionar grado____\n")
@@ -71,9 +77,9 @@ def menu_grados_terrestres():
     print("7. Sub Tte.")
     print("8. SO.")
     print("9. Comb.")
-    print("10. Sold.")    
-    
-    
+    print("10. Sold.")
+
+
 def menu_grados_armada():
     print("\n____Seleccionar grado____\n")
     print("1. Cap. Navío")
@@ -84,13 +90,15 @@ def menu_grados_armada():
     print("6. Tte. Corb.")
     print("7. Alférez")
     print("8. Marinero.")
-    
+
+
 def menu_escoger_sexo():
     print("\n____Seleccionar sexo____\n")
     print("1. Masculino")
-    print("2. Femenino")   
-    print("3. Salir")  
-  
+    print("2. Femenino")
+    print("3. Salir")
+
+
 def menu_tipo_de_paciente():
     print("\n____Seleccionar especialidad____\n")
     print("1. PC.")
@@ -103,32 +111,35 @@ def menu_tipo_de_paciente():
     print("8. P.DRON")
     print("9. P/B.")
     print("10. PGM")
-    
-    
+
+
 def menu_busqueda_de_pacientes():
     print("\n____Buscar pacientes____\n")
     print("1. Buscar por nombre")
     print("2. Buscar por Historia clínica")
     print("3. Salir")
-    
+
+
 def menu_busqueda_de_especialistas():
     print("\n____Buscar especialistas____\n")
     print("1. Buscar por nombre")
     print("2. Buscar por especialidad")
     print("3. Salir")
-    
+
+
 def menu_mostrar_pacientes():
     print("\n____Mostrar pacientes____\n")
     print("1. Ordenados por nombre")
     print("2. Ordenados por especialidad")
     print("3. Salir")
-    
+
+
 def menu_eliminar():
     print("\n____ELIMINAR____\n")
     print("1. Paciente específico")
     print("2. Todos los pacientes")
     print("3. Salir")
-    
+
 
 def menu_mostrar_especialistas():
     print("\n____Mostrar especialistas____\n")
