@@ -380,7 +380,6 @@ def eliminar_paciente(centro: Hospital):
         )
             eliminado = centro.eliminar_paciente_por_nombre(paciente, retorno, centro)
             if eliminado:
-                guardar_datos(centro)
                 print(f"\nSe ha eliminado el paciente {paciente.nombre}")
                 return
             else:
@@ -400,7 +399,6 @@ def eliminar_especialista(centro: Hospital):
         )
             eliminado = centro.eliminar_especialista_por_nombre(especialista, retorno, centro)
             if eliminado:
-                guardar_datos(centro)
                 print(f"\nSe ha eliminado el especialista {especialista.nombre}")
                 return
             else:
@@ -413,12 +411,11 @@ def eliminar_todos_los_pacientes(centro: Hospital):
     if not centro.lista_pacientes:
         print("\nAún no ha guardado ningún paciente")
     else:
-        retorno = confirmacion_borrar_paciente(
+        retorno = confirmacion_borrar(
             "\n¿Está seguro que desea eliminar TODOS los pacientes (s/n)?: "
         )
         eliminado = centro.eliminar_pacientes(retorno, centro)
         if eliminado:
-            guardar_datos(centro)
             print("\nSe han eliminado todos los pacientes")
         else:
             print("\nRegresando al menú principal")
