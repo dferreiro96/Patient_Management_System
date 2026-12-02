@@ -177,38 +177,38 @@ def gestionar_ingresar_paciente(centro: Hospital):
     menu_agregar_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
-        grado, sexo, edad, entidad = datos_generales_del_paciente(nombre)  # type: ignore
-        aspirante = Asp(grado, nombre, sexo, edad, carne, direccion, entidad)
+        sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(nombre, centro)  # type: ignore
+        aspirante = Asp(grado, nombre, sexo, edad, ci, direccion, entidad)
         centro.añadir_paciente(aspirante)
         guardar_datos(centro)
         print(
             f"\nSe ha añadido al paciente: {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
         )
     elif opcion == 2:
-        grado, sexo, edad, entidad = datos_generales_del_paciente(nombre)  # type: ignore
+        sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(nombre, centro)  # type: ignore
         historia = pedir_historia_clinica(centro)
         menu_tipo_de_paciente()
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
         if opcion == 1:
-            anual = PC(grado, nombre, sexo, edad, entidad, historia)
+            anual = PC(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
         elif opcion == 2:
-            anual = PH(grado, nombre, sexo, edad, entidad, historia)
+            anual = PH(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
         elif opcion == 3:
-            anual = PT(grado, nombre, sexo, edad, entidad, historia)
+            anual = PT(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
         elif opcion == 4:
-            anual = Buzo(grado, nombre, sexo, edad, entidad, historia)
+            anual = Buzo(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
         elif opcion == 5:
-            anual = NC(grado, nombre, sexo, edad, entidad, historia)
+            anual = NC(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
         elif opcion == 6:
-            anual = TMA(grado, nombre, sexo, edad, entidad, historia)
+            anual = TMA(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
         elif opcion == 7:
-            anual = Nav(grado, nombre, sexo, edad, entidad, historia)
+            anual = Nav(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
         elif opcion == 8:
-            anual = P_DRON(grado, nombre, sexo, edad, entidad, historia)
+            anual = P_DRON(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
         elif opcion == 9:
-            anual = PB(grado, nombre, sexo, edad, entidad, historia)
+            anual = PB(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
         else:
-            anual = PGM(grado, nombre, sexo, edad, entidad, historia)
+            anual = PGM(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
         centro.añadir_paciente(anual)
         guardar_datos(centro)
         print(
