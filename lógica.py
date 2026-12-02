@@ -544,24 +544,23 @@ def gestionar_busqueda_de_especialistas(centro: Hospital):
 
 def cambiar_tipo_de_paciente(centro, paciente_viejo):
     opciones = {
-        "1": Asp,
-        "2": PC,
-        "3": PH,
-        "4": PT,
-        "5": Buzo,
-        "6": NC,
-        "7": PB,
-        "8": TMA,
-        "9": Nav,
-        "10": PGM,
-        "11": P_DRON,
+        "1": PC,
+        "2": PH,
+        "3": PT,
+        "4": Buzo,
+        "5": NC,
+        "6": PB,
+        "7": TMA,
+        "8": Nav,
+        "9": PGM,
+        "10": P_DRON,
     }
 
     print("\nSeleccione la nueva especialidad:")
     for num, clase in opciones.items():
         print(f"{num}. {clase.__name__}")
 
-    opcion = str(escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]))
+    opcion = str(escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]))
     clase_elegida = opciones[opcion]
     datos_viejos = paciente_viejo.__dict__.copy()
     nuevo_paciente = clase_elegida(**datos_viejos)
@@ -573,4 +572,5 @@ def cambiar_tipo_de_paciente(centro, paciente_viejo):
 
     guardar_datos(centro)
     print(f"\nLa especialidad del paciente ahora es {nuevo_paciente.devolver_tipo()}")
+    print()
     print(nuevo_paciente)
