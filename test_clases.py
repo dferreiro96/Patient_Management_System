@@ -176,16 +176,7 @@ def centro_de_prueba(tmp_path, monkeypatch):
         "UM 3114",
         "12345",
     )
-    marcos = Buzo(
-        "jhbg",
-        "Marcos",
-        "M",
-        "39",
-        "90100519381",
-        "calle 3ra e/ Juan y Mella. La Habana",
-        "UM 3114",
-        "65345",
-    )
+  
     ramon = Buzo(
         "1er Tte.",
         "Ramón",
