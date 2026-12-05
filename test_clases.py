@@ -1,4 +1,5 @@
 import pytest
+import os
 
 from clases import (
     NC,
@@ -17,6 +18,7 @@ from clases import (
 )
 
 from unittest.mock import patch
+from persistencia import guardar_datos
 
 @pytest.fixture
 def centro_de_prueba(tmp_path, monkeypatch):
@@ -140,3 +142,18 @@ def test_mostrar_pacientes_ordenados_por_nombre(centro_de_prueba: Hospital, caps
     assert "Total de pacientes en la base de datos:" in capturado.out
     assert "Yoel" not in capturado.out
     assert "David" in capturado.out 
+    
+def test_guardar_descargar_datos(centro_de_prueba: Hospital):
+    guardar_datos(centro_de_prueba)
+    assert centro_de_prueba.descargar_datos() is not None
+    assert guardar_datos(centro_de_prueba) is None
+    with patch("clases.open", side_effect=FileNotFoundError):
+        assert centro_de_prueba.descargar_datos() == ([], [])
+    otra = Hospital()
+    assert [c.nombre for c in otra.lista_pacientes] == ["Ana", "Pedro", "Juan", "Yaima", "Sisi", "Marta", "Maira", "Pompa", "Ariam", "Dayana", "Mayelín", "Oscar", "David"]
+    assert isinstance(otra.lista_pacientes[0], NC)
+    assert isinstance(otra.lista_pacientes[1], P_DRON)
+    assert isinstance(otra.lista_pacientes[2], PC)
+    assert isinstance(otra.lista_pacientes[12], Buzo)
+
+    
