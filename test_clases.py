@@ -191,5 +191,14 @@ def test_modificar_entidad(centro_de_prueba):
     assert paciente.entidad == "UM 2100"
     assert centro_de_prueba.modificar_entidad(centro_de_prueba, paciente, "4349") == True    
     assert paciente.entidad == "4349"
+    
+def test_modificar_especialidad_medica(centro_de_prueba: Hospital):
+    assert centro_de_prueba.buscar_especialista_por_especialidad("Gastro") == []
+    medico = centro_de_prueba.buscar_especialista_por_nombre("Yoel")
+    assert centro_de_prueba.modificar_especialidad_medica(centro_de_prueba, medico, "Gastro") == True
+    assert centro_de_prueba.buscar_especialista_por_especialidad("Gastro") != []
+    assert centro_de_prueba.buscar_especialista_por_especialidad("Clínico") == []
+
+
 
     
