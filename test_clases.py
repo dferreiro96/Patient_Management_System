@@ -252,3 +252,12 @@ def test_eliminar_especialista_por_nombre(centro_de_prueba: Hospital):
     assert centro_de_prueba.buscar_especialista_por_nombre("Yoel") is not None
     assert centro_de_prueba.eliminar_especialista_por_nombre(medico, True, centro_de_prueba) == True
     assert centro_de_prueba.buscar_especialista_por_nombre("Yoel") is None
+
+def test_mostrar_resumen(centro_de_prueba: Hospital, capsys):
+    centro_de_prueba.mostrar_resumen()
+    captured = capsys.readouterr()
+    assert "RESUMEN" in captured.out
+    assert "Lista de médicos contratados" in captured.out
+    assert "Lista de pacientes" in captured.out
+    assert centro_de_prueba.nombre in  captured.out
+    
