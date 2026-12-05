@@ -178,3 +178,12 @@ def test_descargar_datos_corruptos(centro_de_prueba: Hospital, tmp_path, monkeyp
     assert centro_de_prueba.descargar_datos() == ([], [])
     assert os.path.exists("Datos.back") == True
     
+def test_modificar_nombre(centro_de_prueba):
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Pedro")
+    assert centro_de_prueba.modificar_nombre(centro_de_prueba, paciente, "Juan") == False
+    assert centro_de_prueba.modificar_nombre(centro_de_prueba, paciente, "Patricio") == True
+    assert centro_de_prueba.buscar_paciente_por_nombre("Patricio") is not None
+    assert centro_de_prueba.buscar_paciente_por_nombre("Pedro") is None
+    
+
+    
