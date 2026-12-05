@@ -114,7 +114,7 @@ def test_mostrar_medicos_ordenados_por_especialidad(centro_de_prueba: Hospital, 
     assert centro_de_prueba.mostrar_medicos_ordenados_por_especialidad() is None
     centro_de_prueba.mostrar_medicos_ordenados_por_especialidad()
     capturado = capsys.readouterr()
-    assert "Total de médicos:" in capturado.out
+    assert "Total de especialistas:" in capturado.out
     assert "Yoel" in capturado.out
     
 def test_mostrar_medicos_ordenados_por_nombre(centro_de_prueba: Hospital, capsys):
