@@ -160,8 +160,9 @@ def test_guardar_descargar_datos(centro_de_prueba: Hospital):
 
 def test_descargar_datos_corruptos(centro_de_prueba: Hospital, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
+    datos_malos = ["Esto no es un json válido"]
     with open("Datos_hospital.json", "w", encoding="utf-8-sig") as archivo:
-        json.dump("trvgbrts", archivo, ensure_ascii = False, indent = 4) #Valueerror
+        json.dump(datos_malos, archivo, ensure_ascii = False, indent = 4) #Valueerror
     assert centro_de_prueba.descargar_datos() == ([], [])
     assert os.path.exists("Datos.back") == True
     
