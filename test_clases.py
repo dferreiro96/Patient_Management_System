@@ -45,5 +45,9 @@ def centro_de_prueba(tmp_path, monkeypatch):
     francisco = Medico("francisco", "Ortopédico")
     mi_centro.lista_pacientes.extend([ana, pedro, juan, yaima, sisi, marta, maira, pompa, ariam, dayana, mayelin, oscar, david])
     mi_centro.lista_medicos.extend([yoel, francisco])
+    return mi_centro
     
+def test_comprobar_nombre_paciente(centro_de_prueba: Hospital):
+    assert centro_de_prueba.comprobar_nombre_paciente("Yaima") == True
+    assert centro_de_prueba.comprobar_nombre_paciente("Yaima Matos") == False
     
