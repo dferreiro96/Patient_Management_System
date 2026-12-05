@@ -208,4 +208,6 @@ def test_modificar_historia(centro_de_prueba: Hospital):
     assert centro_de_prueba.buscar_paciente_por_historia_clinica("123456") is None
 
 
-    
+def test_modificar_ci(centro_de_prueba: Hospital):
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Pedro")
+    centro_de_prueba.modificar_ci(centro_de_prueba, paciente, "66778844532") == True

@@ -126,8 +126,9 @@ def menu_tipo_de_paciente():
 def menu_busqueda_de_pacientes():
     print("\n____Buscar pacientes____\n")
     print("1. Buscar por nombre")
-    print("2. Buscar por Historia clínica")
-    print("3. Salir")
+    print("2. Buscar por carné de identidad")
+    print("3. Buscar por Historia clínica")
+    print("4. Salir")
 
 
 def menu_busqueda_de_especialistas():
