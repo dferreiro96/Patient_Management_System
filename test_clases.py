@@ -16,6 +16,7 @@ from clases import (
     Nav,
 )
 
+from unittest.mock import patch
 
 @pytest.fixture
 def centro_de_prueba(tmp_path, monkeypatch):
@@ -70,3 +71,13 @@ def test_añadir_paciente(centro_de_prueba: Hospital):
     paciente = PGM("Tte Cor.", "Raúl", "M", "44", "78081519381", "calle 3ra e/ Juan y Mella. La Habana", "UM 1024", "82745")
     assert centro_de_prueba.lista_pacientes.append(paciente) == None
     assert centro_de_prueba.comprobar_nombre_paciente("Raúl") == True
+    
+def test_validar_medico(centro_de_prueba: Hospital):
+    nombre = "Patricia"
+    nombre2 = "Yoel"
+    
+    with patch ("clases.validar_nombre", return_value = nombre):
+        assert centro_de_prueba.validar_medico() is not None
+    with patch ("clases.validar_nombre", return_value = nombre2):
+            assert centro_de_prueba.validar_medico() is None
+        
