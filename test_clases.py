@@ -1,4 +1,5 @@
 import pytest
+
 from clases import (
     NC,
     P_DRON,
@@ -14,6 +15,7 @@ from clases import (
     Medico,
     Nav,
 )
+
 
 @pytest.fixture
 def centro_de_prueba(tmp_path, monkeypatch):
@@ -32,7 +34,7 @@ def centro_de_prueba(tmp_path, monkeypatch):
     mayelin = Nav("Tte", "Mayelín", "F", "50", "79010419381", "calle 3ra e/ Juan y Mella. La Habana", "S/R", "52345")
     oscar = Asp("Tte Frag.", "Oscar", "M", "62", "60022019381", "calle 3ra e/ Juan y Mella. La Habana", "UM 3114")
     david = Buzo("Sold.", "David", "M", "33", "92102419381", "calle 3ra e/ Juan y Mella. La Habana", "UM 3114", "45345")
-    yoel = Medico("Cor.", "Clínico")
+    yoel = Medico("Yoel", "Clínico")
     marcos = Buzo("1er Tte.", "Daniel", "M", "30", "96r00719381", "calle 3ra e/ Juan y Mella. La Habana", "UM 3114", "82345")
     sexo = Buzo("1er Tte.", "Sexo", "K", "30", "96760719381", "calle 3ra e/ Juan y Mella. La Habana", "UM 3114", "12345")
     marcos = Buzo("jhbg", "Marcos", "M", "39", "90100519381", "calle 3ra e/ Juan y Mella. La Habana", "UM 3114", "65345")
@@ -40,5 +42,8 @@ def centro_de_prueba(tmp_path, monkeypatch):
     carlos = Buzo("1er Tte.", "Carlos", "M", "380", "96100719381", "calle 3ra e/ Juan y Mella. La Habana", "UM 3114", "82385")
     historiarepetiad = PGM("Tte Cor.", "historiarepetiad", "M", "44", "78081719381", "calle 3ra e/ Juan y Mella. La Habana", "UM 1024", "82745")
     Carnerepetido = Buzo("Civil", "Carnerepetido", "F", "65", "60071419381", "calle 3ra e/ Juan y Mella. La Habana", "CIM-UH", "29345")
+    francisco = Medico("francisco", "Ortopédico")
+    mi_centro.lista_pacientes.extend([ana, pedro, juan, yaima, sisi, marta, maira, pompa, ariam, dayana, mayelin, oscar, david])
+    mi_centro.lista_medicos.extend([yoel, francisco])
     
     
