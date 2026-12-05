@@ -64,10 +64,13 @@ def test_comprobar_nombre_medicos(centro_de_prueba: Hospital):
         assert centro_de_prueba.comprobar_nombre_medicos("Daniel") == False
         
 def test_añadir_medico(centro_de_prueba: Hospital):
+    cantidad = len(centro_de_prueba.lista_medicos)
     assert centro_de_prueba.comprobar_nombre_medicos("Raúl") == False
     medico = Medico("Raúl", "Gastro")
     assert centro_de_prueba.lista_medicos.append(medico) == None
     assert centro_de_prueba.comprobar_nombre_medicos("Raúl") == True
+    assert len(centro_de_prueba.lista_medicos) == cantidad +1
+    assert medico in centro_de_prueba.lista_medicos
     
 def test_añadir_paciente(centro_de_prueba: Hospital):
     assert centro_de_prueba.comprobar_nombre_paciente("Raúl") == False
