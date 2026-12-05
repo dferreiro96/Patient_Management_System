@@ -79,6 +79,18 @@ def pedir_ci(centro: Hospital):
             print("Ya existe un paciente registrado con ese carné de identidad")
             continue
         return ci
+    
+def pedir_ci_sin_validar(centro: Hospital):
+    while True:
+        try:
+            ci = int(input("\nCarné de identidad: "))
+        except ValueError:
+            print("No válido")
+            continue
+        if ci < 100000 or ci > 99999999999:
+            print("No válido")
+            continue
+        return ci
 
 
 def validar_especialidad_medica(nombre_del_medico):
@@ -446,6 +458,15 @@ def gestionar_editar_especialistas(centro: Hospital):
 
 def buscar_paciente_por_historia_clinica(centro: Hospital):
     historia_clinica = pedir_numero_historia_clinica()
+    paciente_buscado = centro.buscar_paciente_por_historia_clinica(historia_clinica)
+    if paciente_buscado:
+        print()
+        print(paciente_buscado)
+    else:
+        print("\nPaciente no existe")
+        
+def buscar_paciente_por_ci(centro: Hospital):
+    ci = pedir_ci(centro)
     paciente_buscado = centro.buscar_paciente_por_historia_clinica(historia_clinica)
     if paciente_buscado:
         print()
