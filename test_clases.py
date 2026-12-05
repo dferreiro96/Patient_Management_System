@@ -261,3 +261,9 @@ def test_mostrar_resumen(centro_de_prueba: Hospital, capsys):
     assert "Lista de pacientes" in captured.out
     assert centro_de_prueba.nombre in  captured.out
     
+    
+def test_str_paciente(centro_de_prueba: Hospital):
+    ana = centro_de_prueba.buscar_paciente_por_nombre("Ana")
+    texto = str(ana)
+    assert "Ana" in texto
+    assert "34 años de edad" in texto
