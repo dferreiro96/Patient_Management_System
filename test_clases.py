@@ -185,5 +185,11 @@ def test_modificar_nombre(centro_de_prueba):
     assert centro_de_prueba.buscar_paciente_por_nombre("Patricio") is not None
     assert centro_de_prueba.buscar_paciente_por_nombre("Pedro") is None
     
+    
+def test_modificar_entidad(centro_de_prueba):
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Pedro")
+    assert paciente.entidad == "UM 2100"
+    assert centro_de_prueba.modificar_entidad(centro_de_prueba, paciente, "4349") == True    
+    assert paciente.entidad == "4349"
 
     
