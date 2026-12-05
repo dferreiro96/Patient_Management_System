@@ -104,3 +104,9 @@ def test_buscar_especialista_por_nombre(centro_de_prueba: Hospital):
 def test_buscar_especialista_por_especialidad(centro_de_prueba: Hospital):
     assert centro_de_prueba.buscar_especialista_por_especialidad("MGI") == []
     assert centro_de_prueba.buscar_especialista_por_especialidad("Clínico") != []
+    
+    
+def test_buscar_paciente_por_historia_clinica(centro_de_prueba: Hospital):
+    assert centro_de_prueba.buscar_paciente_por_historia_clinica("22345") is not None
+    assert centro_de_prueba.buscar_paciente_por_historia_clinica("8234543234") is None
+
