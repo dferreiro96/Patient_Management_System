@@ -466,8 +466,8 @@ def buscar_paciente_por_historia_clinica(centro: Hospital):
         print("\nPaciente no existe")
         
 def buscar_paciente_por_ci(centro: Hospital):
-    ci = pedir_ci(centro)
-    paciente_buscado = centro.buscar_paciente_por_historia_clinica(historia_clinica)
+    ci = pedir_ci_sin_validar(centro)
+    paciente_buscado = centro.buscar_paciente_por_ci(historia_clinica)
     if paciente_buscado:
         print()
         print(paciente_buscado)
