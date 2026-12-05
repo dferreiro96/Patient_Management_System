@@ -82,11 +82,11 @@ def test_validar_medico(centro_de_prueba: Hospital):
             assert centro_de_prueba.validar_medico() is None
         
 
-def test_validar_medico(centro_de_prueba: Hospital):
-    nombre = "Patricia"
-    nombre2 = "Yoel"
+def test_validar_paciente(centro_de_prueba: Hospital):
+    nombre = "Yaima"
+    nombre2 = "Abascal"
     
     with patch ("clases.validar_nombre", return_value = nombre):
-        assert centro_de_prueba.validar_medico() is not None
+        assert centro_de_prueba.validar_paciente() is None
     with patch ("clases.validar_nombre", return_value = nombre2):
-            assert centro_de_prueba.validar_medico() is None
+            assert centro_de_prueba.validar_medico() is not None
