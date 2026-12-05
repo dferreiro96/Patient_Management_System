@@ -280,6 +280,6 @@ def test_str_paciente(centro_de_prueba: Hospital):
     assert "Ana" in texto
     assert "34 años de edad" in texto
     
-def test_mostrar_info(centro_de_prueba: Hospital):
-    assert centro_de_prueba.mostrar_info()
-    return self.nombre
+def test_mostrar_info(paciente_de_prueba):
+    texto = paciente_de_prueba.mostrar_info()
+    assert "Magalys" in texto
