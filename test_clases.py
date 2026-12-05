@@ -64,3 +64,9 @@ def test_añadir_medico(centro_de_prueba: Hospital):
     medico = Medico("Raúl", "Gastro")
     assert centro_de_prueba.lista_medicos.append(medico) == None
     assert centro_de_prueba.comprobar_nombre_medicos("Raúl") == True
+    
+def test_añadir_paciente(centro_de_prueba: Hospital):
+    assert centro_de_prueba.comprobar_nombre_paciente("Raúl") == False
+    paciente = PGM("Tte Cor.", "Raúl", "M", "44", "78081519381", "calle 3ra e/ Juan y Mella. La Habana", "UM 1024", "82745")
+    assert centro_de_prueba.lista_pacientes.append(paciente) == None
+    assert centro_de_prueba.comprobar_nombre_paciente("Raúl") == True
