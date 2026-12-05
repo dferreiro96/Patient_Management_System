@@ -222,3 +222,10 @@ def test_modificar_grado(centro_de_prueba: Hospital):
     assert paciente.grado_militar == "SO." # type: ignore
     assert centro_de_prueba.modificar_grado(centro_de_prueba, paciente, "Cap.") == True
     assert paciente.grado_militar == "Cap." # type: ignore
+    
+    
+def test_modificar_direccion(centro_de_prueba: Hospital):
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Pedro")
+    assert paciente.direccion == "calle 3ra e/ Martí y ernesto. La Habana"
+    assert centro_de_prueba.modificar_direccion(centro_de_prueba, paciente, "rfvghregv") == True
+    assert paciente.direccion == "rfvghregv"
