@@ -58,3 +58,9 @@ def test_comprobar_ci(centro_de_prueba: Hospital):
 def test_comprobar_nombre_medicos(centro_de_prueba: Hospital):
         assert centro_de_prueba.comprobar_nombre_medicos("Yoel") == True
         assert centro_de_prueba.comprobar_nombre_medicos("Daniel") == False
+        
+def test_añadir_medico(centro_de_prueba: Hospital):
+    assert centro_de_prueba.comprobar_nombre_medicos("Raúl") == False
+    medico = Medico("Raúl", "Gastro")
+    assert centro_de_prueba.lista_medicos.append(medico) == None
+    assert centro_de_prueba.comprobar_nombre_medicos("Raúl") == True
