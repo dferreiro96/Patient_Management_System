@@ -50,4 +50,7 @@ def centro_de_prueba(tmp_path, monkeypatch):
 def test_comprobar_nombre_paciente(centro_de_prueba: Hospital):
     assert centro_de_prueba.comprobar_nombre_paciente("Yaima") == True
     assert centro_de_prueba.comprobar_nombre_paciente("Yaima Matos") == False
-    
+
+def test_comprobar_ci(centro_de_prueba: Hospital):
+    assert centro_de_prueba.comprobar_carne_de_identidad("89052519381") == True
+    assert centro_de_prueba.comprobar_carne_de_identidad("123456789011") == False
