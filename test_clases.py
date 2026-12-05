@@ -2,26 +2,16 @@ import json
 import os
 from unittest.mock import patch
 
-import pytest
-
 from clases import (
     NC,
     P_DRON,
-    PB,
     PC,
     PGM,
-    PH,
-    PT,
-    TMA,
-    Asp,
     Buzo,
     Hospital,
     Medico,
-    Nav,
 )
 from persistencia import guardar_datos
-
-
 
 
 def test_comprobar_nombre_paciente(centro_de_prueba: Hospital):
