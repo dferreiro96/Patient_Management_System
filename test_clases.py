@@ -1,5 +1,6 @@
 import pytest
 import os
+import json
 
 from clases import (
     NC,
@@ -145,6 +146,7 @@ def test_mostrar_pacientes_ordenados_por_nombre(centro_de_prueba: Hospital, caps
     
 def test_guardar_descargar_datos(centro_de_prueba: Hospital):
     guardar_datos(centro_de_prueba)
+    assert os.path.exists("Datos_hospital.json") == True
     assert centro_de_prueba.descargar_datos() is not None
     assert guardar_datos(centro_de_prueba) is None
     with patch("clases.open", side_effect=FileNotFoundError):
@@ -156,4 +158,22 @@ def test_guardar_descargar_datos(centro_de_prueba: Hospital):
     assert isinstance(otra.lista_pacientes[2], PC)
     assert isinstance(otra.lista_pacientes[12], Buzo)
 
+def test_descargar_datos_corruptos(centro_de_prueba: Hospital, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    with open("Datos_hospital.json", "w", encoding="utf-8-sig") as archivo:
+        json.dump("trvgbrts", archivo, ensure_ascii = False, indent = 4) #Valueerror
+    assert centro_de_prueba.descargar_datos() == ([], [])
+    assert os.path.exists("Datos.back") == True
+    
+    datos_malos = [{"nombre": "Dunia"}, {"Tipo": "Medico"}] #keyerror
+    with open("Datos_hospital.json", "w", encoding="utf-8-sig") as archivo:
+        json.dump(datos_malos, archivo, ensure_ascii = False, indent = 4)
+    assert centro_de_prueba.descargar_datos() == ([], [])
+    assert os.path.exists("Datos.back") == True
+    
+    datos_malos = {"nombre": "Dunia", "Tipo": "Medico"} #typeerror
+    with open("Datos_hospital.json", "w", encoding="utf-8-sig") as archivo:
+        json.dump(datos_malos, archivo, ensure_ascii = False, indent = 4)
+    assert centro_de_prueba.descargar_datos() == ([], [])
+    assert os.path.exists("Datos.back") == True
     
