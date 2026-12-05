@@ -382,8 +382,9 @@ class Hospital:
             for i, med in enumerate(self.lista_medicos, start=1):
                 print(f"{i}. {med}")
             print(f"\nTotal de médicos: {len(self.lista_medicos)}")
+            return True
         else:
-            print("No se han añadido especialistas todavía")
+            return False
 
     def mostrar_medicos_ordenados_por_nombre(self):
         if self.lista_medicos != []:
