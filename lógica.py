@@ -186,7 +186,16 @@ def seleccionar_grados_armada():
 
 
 def gestionar_ingresar_paciente(centro: Hospital):
-    nombre = centro.validar_paciente()
+    while True:
+        nombre = centro.validar_paciente()
+        if nombre is not None:
+            ingresar_paciente(nombre, centro)
+            return True
+        else:
+            print("\nYa registrado previamente")
+            
+
+def ingresar_paciente(nombre, centro: Hospital):
     menu_agregar_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
@@ -233,8 +242,10 @@ def gestionar_ingresar_paciente(centro: Hospital):
         )
     else:
         pass
-
-
+    
+    
+    
+    
 def gestionar_busqueda_de_pacientes(centro: Hospital):
     if not centro.lista_pacientes:
         print("\nNo existe registro de pacientes")

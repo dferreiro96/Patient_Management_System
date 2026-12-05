@@ -350,8 +350,7 @@ class Hospital:
                 validar_nombre("\nIntroduzca el nombre del paciente: ").strip().title()
             )
             if any(m.nombre == nombre for m in self.lista_pacientes):
-                print("\nYa registrado previamente")
-                continue
+                return None
             else:
                 return nombre
 
