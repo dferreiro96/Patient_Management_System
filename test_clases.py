@@ -110,3 +110,10 @@ def test_buscar_paciente_por_historia_clinica(centro_de_prueba: Hospital):
     assert centro_de_prueba.buscar_paciente_por_historia_clinica("22345") is not None
     assert centro_de_prueba.buscar_paciente_por_historia_clinica("8234543234") is None
 
+def test_mostrar_medicos_ordenados_por_especialidad(centro_de_prueba: Hospital, capsys):
+    assert centro_de_prueba.mostrar_medicos_ordenados_por_especialidad() is None
+    centro_de_prueba.mostrar_medicos_ordenados_por_especialidad()
+    capturado = capsys.readouterr()
+    assert "Total de médicos:" in capturado.out
+    assert "Yoel" in capturado.out
+    
