@@ -251,11 +251,13 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
         print("\nNo existe registro de pacientes")
     else:
         menu_busqueda_de_pacientes()
-        opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
         if opcion == 1:
             busqueda_de_pacientes_por_nombre(centro)
         elif opcion == 2:
             buscar_paciente_por_historia_clinica(centro)
+        elif opcion == 3:
+            buscar_paciente_por_ci(centro)
         else:
             pass
 
