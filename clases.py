@@ -375,6 +375,11 @@ class Hospital:
         for c in self.lista_pacientes:
             if c.historia == historia:
                 return c
+            
+    def buscar_paciente_por_ci(self, ci):
+        for c in self.lista_pacientes:
+            if c.carne_de_identidad == ci:
+                return c
 
     def mostrar_medicos_ordenados_por_especialidad(self):
         self.lista_medicos.sort(key=lambda x: x.especialidad)
