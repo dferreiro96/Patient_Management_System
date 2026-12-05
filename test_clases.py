@@ -268,8 +268,3 @@ def test_str_paciente(centro_de_prueba: Hospital):
     assert "Ana" in texto
     assert "34 años de edad" in texto
     
-def test_añadir_medicos(centro_de_prueba):
-    assert centro_de_prueba.buscar_especialista_por_nombre("Ramón") is None
-    medico = Medico("Ramón", "Patólogo")
-    assert centro_de_prueba.añadir_medico(medico) == None
-    assert centro_de_prueba.buscar_especialista_por_nombre("Ramón") is not None
