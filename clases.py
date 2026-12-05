@@ -601,7 +601,7 @@ class Hospital:
         return True
 
     def modificar_ci(self, centro, paciente, nuevo_ci):
-        paciente.ci = nuevo_ci
+        paciente.carne_de_identidad = nuevo_ci
         guardar_datos(centro)
         return True
 
