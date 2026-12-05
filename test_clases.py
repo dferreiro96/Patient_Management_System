@@ -99,3 +99,8 @@ def test_buscar_paciente_por_nombre(centro_de_prueba: Hospital):
 def test_buscar_especialista_por_nombre(centro_de_prueba: Hospital):
     assert centro_de_prueba.buscar_especialista_por_nombre("Yoel") is not None
     assert centro_de_prueba.buscar_especialista_por_nombre("Perencejo") is None
+    
+    
+def test_buscar_especialista_por_especialidad(centro_de_prueba: Hospital):
+    assert centro_de_prueba.buscar_especialista_por_especialidad("MGI") == []
+    assert centro_de_prueba.buscar_especialista_por_especialidad("Clínico") != []
