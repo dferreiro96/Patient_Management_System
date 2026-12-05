@@ -216,3 +216,9 @@ def test_modificar_ci(centro_de_prueba: Hospital):
     assert centro_de_prueba.buscar_paciente_por_ci("66778844532") is not None
     assert centro_de_prueba.buscar_paciente_por_ci("96116519381") is None
     
+
+def test_modificar_grado(centro_de_prueba: Hospital):
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Pedro")
+    assert paciente.grado_militar == "SO." # type: ignore
+    assert centro_de_prueba.modificar_grado(centro_de_prueba, paciente, "Cap.") == True
+    assert paciente.grado_militar == "Cap." # type: ignore
