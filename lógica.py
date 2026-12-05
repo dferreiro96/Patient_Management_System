@@ -79,7 +79,8 @@ def pedir_ci(centro: Hospital):
             print("Ya existe un paciente registrado con ese carné de identidad")
             continue
         return ci
-    
+
+
 def pedir_ci_sin_validar(centro: Hospital):
     while True:
         try:
@@ -205,7 +206,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
             return True
         else:
             print("\nYa registrado previamente")
-            
+
 
 def ingresar_paciente(nombre, centro: Hospital):
     menu_agregar_paciente()
@@ -254,10 +255,8 @@ def ingresar_paciente(nombre, centro: Hospital):
         )
     else:
         pass
-    
-    
-    
-    
+
+
 def gestionar_busqueda_de_pacientes(centro: Hospital):
     if not centro.lista_pacientes:
         print("\nNo existe registro de pacientes")
@@ -464,7 +463,8 @@ def buscar_paciente_por_historia_clinica(centro: Hospital):
         print(paciente_buscado)
     else:
         print("\nPaciente no existe")
-        
+
+
 def buscar_paciente_por_ci(centro: Hospital):
     ci = pedir_ci_sin_validar(centro)
     paciente_buscado = centro.buscar_paciente_por_ci(ci)
