@@ -238,3 +238,10 @@ def test_eliminar_pacientes(centro_de_prueba: Hospital):
     assert centro_de_prueba.eliminar_pacientes(True, centro_de_prueba) == True
     assert centro_de_prueba.buscar_paciente_por_nombre("Pedro") is None
 
+
+def test_eliminar_paciente_por_nombre(centro_de_prueba: Hospital):
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Pedro")
+    assert centro_de_prueba.eliminar_paciente_por_nombre(paciente, False, centro_de_prueba) == False
+    assert centro_de_prueba.buscar_paciente_por_nombre("Pedro") is not None
+    assert centro_de_prueba.eliminar_paciente_por_nombre(paciente, True, centro_de_prueba) == True
+    assert centro_de_prueba.buscar_paciente_por_nombre("Pedro") is None
