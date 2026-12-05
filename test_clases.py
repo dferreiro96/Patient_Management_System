@@ -1,6 +1,8 @@
-import pytest
-import os
 import json
+import os
+from unittest.mock import patch
+
+import pytest
 
 from clases import (
     NC,
@@ -16,10 +18,10 @@ from clases import (
     Hospital,
     Medico,
     Nav,
+    Paciente,
 )
-
-from unittest.mock import patch
 from persistencia import guardar_datos
+
 
 @pytest.fixture
 def centro_de_prueba(tmp_path, monkeypatch):
@@ -51,6 +53,13 @@ def centro_de_prueba(tmp_path, monkeypatch):
     mi_centro.lista_medicos.extend([yoel, francisco])
     return mi_centro
     
+@pytest.fixture
+def paciente_de_prueba(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    magalys = NC("May.", "Magalys", "F", "74", "66110719381", "calle 3ra e/ Martí y Mella. La Habana", "UM 2100", "92345")
+    return magalys
+
+
 def test_comprobar_nombre_paciente(centro_de_prueba: Hospital):
     assert centro_de_prueba.comprobar_nombre_paciente("Yaima") == True
     assert centro_de_prueba.comprobar_nombre_paciente("Yaima Matos") == False
@@ -271,3 +280,6 @@ def test_str_paciente(centro_de_prueba: Hospital):
     assert "Ana" in texto
     assert "34 años de edad" in texto
     
+def test_mostrar_info(centro_de_prueba: Hospital):
+    assert centro_de_prueba.mostrar_info()
+    return self.nombre
