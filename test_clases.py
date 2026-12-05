@@ -198,7 +198,14 @@ def test_modificar_especialidad_medica(centro_de_prueba: Hospital):
     assert centro_de_prueba.modificar_especialidad_medica(centro_de_prueba, medico, "Gastro") == True
     assert centro_de_prueba.buscar_especialista_por_especialidad("Gastro") != []
     assert centro_de_prueba.buscar_especialista_por_especialidad("Clínico") == []
-
+    
+    
+def test_modificar_historia(centro_de_prueba: Hospital):
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Pedro")
+    assert centro_de_prueba.buscar_paciente_por_historia_clinica("123456") is not None
+    assert centro_de_prueba.modificar_historia(centro_de_prueba, paciente, "99999") == True
+    assert centro_de_prueba.buscar_paciente_por_historia_clinica("99999") is not None
+    assert centro_de_prueba.buscar_paciente_por_historia_clinica("123456") is None
 
 
     
