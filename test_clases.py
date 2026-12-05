@@ -229,3 +229,12 @@ def test_modificar_direccion(centro_de_prueba: Hospital):
     assert paciente.direccion == "calle 3ra e/ Martí y ernesto. La Habana"
     assert centro_de_prueba.modificar_direccion(centro_de_prueba, paciente, "rfvghregv") == True
     assert paciente.direccion == "rfvghregv"
+
+
+
+def test_eliminar_pacientes(centro_de_prueba: Hospital):
+    assert centro_de_prueba.eliminar_pacientes(False, centro_de_prueba) == False
+    assert centro_de_prueba.buscar_paciente_por_nombre("Pedro") is not None
+    assert centro_de_prueba.eliminar_pacientes(True, centro_de_prueba) == True
+    assert centro_de_prueba.buscar_paciente_por_nombre("Pedro") is None
+
