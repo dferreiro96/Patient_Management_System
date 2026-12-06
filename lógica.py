@@ -123,7 +123,7 @@ def escoger_sexo():
     elif opcion == 2:
         return "F"
     else:
-        return
+        return None
 
 def datos_generales_del_paciente(nombre, centro):
     sexo = escoger_sexo()
