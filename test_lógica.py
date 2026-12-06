@@ -66,5 +66,10 @@ def test_escoger_sexo_M():
     with patch("lógica.escoger_opcion", return_value = 1):
         resultado = escoger_sexo()
     assert resultado == "M"
+    
+def test_escoger_sexo_F():
+    with patch("lógica.escoger_opcion", return_value = 2):
+        resultado = escoger_sexo()
+    assert resultado == "F"
 
         
