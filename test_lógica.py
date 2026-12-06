@@ -8,7 +8,8 @@ from lógica import (
     pedir_historia_clinica,
     escoger_sexo,
     escoger_tropas,
-    datos_generales_del_paciente
+    datos_generales_del_paciente,
+    gestionar_ingresar_paciente
 )
 
 
@@ -101,4 +102,23 @@ def test_datos_generales_del_paciente(centro_de_prueba):
         resultado = datos_generales_del_paciente("Alfonso", centro_de_prueba)
     assert resultado == ("M", "Civil", 25, "96110719382", "fervgtr", "fervgsergv")
         
+    
+def test_gestionar_ingresar_paciente_duplicado(capsys):
+    centro_falso = MagicMock()
+    centro_falso.validar_paciente.side_effect = [None, "Pedro"]
+    with patch ("lógica.ingresar_paciente") as mock_ingresar:
+        resultado = gestionar_ingresar_paciente(centro_falso)
+    assert resultado == True
+    mock_ingresar.assert_called_once_with("Pedro", centro_falso)
+    captured = capsys.readouterr()
+    assert "Ya registrado previamente" in captured.out
+    
+def test_gestionar_ingresar_paciente_exitoso():
+    centro_falso = MagicMock()
+    centro_falso.validar_paciente.return_value = "Perencejo"
+    with patch("lógica.ingresar_paciente") as mock_ingresar:
+        resultado = gestionar_ingresar_paciente(centro_falso)
+    assert resultado is True
+    mock_ingresar.assert_called_once_with("Perencejo", centro_falso)
+
     
