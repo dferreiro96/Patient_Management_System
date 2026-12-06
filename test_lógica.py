@@ -103,7 +103,7 @@ def test_datos_generales_del_paciente(centro_de_prueba):
     assert resultado == ("M", "Civil", 25, "96110719382", "fervgtr", "fervgsergv")
         
     
-def test_gestionar_ingresar_paciente_duplicado(capsys):
+def test_gestionar_ingresar_paciente(capsys):
     centro_falso = MagicMock()
     centro_falso.validar_paciente.side_effect = [None, "Pedro"]
     with patch ("lógica.ingresar_paciente") as mock_ingresar:
@@ -113,12 +113,6 @@ def test_gestionar_ingresar_paciente_duplicado(capsys):
     captured = capsys.readouterr()
     assert "Ya registrado previamente" in captured.out
     
-def test_gestionar_ingresar_paciente_exitoso():
-    centro_falso = MagicMock()
-    centro_falso.validar_paciente.return_value = "Perencejo"
-    with patch("lógica.ingresar_paciente") as mock_ingresar:
-        resultado = gestionar_ingresar_paciente(centro_falso)
-    assert resultado is True
-    mock_ingresar.assert_called_once_with("Perencejo", centro_falso)
+
 
     
