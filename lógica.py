@@ -78,7 +78,7 @@ def pedir_ci(centro: Hospital):
         if any(ci == p.carne_de_identidad for p in centro.lista_pacientes):
             print("Ya existe un paciente registrado con ese carné de identidad")
             continue
-        return ci
+        return str(ci)
 
 
 def pedir_ci_sin_validar(centro: Hospital):
