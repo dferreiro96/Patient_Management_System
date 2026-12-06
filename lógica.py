@@ -75,7 +75,7 @@ def pedir_ci(centro: Hospital):
         if ci < 100000 or ci > 99999999999:
             print("No válido")
             continue
-        if any(ci == p.carne_de_identidad for p in centro.lista_pacientes):
+        if any(str(ci) == str(p.carne_de_identidad) for p in centro.lista_pacientes):
             print("Ya existe un paciente registrado con ese carné de identidad")
             continue
         return str(ci)
