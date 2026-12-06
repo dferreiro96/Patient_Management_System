@@ -124,19 +124,28 @@ def escoger_sexo():
         return "F"
     else:
         return None
-
-def datos_generales_del_paciente(nombre, centro):
-    sexo = escoger_sexo()
+    
+    
+def escoger_tropas():
     menu_seleccionar_tipo_de_tropas()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
     if opcion == 1:
         grado = seleccionar_grados_terrestres()
+        return grado
     elif opcion == 2:
         grado = seleccionar_grados_armada()
+        return grado
     elif opcion == 3:
         grado = "Civil"
+        return grado
     else:
-        return
+        return None
+
+
+
+def datos_generales_del_paciente(nombre, centro):
+    sexo = escoger_sexo()
+    
     edad = pedir_edad(f"\nIntroducir edad de {nombre}: ")
     ci = pedir_ci(centro)
     direccion = pedir_texto("\nDirección: ")
