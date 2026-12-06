@@ -66,7 +66,6 @@ def menu_seleccionar_tipo_de_tropas():
     print("1. Tropas terrestres.")
     print("2. Marina.")
     print("3. Civil.")
-    print("4. Salir")
 
 
 def menu_seleccionar_tipo_de_tropas_modificado():

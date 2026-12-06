@@ -126,7 +126,7 @@ def escoger_sexo():
     
 def escoger_tropas():
     menu_seleccionar_tipo_de_tropas()
-    opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
         grado = seleccionar_grados_terrestres()
         return grado
@@ -136,9 +136,6 @@ def escoger_tropas():
     elif opcion == 3:
         grado = "Civil"
         return grado
-    else:
-        pass
-    
 
 def datos_generales_del_paciente(nombre, centro):
     sexo = escoger_sexo()
