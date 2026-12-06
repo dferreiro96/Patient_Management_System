@@ -250,7 +250,7 @@ def ingresar_paciente(nombre, centro: Hospital):
     if opcion == 1:
         ingresar_paciente_opcion_1(nombre, centro)
     elif opcion == 2:
-
+        ingresar_paciente_opcion_2(nombre, centro)
     else:
         pass
 
