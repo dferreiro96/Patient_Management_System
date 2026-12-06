@@ -115,15 +115,6 @@ def gestionar_añadir_especialista(centro: Hospital):
         print("Ya existe un médico registrado con ese nombre")
 
 
-def mostrar_relacion_de_medicos(hospital_actual: Hospital):
-    lista_de_medicos = hospital_actual.lista_medicos
-    if not lista_de_medicos:
-        print("\nNo se han ingresado médicos todavía")
-        return None
-    else:
-        return hospital_actual.lista_medicos
-
-
 def datos_generales_del_paciente(nombre, centro):
     menu_escoger_sexo()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
