@@ -115,15 +115,18 @@ def gestionar_añadir_especialista(centro: Hospital):
         print("Ya existe un médico registrado con ese nombre")
 
 
-def datos_generales_del_paciente(nombre, centro):
+def escoger_sexo():
     menu_escoger_sexo()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
-        sexo = "M"
+        return "M"
     elif opcion == 2:
-        sexo = "F"
+        return "F"
     else:
         return
+
+def datos_generales_del_paciente(nombre, centro):
+    sexo = escoger_sexo()
     menu_seleccionar_tipo_de_tropas()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
     if opcion == 1:
