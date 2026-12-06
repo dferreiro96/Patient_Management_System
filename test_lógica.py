@@ -45,4 +45,13 @@ def test_gestionar_añadir_especialista_exitoso(capsys):
     mock_guardar.assert_called_once_with(centro_falso)
     captured = capsys.readouterr()
     assert "Se ha contratado a" in captured.out
+    
+    
+def test_gestionar_añadir_especialista_duplicado(capsys):
+    centro_falso = MagicMock()
+    centro_falso.validar_medico.return_value = None
+    gestionar_añadir_especialista(centro_falso)
+    centro_falso.añadir_medico.assert_not_called()
+    captured = capsys.readouterr()
+    assert "Ya existe un médico registrado con ese nombre" in captured.out
         
