@@ -117,13 +117,11 @@ def gestionar_añadir_especialista(centro: Hospital):
 
 def escoger_sexo():
     menu_escoger_sexo()
-    opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
+    opcion = escoger_opcion("\nOpción: ", [1, 2])
     if opcion == 1:
         return "M"
     elif opcion == 2:
         return "F"
-    else:
-        return None
     
     
 def escoger_tropas():
@@ -139,18 +137,18 @@ def escoger_tropas():
         grado = "Civil"
         return grado
     else:
-        return None
-
-
+        pass
+    
 
 def datos_generales_del_paciente(nombre, centro):
     sexo = escoger_sexo()
-    
+    grado = escoger_tropas()    
     edad = pedir_edad(f"\nIntroducir edad de {nombre}: ")
     ci = pedir_ci(centro)
     direccion = pedir_texto("\nDirección: ")
     entidad = pedir_texto("\nEntidad: ")
     return sexo, grado, edad, ci, direccion, entidad  # type: ignore
+
 
 
 def seleccionar_grados_terrestres():
