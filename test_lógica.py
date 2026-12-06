@@ -113,6 +113,6 @@ def test_gestionar_ingresar_paciente(capsys):
     captured = capsys.readouterr()
     assert "Ya registrado previamente" in captured.out
     
-
-
+def test_ingresar_paciente(centro_de_prueba, capsys):
+    
     

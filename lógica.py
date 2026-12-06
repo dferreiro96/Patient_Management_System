@@ -206,19 +206,19 @@ def gestionar_ingresar_paciente(centro: Hospital):
             print("\nYa registrado previamente")
 
 
+def ingresar_paciente_opcion_1(nombre, centro: Hospital):
+    sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(nombre, centro)
+    aspirante = Asp(grado, nombre, sexo, edad, ci, direccion, entidad)
+    centro.añadir_paciente(aspirante)
+    guardar_datos(centro)
+    print(f"\nSe ha añadido al paciente: {aspirante.devolver_tipo()} {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"   )
+
+
 def ingresar_paciente(nombre, centro: Hospital):
     menu_agregar_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
-        sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
-            nombre, centro
-        )  # type: ignore
-        aspirante = Asp(grado, nombre, sexo, edad, ci, direccion, entidad)
-        centro.añadir_paciente(aspirante)
-        guardar_datos(centro)
-        print(
-            f"\nSe ha añadido al paciente: {aspirante.devolver_tipo()} {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
-        )
+        ingresar_paciente_opcion_1(nombre, centro)
     elif opcion == 2:
         sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
             nombre, centro
