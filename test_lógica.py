@@ -9,7 +9,8 @@ from lógica import (
     escoger_sexo,
     escoger_tropas,
     datos_generales_del_paciente,
-    gestionar_ingresar_paciente
+    gestionar_ingresar_paciente,
+    ingresar_paciente
 )
 
 
@@ -113,6 +114,18 @@ def test_gestionar_ingresar_paciente(capsys):
     captured = capsys.readouterr()
     assert "Ya registrado previamente" in captured.out
     
-#def test_ingresar_paciente(centro_de_prueba, capsys):
-
+def test_ingresar_paciente_aspirante(centro_de_prueba):
+    with patch("lógica.escoger_opcion", return_value = 1),\
+        patch ("lógica.ingresar_paciente_opcion_1") as mock_opcion1:
+            assert ingresar_paciente("nombre", centro_de_prueba) == True
+    mock_opcion1.assert_called_once_with("nombre", centro_de_prueba)
     
+def test_ingresar_paciente_anual(centro_de_prueba):
+    with patch("lógica.escoger_opcion", return_value = 2),\
+        patch ("lógica.ingresar_paciente_opcion_2") as mock_opcion2:
+        assert ingresar_paciente("nombre", centro_de_prueba) == True
+    mock_opcion2.assert_called_once_with("nombre", centro_de_prueba)
+        
+def test_ingresar_paciente_salir(centro_de_prueba):
+    with patch("lógica.escoger_opcion", return_value = 3):
+        assert ingresar_paciente("nombre", centro_de_prueba) == False
