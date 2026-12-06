@@ -249,10 +249,12 @@ def ingresar_paciente(nombre, centro: Hospital):
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
         ingresar_paciente_opcion_1(nombre, centro)
+        return True
     elif opcion == 2:
         ingresar_paciente_opcion_2(nombre, centro)
+        return True
     else:
-        pass
+        return False
 
 
 def gestionar_busqueda_de_pacientes(centro: Hospital):
