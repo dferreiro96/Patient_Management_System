@@ -1,7 +1,13 @@
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
 
-from clases import Medico, Hospital
-from lógica import pedir_ci, pedir_historia_clinica, pedir_ci_sin_validar, gestionar_añadir_especialista
+from clases import Hospital, Medico
+from lógica import (
+    gestionar_añadir_especialista,
+    pedir_ci,
+    pedir_ci_sin_validar,
+    pedir_historia_clinica,
+    escoger_sexo,
+)
 
 
 def test_pedir_historia_clinica(centro_de_prueba: Hospital, capsys):
@@ -54,4 +60,11 @@ def test_gestionar_añadir_especialista_duplicado(capsys):
     centro_falso.añadir_medico.assert_not_called()
     captured = capsys.readouterr()
     assert "Ya existe un médico registrado con ese nombre" in captured.out
+    
+
+def test_escoger_sexo_M():
+    with patch("lógica.escoger_opcion", return_value = 1):
+        resultado = escoger_sexo()
+    assert resultado == "M"
+
         
