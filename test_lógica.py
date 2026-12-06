@@ -1,7 +1,7 @@
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 
-from clases import Buzo, Hospital
-from lógica import pedir_ci, pedir_historia_clinica, pedir_ci_sin_validar
+from clases import Medico, Hospital
+from lógica import pedir_ci, pedir_historia_clinica, pedir_ci_sin_validar, gestionar_añadir_especialista
 
 
 def test_pedir_historia_clinica(centro_de_prueba: Hospital, capsys):
@@ -28,3 +28,21 @@ def test_pedir_ci_sin_validar(capsys):
         assert resultado == "1234567"
     captured = capsys.readouterr()
     assert "No válido" in captured.out
+
+
+def test_gestionar_añadir_especialista_exitoso(capsys):
+    centro_falso = MagicMock()
+    centro_falso.validar_medico.return_value = "Ambrosio"
+    with( patch ("lógica.validar_especialidad_medica", return_value = "Patólogo"),
+        patch ("lógica.guardar_datos") as mock_guardar):
+            gestionar_añadir_especialista(centro_falso)
+    centro_falso.añadir_medico.assert_called_once()
+    medico_agregado = centro_falso.añadir_medico.call_args[0][0]
+    assert isinstance(medico_agregado, Medico)
+    assert medico_agregado.nombre == "Ambrosio"
+    assert medico_agregado.especialidad == "Patólogo"
+    
+    mock_guardar.assert_called_once_with(centro_falso)
+    captured = capsys.readouterr()
+    assert "Se ha contratado a" in captured.out
+        
