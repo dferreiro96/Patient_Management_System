@@ -7,6 +7,7 @@ from lógica import (
     pedir_ci_sin_validar,
     pedir_historia_clinica,
     escoger_sexo,
+    escoger_tropas,
 )
 
 
@@ -73,3 +74,18 @@ def test_escoger_sexo_F():
     assert resultado == "F"
 
         
+def test_escoger_tropas():
+    with(patch("lógica.escoger_opcion", return_value = 1),
+        patch("lógica.seleccionar_grados_terrestres", return_value = "Cap.")):
+            resultado = escoger_tropas()
+    assert resultado == "Cap."
+    
+    with(patch("lógica.escoger_opcion", return_value = 2),
+    patch("lógica.seleccionar_grados_armada", return_value = "Marinero")):
+        resultado = escoger_tropas()
+    assert resultado == "Marinero"
+
+    with patch("lógica.escoger_opcion", return_value = 3):
+        resultado = escoger_tropas()
+    assert resultado == "Civil"
+    
