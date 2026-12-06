@@ -1,7 +1,7 @@
 from unittest.mock import patch
 
 from clases import Buzo, Hospital
-from lógica import pedir_ci, pedir_historia_clinica
+from lógica import pedir_ci, pedir_historia_clinica, pedir_ci_sin_validar
 
 
 def test_pedir_historia_clinica(centro_de_prueba: Hospital, capsys):
@@ -20,3 +20,11 @@ def test_pedir_ci(centro_de_prueba: Hospital, capsys):
     captured = capsys.readouterr()
     assert "No válido" in captured.out
     assert "Ya existe un paciente registrado con ese carné de identidad" in captured.out
+    
+    
+def test_pedir_ci_sin_validar(capsys):
+    with patch ("lógica.input", side_effect = ["resgvr", "1234", "9999999999999", "1234567"]):
+        resultado = pedir_ci_sin_validar()
+        assert resultado == "1234567"
+    captured = capsys.readouterr()
+    assert "No válido" in captured.out
