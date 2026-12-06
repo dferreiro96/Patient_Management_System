@@ -81,7 +81,7 @@ def pedir_ci(centro: Hospital):
         return str(ci)
 
 
-def pedir_ci_sin_validar(centro: Hospital):
+def pedir_ci_sin_validar():
     while True:
         try:
             ci = int(input("\nCarné de identidad: "))
@@ -91,7 +91,7 @@ def pedir_ci_sin_validar(centro: Hospital):
         if ci < 100000 or ci > 99999999999:
             print("No válido")
             continue
-        return ci
+        return str(ci)
 
 
 def validar_especialidad_medica(nombre_del_medico):
@@ -466,7 +466,7 @@ def buscar_paciente_por_historia_clinica(centro: Hospital):
 
 
 def buscar_paciente_por_ci(centro: Hospital):
-    ci = pedir_ci_sin_validar(centro)
+    ci = pedir_ci_sin_validar()
     paciente_buscado = centro.buscar_paciente_por_ci(ci)
     if paciente_buscado:
         print()
