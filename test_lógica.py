@@ -8,6 +8,7 @@ from lógica import (
     pedir_historia_clinica,
     escoger_sexo,
     escoger_tropas,
+    datos_generales_del_paciente
 )
 
 
@@ -88,4 +89,16 @@ def test_escoger_tropas():
     with patch("lógica.escoger_opcion", return_value = 3):
         resultado = escoger_tropas()
     assert resultado == "Civil"
+    
+    
+    
+def test_datos_generales_del_paciente(centro_de_prueba):
+    with (patch ("lógica.escoger_sexo", return_value = "M"),
+    patch ("lógica.escoger_tropas", return_value = "Civil"),
+    patch ("lógica.pedir_edad", return_value = 25),
+    patch ("lógica.pedir_ci", return_value = "96110719382"),
+    patch ("lógica.pedir_texto", side_effect = ["fervgtr", "fervgsergv"])):
+        resultado = datos_generales_del_paciente("Alfonso", centro_de_prueba)
+    assert resultado == ("M", "Civil", 25, "96110719382", "fervgtr", "fervgsergv")
+        
     
