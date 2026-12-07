@@ -375,7 +375,7 @@ class Hospital:
         for c in self.lista_pacientes:
             if c.historia == historia:
                 return c
-            
+
     def buscar_paciente_por_ci(self, ci):
         for c in self.lista_pacientes:
             if c.carne_de_identidad == ci:
@@ -387,34 +387,40 @@ class Hospital:
             print(f"{i}. {med}")
         print(f"\nTotal de especialistas: {len(self.lista_medicos)}")
 
-
     def mostrar_medicos_ordenados_por_nombre(self):
         ordenados = sorted(self.lista_medicos, key=lambda x: x.nombre)
         for i, med in enumerate(ordenados, start=1):
             print(f"{i}. {med}")
         print(f"\nTotal de especialistas: {len(self.lista_medicos)}")
 
-
     def mostrar_pacientes_ordenados_por_nombre(self):
         ordenados = sorted(self.lista_pacientes, key=lambda x: x.nombre)
         for i, pac in enumerate(ordenados, start=1):
             print(f"{i}. {pac}")
-        print(
-            f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}"
-        )
+        print(f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}")
 
     def mostrar_pacientes_ordenados_por_especialidad(self):
         ordenados = sorted(self.lista_pacientes, key=lambda x: x.devolver_tipo())
         for i, pac in enumerate(ordenados, start=1):
             print(f"{i}. {pac}")
-        print(
-            f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}"
-        )
-
+        print(f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}")
 
     def descargar_datos(self):
         lista_medicos = []
         lista_pacientes = []
+        clases_pacientes = {
+            "Asp": Asp,
+            "PGM": PGM,
+            "PC": PC,
+            "PH": PH,
+            "PT": PT,
+            "NC": NC,
+            "Buzo": Buzo,
+            "PB": PB,
+            "Nav": Nav,
+            "TMA": TMA,
+            "P_DRON": P_DRON,
+        }
         try:
             with open("Datos_hospital.json", "r", encoding="utf-8-sig") as archivo:
                 datos_descargados = json.load(archivo)
@@ -422,137 +428,31 @@ class Hospital:
                     if d["Tipo"] == "Medico":
                         medico = Medico(d["nombre"], d["especialidad"])
                         lista_medicos.append(medico)
-                    elif d["Tipo"] == "Asp":
-                        aspirante = Asp(
-                            d["grado_militar"],
-                            d["nombre"],
-                            d["sexo"],
-                            d["edad"],
-                            d["carne_de_identidad"],
-                            d["direccion"],
-                            d["entidad"],
-                        )
-                        lista_pacientes.append(aspirante)
-                    elif d["Tipo"] == "PGM":
-                        anual = PGM(
-                            d["grado_militar"],
-                            d["nombre"],
-                            d["sexo"],
-                            d["edad"],
-                            d["carne_de_identidad"],
-                            d["direccion"],
-                            d["entidad"],
-                            d["historia"],
-                        )
-                        lista_pacientes.append(anual)
-                    elif d["Tipo"] == "PC":
-                        anual = PC(
-                            d["grado_militar"],
-                            d["nombre"],
-                            d["sexo"],
-                            d["edad"],
-                            d["carne_de_identidad"],
-                            d["direccion"],
-                            d["entidad"],
-                            d["historia"],
-                        )
-                        lista_pacientes.append(anual)
-                    elif d["Tipo"] == "PH":
-                        anual = PH(
-                            d["grado_militar"],
-                            d["nombre"],
-                            d["sexo"],
-                            d["edad"],
-                            d["carne_de_identidad"],
-                            d["direccion"],
-                            d["entidad"],
-                            d["historia"],
-                        )
-                        lista_pacientes.append(anual)
-                    elif d["Tipo"] == "PT":
-                        anual = PT(
-                            d["grado_militar"],
-                            d["nombre"],
-                            d["sexo"],
-                            d["edad"],
-                            d["carne_de_identidad"],
-                            d["direccion"],
-                            d["entidad"],
-                            d["historia"],
-                        )
-                        lista_pacientes.append(anual)
-                    elif d["Tipo"] == "NC":
-                        anual = NC(
-                            d["grado_militar"],
-                            d["nombre"],
-                            d["sexo"],
-                            d["edad"],
-                            d["carne_de_identidad"],
-                            d["direccion"],
-                            d["entidad"],
-                            d["historia"],
-                        )
-                        lista_pacientes.append(anual)
-                    elif d["Tipo"] == "Buzo":
-                        anual = Buzo(
-                            d["grado_militar"],
-                            d["nombre"],
-                            d["sexo"],
-                            d["edad"],
-                            d["carne_de_identidad"],
-                            d["direccion"],
-                            d["entidad"],
-                            d["historia"],
-                        )
-                        lista_pacientes.append(anual)
-                    elif d["Tipo"] == "PB":
-                        anual = PB(
-                            d["grado_militar"],
-                            d["nombre"],
-                            d["sexo"],
-                            d["edad"],
-                            d["carne_de_identidad"],
-                            d["direccion"],
-                            d["entidad"],
-                            d["historia"],
-                        )
-                        lista_pacientes.append(anual)
-                    elif d["Tipo"] == "Nav":
-                        anual = Nav(
-                            d["grado_militar"],
-                            d["nombre"],
-                            d["sexo"],
-                            d["edad"],
-                            d["carne_de_identidad"],
-                            d["direccion"],
-                            d["entidad"],
-                            d["historia"],
-                        )
-                        lista_pacientes.append(anual)
-                    elif d["Tipo"] == "TMA":
-                        anual = TMA(
-                            d["grado_militar"],
-                            d["nombre"],
-                            d["sexo"],
-                            d["edad"],
-                            d["carne_de_identidad"],
-                            d["direccion"],
-                            d["entidad"],
-                            d["historia"],
-                        )
-                        lista_pacientes.append(anual)
-                    else:
-                        anual = P_DRON(
-                            d["grado_militar"],
-                            d["nombre"],
-                            d["sexo"],
-                            d["edad"],
-                            d["carne_de_identidad"],
-                            d["direccion"],
-                            d["entidad"],
-                            d["historia"],
-                        )
-                        lista_pacientes.append(anual)
+                    elif d["Tipo"] in clases_pacientes:
+                        clase_elegida = clases_pacientes[d["Tipo"]]
+                        if clase_elegida == Asp:
+                            nuevo_paciente = Asp(
+                                d["grado_militar"],
+                                d["nombre"],
+                                d["sexo"],
+                                d["edad"],
+                                d["carne_de_identidad"],
+                                d["direccion"],
+                                d["entidad"],
+                            )
+                            lista_pacientes.append(nuevo_paciente)
+                        else:
+                            nuevo_paciente = clase_elegida(
+                                d["grado_militar"],
+                                d["nombre"],
+                                d["sexo"],
+                                d["edad"],
+                                d["carne_de_identidad"],
+                                d["direccion"],
+                                d["entidad"],
+                                d["historia"],
+                            )
+                            lista_pacientes.append(nuevo_paciente)
                 print("\nDatos recuperados correctamente")
                 return lista_pacientes, lista_medicos
 
