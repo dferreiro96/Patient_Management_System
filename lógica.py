@@ -267,10 +267,12 @@ def gestionar_mostrar_pacientes(centro: Hospital):
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
         if opcion == 1:
             centro.mostrar_pacientes_ordenados_por_nombre()
+            return True
         elif opcion == 2:
             centro.mostrar_pacientes_ordenados_por_especialidad()
+            return True
         else:
-            return
+            return False
     else:
         print("\nAún no se han añadido pacientes")
 
