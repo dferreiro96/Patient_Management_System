@@ -19,6 +19,7 @@ from lógica import (
     gestionar_eliminar_pacientes,
     eliminar_paciente,
     eliminar_especialista,
+    gestionar_editar_especialistas,
 )
 
 
@@ -384,3 +385,15 @@ def test_eliminar_especialista_lista_medicos_vacia(centro_de_prueba, capsys):
     assert eliminar_especialista(centro_de_prueba) == False
     captured = capsys.readouterr()
     assert "Aún no ha registrado ningún especialista" in captured.out
+
+
+def test_gestionar_editar_especialistas(centro_de_prueba):
+    # Simulamos editar el nombre de "Yoel" a "Yoel Jr"
+    with (
+        patch("lógica.pedir_nombre", side_effect=["Yoel", "Yoel Jr"]),
+        patch("lógica.menu_editar_por_especialistas"),
+        patch("lógica.escoger_opcion", return_value=1),
+    ):
+        assert gestionar_editar_especialistas(centro_de_prueba)
+
+    assert centro_de_prueba.buscar_especialista_por_nombre("Yoel Jr") is not None
