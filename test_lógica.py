@@ -290,3 +290,14 @@ def test_gestionar_eliminar_pacientes_opcion_1(centro_de_prueba):
     ):
         assert gestionar_eliminar_pacientes(centro_de_prueba)
     mock_eliminar.assert_called_once_with(centro_de_prueba)
+
+
+def test_gestionar_eliminar_pacientes_opcion_2(centro_de_prueba):
+    # opción 2 (Eliminar todos los pacientes)
+    with (
+        patch("lógica.menu_eliminar"),
+        patch("lógica.escoger_opcion", return_value=2),
+        patch("lógica.eliminar_todos_los_pacientes") as mock_eliminar,
+    ):
+        assert gestionar_eliminar_pacientes(centro_de_prueba)
+    mock_eliminar.assert_called_once_with(centro_de_prueba)
