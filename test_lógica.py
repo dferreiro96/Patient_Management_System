@@ -1,6 +1,6 @@
 from unittest.mock import MagicMock, patch
 
-from clases import Hospital, Medico, PC
+from clases import Hospital, Medico, PC, Asp
 from lógica import (
     gestionar_añadir_especialista,
     pedir_ci,
@@ -11,7 +11,8 @@ from lógica import (
     datos_generales_del_paciente,
     gestionar_ingresar_paciente,
     ingresar_paciente,
-    ingresar_paciente_opcion_2
+    ingresar_paciente_opcion_2,
+    ingresar_paciente_opcion_1
 )
 
 
@@ -146,5 +147,16 @@ def test_ingresar_paciente_opcion_2():
     assert isinstance(paciente_creado, PC)
     assert paciente_creado.nombre == "Alejandro"
     assert paciente_creado.historia == "34567"
-            
+    
+def test_ingresar_paciente_opcion_1():
+    centro_falso = MagicMock()
+    datos_falsos = ("M", "Civil", 34, "95112345678", "ergcfewr", "erwgc")
+    with patch ("lógica.datos_generales_del_paciente", return_value = datos_falsos),\
+        patch ("lógica.guardar_datos"):
+            ingresar_paciente_opcion_1("Nombre", centro_falso)
+    centro_falso.añadir_paciente.assert_called_once()    
+    paciente_creado = centro_falso.añadir_paciente.call_args[0][0]
+    assert isinstance(paciente_creado, Asp)  
+    assert paciente_creado.nombre == "Nombre"
+    assert paciente_creado.edad == 34  
     
