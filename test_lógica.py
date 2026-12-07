@@ -15,6 +15,7 @@ from lógica import (
     pedir_ci,
     pedir_ci_sin_validar,
     pedir_historia_clinica,
+    gestionar_mostrar_especialistas,
 )
 
 
@@ -236,6 +237,16 @@ def test_gestionar_mostrar_pacientes(centro_de_prueba):
     ):
         assert gestionar_mostrar_pacientes(centro_de_prueba) == True
     mock_mostrar.assert_called_once()
-    
-    
-    
+
+
+def test_gestionar_mostrar_especialistas(centro_de_prueba):
+    # Le pasamos opción 1 (ordenar por nombre)
+    with (
+        patch("lógica.menu_mostrar_especialistas"),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch.object(
+            centro_de_prueba, "mostrar_medicos_ordenados_por_nombre"
+        ) as mock_mostrar,
+    ):
+        assert gestionar_mostrar_especialistas(centro_de_prueba)
+    mock_mostrar.assert_called_once()
