@@ -393,51 +393,19 @@ def gestionar_editar_pacientes(centro: Hospital):
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5])
             match opcion:
                 case 1:
-                    nuevo_nombre = pedir_nombre()
-                    modificar_generica(
-                        centro.modificar_nombre(centro, paciente, nuevo_nombre),
-                        "el nombre del paciente",
-                        "ese nombre",
-                    )
-                    print(paciente)
+                    editar_nombre(centro, paciente)
                     return True
                 case 2:
-                    nuevo_ci = pedir_ci(centro)
-                    modificar_generica(
-                        centro.modificar_ci(centro, paciente, nuevo_ci),
-                        "el número de identidad",
-                        "ese número de identidad",
-                    )
-                    print(paciente)
+                    editar_ci(centro, paciente)
                     return True
-
                 case 3:
-                    menu_seleccionar_tipo_de_tropas_modificado()
-                    opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
-                    if opcion == 1:
-                        grado = seleccionar_grados_terrestres()
-                    elif opcion == 2:
-                        grado = seleccionar_grados_armada()
-                    else:
-                        return
-                    modificar_generica(
-                        centro.modificar_grado(centro, paciente, grado),
-                        "el grado militar",
-                        "ese grado militar",
-                    )
-                    print(paciente)
+                    editar_tropas(centro, paciente)
                     return True
                 case 4:
-                    nueva_direccion = pedir_texto("\nNueva dirección: ")
-                    modificar_generica(
-                        centro.modificar_direccion(centro, paciente, nueva_direccion),
-                        "la dirección",
-                        "esa dirección",
-                    )
-                    print(paciente)
+                    editar_direccion(centro, paciente)
                     return True
                 case 5:
-                    return
+                    return False
     else:
         print("\nPaciente no existe")
         return False
