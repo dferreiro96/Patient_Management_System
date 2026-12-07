@@ -297,6 +297,7 @@ def gestionar_mostrar_especialistas(centro: Hospital):
         print("\nNo se han registrado especialistas todavía")
         return False
 
+
 def editar_nombre(centro, paciente):
     nuevo_nombre = pedir_nombre()
     modificar_generica(
@@ -306,10 +307,19 @@ def editar_nombre(centro, paciente):
     )
     print(paciente)
     return True
-    
-    
-    
-    
+
+
+def editar_historia(centro, paciente):
+    nueva_historia = pedir_historia_clinica(centro)
+    modificar_generica(
+        centro.modificar_historia(centro, paciente, nueva_historia),
+        "el número de historia clínica",
+        "ese número de historia clínica",
+    )
+    print(paciente)
+    return True
+
+
 def gestionar_editar_pacientes(centro: Hospital):
     nombre = pedir_nombre()
     paciente = centro.buscar_paciente_por_nombre(nombre)
@@ -323,13 +333,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                     editar_nombre(centro, paciente)
                     return True
                 case 2:
-                    nueva_historia = pedir_historia_clinica(centro)
-                    modificar_generica(
-                        centro.modificar_historia(centro, paciente, nueva_historia),
-                        "el número de historia clínica",
-                        "ese número de historia clínica",
-                    )
-                    print(paciente)
+                    editar_historia(centro, paciente)
                     return True
                 case 3:
                     nuevo_ci = pedir_ci(centro)
