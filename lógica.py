@@ -218,26 +218,11 @@ def ingresar_paciente_opcion_2(nombre, centro: Hospital):
     historia = pedir_historia_clinica(centro)
     menu_tipo_de_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
-    if opcion == 1:
-        anual = PC(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
-    elif opcion == 2:
-        anual = PH(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
-    elif opcion == 3:
-        anual = PT(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
-    elif opcion == 4:
-        anual = Buzo(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
-    elif opcion == 5:
-        anual = NC(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
-    elif opcion == 6:
-        anual = TMA(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
-    elif opcion == 7:
-        anual = Nav(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
-    elif opcion == 8:
-        anual = P_DRON(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
-    elif opcion == 9:
-        anual = PB(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
-    else:
-        anual = PGM(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
+    clase_pacientes = {
+        1: PC, 2: PH, 3: PT, 4: Buzo, 5: NC, 6: TMA, 7: Nav, 8: P_DRON, 9: PB, 10: PGM
+    }
+    clase_elegida = clase_pacientes[opcion]
+    anual = clase_elegida(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
     centro.añadir_paciente(anual)
     guardar_datos(centro)
     print(
