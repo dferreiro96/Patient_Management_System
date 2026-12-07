@@ -322,3 +322,14 @@ def test_eliminar_paciente_exitoso(centro_de_prueba):
         assert eliminar_paciente(centro_de_prueba)
 
     assert centro_de_prueba.buscar_paciente_por_nombre("Yaima") is None
+
+
+def test_eliminar_paciente_no_exitoso(centro_de_prueba):
+
+    with (
+        patch("lógica.pedir_nombre", return_value="Yaima"),
+        patch("lógica.confirmacion_borrar", return_value=False),
+    ):
+        assert eliminar_paciente(centro_de_prueba) == False
+
+    assert centro_de_prueba.buscar_paciente_por_nombre("Yaima") is not None
