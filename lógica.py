@@ -250,12 +250,15 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
         if opcion == 1:
             busqueda_de_pacientes_por_nombre(centro)
+            return True
         elif opcion == 2:
             buscar_paciente_por_historia_clinica(centro)
+            return True
         elif opcion == 3:
             buscar_paciente_por_ci(centro)
+            return True
         else:
-            pass
+            return False
 
 
 def gestionar_mostrar_pacientes(centro: Hospital):

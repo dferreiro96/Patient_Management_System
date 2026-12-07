@@ -160,3 +160,8 @@ def test_ingresar_paciente_opcion_1():
     assert paciente_creado.nombre == "Nombre"
     assert paciente_creado.edad == 34  
     
+    
+def test_gestionar_busqueda_de_pacientes(capsys):
+    with patch ("lógica.menu_busqueda_de_pacientes"),\
+        patch("lógica.escoger_opcion", return_value = 1),\
+        patch("lógica.busqueda_de_pacientes_por_nombre")
