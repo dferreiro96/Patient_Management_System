@@ -18,6 +18,7 @@ from lógica import (
     gestionar_mostrar_especialistas,
     gestionar_eliminar_pacientes,
     eliminar_paciente,
+    eliminar_especialista,
 )
 
 
@@ -344,3 +345,14 @@ def test_eliminar_paciente_no_existe(centro_de_prueba, capsys):
 
     captured = capsys.readouterr()
     assert "Paciente no existe" in captured.out
+
+
+def test_eliminar_especialista_exitoso(centro_de_prueba):
+
+    with (
+        patch("lógica.pedir_nombre", return_value="Yoel"),
+        patch("lógica.confirmacion_borrar", return_value=True),
+    ):
+        assert eliminar_especialista(centro_de_prueba)
+
+    assert centro_de_prueba.buscar_especialista_por_nombre("Yoel") is None
