@@ -152,7 +152,16 @@ def seleccionar_grados_terrestres():
     menu_grados_terrestres()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     grados = {
-        1: "Cor.", 2:"Tte Cor.", 3: "May.", 4: "Cap.", 5: "1er Tte.", 6: "Tte", 7: "Sub Tte.", 8: "SO.", 9: "Comb.", 10: "Sold."
+        1: "Cor.",
+        2: "Tte Cor.",
+        3: "May.",
+        4: "Cap.",
+        5: "1er Tte.",
+        6: "Tte",
+        7: "Sub Tte.",
+        8: "SO.",
+        9: "Comb.",
+        10: "Sold.",
     }
     return grados[opcion]
 
@@ -160,23 +169,17 @@ def seleccionar_grados_terrestres():
 def seleccionar_grados_armada():
     menu_grados_armada()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
-    if opcion == 1:
-        grado = "Cap Navío."
-    elif opcion == 2:
-        grado = "Cap Frag."
-    elif opcion == 3:
-        grado = "Cap Corb."
-    elif opcion == 4:
-        grado = "Tte Navío."
-    elif opcion == 5:
-        grado = "Tte Frag."
-    elif opcion == 6:
-        grado = "Tte Corb."
-    elif opcion == 7:
-        grado = "Alférez."
-    else:
-        grado = "Marinero"
-    return grado
+    grados = [
+        "Cap Navío.",
+        "Cap Frag.",
+        "Cap Corb.",
+        "Tte Navío.",
+        "Tte Frag.",
+        "Tte Corb.",
+        "Alférez.",
+        "Marinero",
+    ]
+    return grados[opcion - 1]
 
 
 def gestionar_ingresar_paciente(centro: Hospital):
