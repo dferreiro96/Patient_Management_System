@@ -151,27 +151,10 @@ def datos_generales_del_paciente(nombre, centro):
 def seleccionar_grados_terrestres():
     menu_grados_terrestres()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
-    if opcion == 1:
-        grado = "Cor."
-    elif opcion == 2:
-        grado = "Tte Cor."
-    elif opcion == 3:
-        grado = "May."
-    elif opcion == 4:
-        grado = "Cap."
-    elif opcion == 5:
-        grado = "1er Tte."
-    elif opcion == 6:
-        grado = "Tte."
-    elif opcion == 7:
-        grado = "Sub Tte."
-    elif opcion == 8:
-        grado = "SO."
-    elif opcion == 9:
-        grado = "Comb."
-    else:
-        grado = "Sold."
-    return grado
+    grados = {
+        1: "Cor.", 2:"Tte Cor.", 3: "May.", 4: "Cap.", 5: "1er Tte.", 6: "Tte", 7: "Sub Tte.", 8: "SO.", 9: "Comb.", 10: "Sold."
+    }
+    return grados[opcion]
 
 
 def seleccionar_grados_armada():
