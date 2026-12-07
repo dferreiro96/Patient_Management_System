@@ -342,6 +342,24 @@ def editar_direccion(centro, paciente):
     return True
 
 
+def editar_tropas(centro, paciente):
+    menu_seleccionar_tipo_de_tropas_modificado()
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
+    if opcion == 1:
+        grado = seleccionar_grados_terrestres()
+    elif opcion == 2:
+        grado = seleccionar_grados_armada()
+    else:
+        return False
+    modificar_generica(
+        centro.modificar_grado(centro, paciente, grado),
+        "el grado militar",
+        "ese grado militar",
+    )
+    print(paciente)
+    return True
+
+
 def gestionar_editar_pacientes(centro: Hospital):
     nombre = pedir_nombre()
     paciente = centro.buscar_paciente_por_nombre(nombre)
@@ -364,20 +382,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                     editar_direccion(centro, paciente)
                     return True
                 case 5:
-                    menu_seleccionar_tipo_de_tropas_modificado()
-                    opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
-                    if opcion == 1:
-                        grado = seleccionar_grados_terrestres()
-                    elif opcion == 2:
-                        grado = seleccionar_grados_armada()
-                    else:
-                        return
-                    modificar_generica(
-                        centro.modificar_grado(centro, paciente, grado),
-                        "el grado militar",
-                        "ese grado militar",
-                    )
-                    print(paciente)
+                    editar_tropas(centro, paciente)
                     return True
                 case 6:
                     cambiar_tipo_de_paciente(centro, paciente)
