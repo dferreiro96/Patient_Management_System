@@ -122,8 +122,8 @@ def escoger_sexo():
         return "M"
     elif opcion == 2:
         return "F"
-    
-    
+
+
 def escoger_tropas():
     menu_seleccionar_tipo_de_tropas()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
@@ -137,15 +137,15 @@ def escoger_tropas():
         grado = "Civil"
         return grado
 
+
 def datos_generales_del_paciente(nombre, centro):
     sexo = escoger_sexo()
-    grado = escoger_tropas()    
+    grado = escoger_tropas()
     edad = pedir_edad(f"\nIntroducir edad de {nombre}: ")
     ci = pedir_ci(centro)
     direccion = pedir_texto("\nDirección: ")
     entidad = pedir_texto("\nEntidad: ")
     return sexo, grado, edad, ci, direccion, entidad  # type: ignore
-
 
 
 def seleccionar_grados_terrestres():
@@ -207,19 +207,35 @@ def gestionar_ingresar_paciente(centro: Hospital):
 
 
 def ingresar_paciente_opcion_1(nombre, centro: Hospital):
-    sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(nombre, centro)
+    sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
+        nombre, centro
+    )
     aspirante = Asp(grado, nombre, sexo, edad, ci, direccion, entidad)
     centro.añadir_paciente(aspirante)
     guardar_datos(centro)
-    print(f"\nSe ha añadido al paciente: {aspirante.devolver_tipo()} {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"   )
+    print(
+        f"\nSe ha añadido al paciente: {aspirante.devolver_tipo()} {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
+    )
+
 
 def ingresar_paciente_opcion_2(nombre, centro: Hospital):
-    sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(nombre, centro )
+    sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
+        nombre, centro
+    )
     historia = pedir_historia_clinica(centro)
     menu_tipo_de_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     clase_pacientes = {
-        1: PC, 2: PH, 3: PT, 4: Buzo, 5: NC, 6: TMA, 7: Nav, 8: P_DRON, 9: PB, 10: PGM
+        1: PC,
+        2: PH,
+        3: PT,
+        4: Buzo,
+        5: NC,
+        6: TMA,
+        7: Nav,
+        8: P_DRON,
+        9: PB,
+        10: PGM,
     }
     clase_elegida = clase_pacientes[opcion]
     anual = clase_elegida(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
@@ -228,6 +244,7 @@ def ingresar_paciente_opcion_2(nombre, centro: Hospital):
     print(
         f"\nSe ha añadido al paciente: {anual.devolver_tipo()} {anual.grado_militar} {anual.nombre}, {anual.edad} años, sexo {anual.sexo}, entidad: {anual.entidad}, historia clínica: {anual.historia}"
     )
+
 
 def ingresar_paciente(nombre, centro: Hospital):
     menu_agregar_paciente()
