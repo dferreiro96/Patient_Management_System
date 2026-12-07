@@ -333,3 +333,14 @@ def test_eliminar_paciente_no_exitoso(centro_de_prueba):
         assert eliminar_paciente(centro_de_prueba) == False
 
     assert centro_de_prueba.buscar_paciente_por_nombre("Yaima") is not None
+
+
+def test_eliminar_paciente_no_existe(centro_de_prueba, capsys):
+
+    with (
+        patch("lógica.pedir_nombre", return_value="Homo Sapiens"),
+    ):
+        assert eliminar_paciente(centro_de_prueba) == False
+
+    captured = capsys.readouterr()
+    assert "Paciente no existe" in captured.out
