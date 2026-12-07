@@ -178,3 +178,9 @@ def test_gestionar_busqueda_de_pacientes(centro_de_prueba):
     with patch ("lógica.menu_busqueda_de_pacientes"),\
         patch("lógica.escoger_opcion", return_value = 4):
             assert gestionar_busqueda_de_pacientes(centro_de_prueba) == False
+            
+def test_gestionar_busqueda_de_pacientes_con_lista_de_pacientes_vacía(centro_de_prueba, capsys):
+    centro_de_prueba.lista_pacientes = []
+    assert gestionar_busqueda_de_pacientes(centro_de_prueba) == None
+    captured = capsys.readouterr()
+    assert "No existe registro de pacientes" in captured.out
