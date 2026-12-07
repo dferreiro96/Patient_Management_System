@@ -305,6 +305,7 @@ def editar_nombre(centro, paciente):
         "ese nombre",
     )
     print(paciente)
+    return True
     
     
     
