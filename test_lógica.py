@@ -261,3 +261,11 @@ def test_gestionar_mostrar_especialistas_opcion_2(centro_de_prueba):
     ):
         assert gestionar_mostrar_especialistas(centro_de_prueba)
     mock_mostrar.assert_called_once()
+
+
+def test_gestionar_mostrar_especialistas_opcion_3(centro_de_prueba):
+    with (
+        patch("lógica.menu_mostrar_especialistas"),
+        patch("lógica.escoger_opcion", return_value=3),
+    ):
+        assert gestionar_mostrar_especialistas(centro_de_prueba) == False
