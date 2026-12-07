@@ -320,6 +320,17 @@ def editar_historia(centro, paciente):
     return True
 
 
+def editar_ci(centro, paciente):
+    nuevo_ci = pedir_ci(centro)
+    modificar_generica(
+        centro.modificar_ci(centro, paciente, nuevo_ci),
+        "el número de identidad",
+        "ese número de identidad",
+    )
+    print(paciente)
+    return True
+
+
 def gestionar_editar_pacientes(centro: Hospital):
     nombre = pedir_nombre()
     paciente = centro.buscar_paciente_por_nombre(nombre)
@@ -336,13 +347,8 @@ def gestionar_editar_pacientes(centro: Hospital):
                     editar_historia(centro, paciente)
                     return True
                 case 3:
-                    nuevo_ci = pedir_ci(centro)
-                    modificar_generica(
-                        centro.modificar_ci(centro, paciente, nuevo_ci),
-                        "el número de identidad",
-                        "ese número de identidad",
-                    )
-                    print(paciente)
+                    editar_ci(centro, paciente)
+                    return True
                 case 4:
                     nueva_direccion = pedir_texto("\nNueva dirección: ")
                     modificar_generica(
