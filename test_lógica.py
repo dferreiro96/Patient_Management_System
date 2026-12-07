@@ -13,7 +13,8 @@ from lógica import (
     ingresar_paciente,
     ingresar_paciente_opcion_2,
     ingresar_paciente_opcion_1,
-    gestionar_busqueda_de_pacientes
+    gestionar_busqueda_de_pacientes,
+    gestionar_mostrar_pacientes
 )
 
 
@@ -184,3 +185,12 @@ def test_gestionar_busqueda_de_pacientes_con_lista_de_pacientes_vacía(centro_de
     assert gestionar_busqueda_de_pacientes(centro_de_prueba) == None
     captured = capsys.readouterr()
     assert "No existe registro de pacientes" in captured.out
+    
+    
+def test_gestionar_mostrar_pacientes(centro_de_prueba):
+    with patch("lógica.menu_mostrar_pacientes", return_value = 1),\
+    patch("lógica.escoger_opcion", return_value = 1),\
+    patch.object(centro_de_prueba, "mostrar_pacientes_ordenados_por_nombre") as mock_mostrar:
+        assert gestionar_mostrar_pacientes(centro_de_prueba) == True
+    mock_mostrar.assert_called_once()
+   
