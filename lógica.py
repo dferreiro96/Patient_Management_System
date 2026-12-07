@@ -512,6 +512,7 @@ def mostrar_resumen(centro: Hospital):
 def eliminar_paciente(centro: Hospital):
     if not centro.lista_pacientes:
         print("\nAún no ha registrado ningún paciente")
+        return False
     else:
         nombre = pedir_nombre()
         paciente = centro.buscar_paciente_por_nombre(nombre)
@@ -522,11 +523,12 @@ def eliminar_paciente(centro: Hospital):
             eliminado = centro.eliminar_paciente_por_nombre(paciente, retorno, centro)
             if eliminado:
                 print(f"\nSe ha eliminado el paciente {paciente.nombre}")
-                return
+                return True
             else:
                 print("\nRegresando al menú principal")
-                return
+                return False
         print("\nPaciente no existe")
+        return False
 
 
 def eliminar_especialista(centro: Hospital):

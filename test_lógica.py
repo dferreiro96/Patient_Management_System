@@ -17,6 +17,7 @@ from lógica import (
     pedir_historia_clinica,
     gestionar_mostrar_especialistas,
     gestionar_eliminar_pacientes,
+    eliminar_paciente,
 )
 
 
@@ -310,3 +311,14 @@ def test_gestionar_eliminar_pacientes_opcion_3(centro_de_prueba):
         patch("lógica.escoger_opcion", return_value=3),
     ):
         assert gestionar_eliminar_pacientes(centro_de_prueba) == False
+
+
+def test_eliminar_paciente_exitoso(centro_de_prueba):
+
+    with (
+        patch("lógica.pedir_nombre", return_value="Yaima"),
+        patch("lógica.confirmacion_borrar", return_value=True),
+    ):
+        assert eliminar_paciente(centro_de_prueba)
+
+    assert centro_de_prueba.buscar_paciente_por_nombre("Yaima") is None
