@@ -275,6 +275,7 @@ def gestionar_mostrar_pacientes(centro: Hospital):
             return False
     else:
         print("\nAún no se han añadido pacientes")
+        return False
 
 
 def gestionar_mostrar_especialistas(centro: Hospital):
