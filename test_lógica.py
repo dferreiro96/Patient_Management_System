@@ -240,7 +240,6 @@ def test_gestionar_mostrar_pacientes(centro_de_prueba):
 
 
 def test_gestionar_mostrar_especialistas(centro_de_prueba):
-    # Le pasamos opción 1 (ordenar por nombre)
     with (
         patch("lógica.menu_mostrar_especialistas"),
         patch("lógica.escoger_opcion", return_value=1),
