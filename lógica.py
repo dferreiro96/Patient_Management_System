@@ -446,7 +446,7 @@ def gestionar_editar_especialistas(centro: Hospital):
                 print(especialista)
                 return True
             case 3:
-                return True
+                return False
     else:
         print("\nEspecialista no existe")
         return False
