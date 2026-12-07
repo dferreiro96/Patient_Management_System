@@ -16,6 +16,7 @@ from lógica import (
     pedir_ci_sin_validar,
     pedir_historia_clinica,
     gestionar_mostrar_especialistas,
+    gestionar_eliminar_pacientes,
 )
 
 
@@ -278,3 +279,14 @@ def test_gestionar_mostrar_especialistas_si_lista_medicos_esta_vacia(
     assert gestionar_mostrar_especialistas(centro_de_prueba) == False
     captured = capsys.readouterr()
     assert "No se han registrado especialistas todavía" in captured.out
+
+
+def test_gestionar_eliminar_pacientes_opcion_1(centro_de_prueba):
+    # opción 1 (Eliminar paciente por nombre)
+    with (
+        patch("lógica.menu_eliminar"),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.eliminar_paciente") as mock_eliminar,
+    ):
+        assert gestionar_eliminar_pacientes(centro_de_prueba)
+    mock_eliminar.assert_called_once_with(centro_de_prueba)
