@@ -3,11 +3,16 @@ from unittest.mock import MagicMock, patch
 from clases import PC, Asp, Hospital, Medico
 from lógica import (
     datos_generales_del_paciente,
+    eliminar_especialista,
+    eliminar_paciente,
     escoger_sexo,
     escoger_tropas,
     gestionar_añadir_especialista,
     gestionar_busqueda_de_pacientes,
+    gestionar_editar_especialistas,
+    gestionar_eliminar_pacientes,
     gestionar_ingresar_paciente,
+    gestionar_mostrar_especialistas,
     gestionar_mostrar_pacientes,
     ingresar_paciente,
     ingresar_paciente_opcion_1,
@@ -15,11 +20,6 @@ from lógica import (
     pedir_ci,
     pedir_ci_sin_validar,
     pedir_historia_clinica,
-    gestionar_mostrar_especialistas,
-    gestionar_eliminar_pacientes,
-    eliminar_paciente,
-    eliminar_especialista,
-    gestionar_editar_especialistas,
 )
 
 
