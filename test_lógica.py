@@ -367,3 +367,13 @@ def test_eliminar_especialista_no_exitoso(centro_de_prueba):
         assert eliminar_especialista(centro_de_prueba) == False
 
     assert centro_de_prueba.buscar_especialista_por_nombre("Yoel") is not None
+
+
+def test_eliminar_especialista_no_existe(centro_de_prueba, capsys):
+
+    with (
+        patch("lógica.pedir_nombre", return_value="Antonio"),
+    ):
+        assert eliminar_especialista(centro_de_prueba) == False
+    captured = capsys.readouterr()
+    assert "Especialista no existe" in captured.out
