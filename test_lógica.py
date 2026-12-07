@@ -269,3 +269,12 @@ def test_gestionar_mostrar_especialistas_opcion_3(centro_de_prueba):
         patch("lógica.escoger_opcion", return_value=3),
     ):
         assert gestionar_mostrar_especialistas(centro_de_prueba) == False
+
+
+def test_gestionar_mostrar_especialistas_si_lista_medicos_esta_vacia(
+    centro_de_prueba, capsys
+):
+    centro_de_prueba.lista_medicos = []
+    assert gestionar_mostrar_especialistas(centro_de_prueba) == False
+    captured = capsys.readouterr()
+    assert "No se han registrado especialistas todavía" in captured.out
