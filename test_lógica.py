@@ -397,3 +397,19 @@ def test_gestionar_editar_especialistas(centro_de_prueba):
         assert gestionar_editar_especialistas(centro_de_prueba)
 
     assert centro_de_prueba.buscar_especialista_por_nombre("Yoel Jr") is not None
+
+
+def test_gestionar_editar_especialistas_especialidad(centro_de_prueba):
+    especialista = centro_de_prueba.buscar_especialista_por_nombre("Yoel")
+    assert especialista.especialidad == "Clínico"
+    # Cambiamos la especialidad de yoel de clinico a pediatra"
+    with (
+        patch("lógica.pedir_nombre", return_value="Yoel"),
+        patch("lógica.menu_editar_por_especialistas"),
+        patch("lógica.escoger_opcion", return_value=2),
+        patch("lógica.pedir_texto", return_value="Pediatra"),
+    ):
+        assert gestionar_editar_especialistas(centro_de_prueba)
+        especialista = centro_de_prueba.buscar_especialista_por_nombre("Yoel")
+        assert especialista.especialidad != "Clínico"
+        assert especialista.especialidad == "Pediatra"
