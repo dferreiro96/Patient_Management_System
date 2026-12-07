@@ -356,3 +356,14 @@ def test_eliminar_especialista_exitoso(centro_de_prueba):
         assert eliminar_especialista(centro_de_prueba)
 
     assert centro_de_prueba.buscar_especialista_por_nombre("Yoel") is None
+
+
+def test_eliminar_especialista_no_exitoso(centro_de_prueba):
+
+    with (
+        patch("lógica.pedir_nombre", return_value="Yoel"),
+        patch("lógica.confirmacion_borrar", return_value=False),
+    ):
+        assert eliminar_especialista(centro_de_prueba) == False
+
+    assert centro_de_prueba.buscar_especialista_por_nombre("Yoel") is not None
