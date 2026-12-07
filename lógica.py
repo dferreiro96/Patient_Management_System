@@ -287,6 +287,7 @@ def gestionar_mostrar_especialistas(centro: Hospital):
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
         if opcion == 1:
             centro.mostrar_medicos_ordenados_por_nombre()
+            
         elif opcion == 2:
             centro.mostrar_medicos_ordenados_por_especialidad()
         else:

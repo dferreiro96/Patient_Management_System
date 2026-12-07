@@ -1,25 +1,28 @@
 from unittest.mock import MagicMock, patch
 
-from clases import Hospital, Medico, PC, Asp
+from clases import PC, Asp, Hospital, Medico
 from lógica import (
+    datos_generales_del_paciente,
+    escoger_sexo,
+    escoger_tropas,
     gestionar_añadir_especialista,
+    gestionar_busqueda_de_pacientes,
+    gestionar_ingresar_paciente,
+    gestionar_mostrar_pacientes,
+    ingresar_paciente,
+    ingresar_paciente_opcion_1,
+    ingresar_paciente_opcion_2,
     pedir_ci,
     pedir_ci_sin_validar,
     pedir_historia_clinica,
-    escoger_sexo,
-    escoger_tropas,
-    datos_generales_del_paciente,
-    gestionar_ingresar_paciente,
-    ingresar_paciente,
-    ingresar_paciente_opcion_2,
-    ingresar_paciente_opcion_1,
-    gestionar_busqueda_de_pacientes,
-    gestionar_mostrar_pacientes
 )
 
 
 def test_pedir_historia_clinica(centro_de_prueba: Hospital, capsys):
-    with patch("lógica.input", side_effect = ["wertcdf", "12345q", "-1234", "88888888",  "12345", "55555"]):
+    with patch(
+        "lógica.input",
+        side_effect=["wertcdf", "12345q", "-1234", "88888888", "12345", "55555"],
+    ):
         resultado = pedir_historia_clinica(centro_de_prueba)
         assert resultado == "55555"
     captured = capsys.readouterr()
@@ -28,16 +31,21 @@ def test_pedir_historia_clinica(centro_de_prueba: Hospital, capsys):
 
 
 def test_pedir_ci(centro_de_prueba: Hospital, capsys):
-    with patch ("lógica.input", side_effect=["ewvr23", "123", "9999999999999", "96110719381", "90100519381"]):
+    with patch(
+        "lógica.input",
+        side_effect=["ewvr23", "123", "9999999999999", "96110719381", "90100519381"],
+    ):
         resultado = pedir_ci(centro_de_prueba)
     assert resultado == "90100519381"
     captured = capsys.readouterr()
     assert "No válido" in captured.out
     assert "Ya existe un paciente registrado con ese carné de identidad" in captured.out
-    
-    
+
+
 def test_pedir_ci_sin_validar(capsys):
-    with patch ("lógica.input", side_effect = ["resgvr", "1234", "9999999999999", "1234567"]):
+    with patch(
+        "lógica.input", side_effect=["resgvr", "1234", "9999999999999", "1234567"]
+    ):
         resultado = pedir_ci_sin_validar()
         assert resultado == "1234567"
     captured = capsys.readouterr()
@@ -47,20 +55,22 @@ def test_pedir_ci_sin_validar(capsys):
 def test_gestionar_añadir_especialista_exitoso(capsys):
     centro_falso = MagicMock()
     centro_falso.validar_medico.return_value = "Ambrosio"
-    with( patch ("lógica.validar_especialidad_medica", return_value = "Patólogo"),
-        patch ("lógica.guardar_datos") as mock_guardar):
-            gestionar_añadir_especialista(centro_falso)
+    with (
+        patch("lógica.validar_especialidad_medica", return_value="Patólogo"),
+        patch("lógica.guardar_datos") as mock_guardar,
+    ):
+        gestionar_añadir_especialista(centro_falso)
     centro_falso.añadir_medico.assert_called_once()
     medico_agregado = centro_falso.añadir_medico.call_args[0][0]
     assert isinstance(medico_agregado, Medico)
     assert medico_agregado.nombre == "Ambrosio"
     assert medico_agregado.especialidad == "Patólogo"
-    
+
     mock_guardar.assert_called_once_with(centro_falso)
     captured = capsys.readouterr()
     assert "Se ha contratado a" in captured.out
-    
-    
+
+
 def test_gestionar_añadir_especialista_duplicado(capsys):
     centro_falso = MagicMock()
     centro_falso.validar_medico.return_value = None
@@ -68,129 +78,164 @@ def test_gestionar_añadir_especialista_duplicado(capsys):
     centro_falso.añadir_medico.assert_not_called()
     captured = capsys.readouterr()
     assert "Ya existe un médico registrado con ese nombre" in captured.out
-    
+
 
 def test_escoger_sexo_M():
-    with patch("lógica.escoger_opcion", return_value = 1):
+    with patch("lógica.escoger_opcion", return_value=1):
         resultado = escoger_sexo()
     assert resultado == "M"
-    
+
+
 def test_escoger_sexo_F():
-    with patch("lógica.escoger_opcion", return_value = 2):
+    with patch("lógica.escoger_opcion", return_value=2):
         resultado = escoger_sexo()
     assert resultado == "F"
 
-        
+
 def test_escoger_tropas():
-    with(patch("lógica.escoger_opcion", return_value = 1),
-        patch("lógica.seleccionar_grados_terrestres", return_value = "Cap.")):
-            resultado = escoger_tropas()
+    with (
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.seleccionar_grados_terrestres", return_value="Cap."),
+    ):
+        resultado = escoger_tropas()
     assert resultado == "Cap."
-    
-    with(patch("lógica.escoger_opcion", return_value = 2),
-    patch("lógica.seleccionar_grados_armada", return_value = "Marinero")):
+
+    with (
+        patch("lógica.escoger_opcion", return_value=2),
+        patch("lógica.seleccionar_grados_armada", return_value="Marinero"),
+    ):
         resultado = escoger_tropas()
     assert resultado == "Marinero"
 
-    with patch("lógica.escoger_opcion", return_value = 3):
+    with patch("lógica.escoger_opcion", return_value=3):
         resultado = escoger_tropas()
     assert resultado == "Civil"
-    
-    
-    
+
+
 def test_datos_generales_del_paciente(centro_de_prueba):
-    with (patch ("lógica.escoger_sexo", return_value = "M"),
-    patch ("lógica.escoger_tropas", return_value = "Civil"),
-    patch ("lógica.pedir_edad", return_value = 25),
-    patch ("lógica.pedir_ci", return_value = "96110719382"),
-    patch ("lógica.pedir_texto", side_effect = ["fervgtr", "fervgsergv"])):
+    with (
+        patch("lógica.escoger_sexo", return_value="M"),
+        patch("lógica.escoger_tropas", return_value="Civil"),
+        patch("lógica.pedir_edad", return_value=25),
+        patch("lógica.pedir_ci", return_value="96110719382"),
+        patch("lógica.pedir_texto", side_effect=["fervgtr", "fervgsergv"]),
+    ):
         resultado = datos_generales_del_paciente("Alfonso", centro_de_prueba)
     assert resultado == ("M", "Civil", 25, "96110719382", "fervgtr", "fervgsergv")
-        
-    
+
+
 def test_gestionar_ingresar_paciente(capsys):
     centro_falso = MagicMock()
     centro_falso.validar_paciente.side_effect = [None, "Pedro"]
-    with patch ("lógica.ingresar_paciente") as mock_ingresar:
+    with patch("lógica.ingresar_paciente") as mock_ingresar:
         resultado = gestionar_ingresar_paciente(centro_falso)
     assert resultado == True
     mock_ingresar.assert_called_once_with("Pedro", centro_falso)
     captured = capsys.readouterr()
     assert "Ya registrado previamente" in captured.out
-    
+
+
 def test_ingresar_paciente_aspirante(centro_de_prueba):
-    with patch("lógica.escoger_opcion", return_value = 1),\
-        patch ("lógica.ingresar_paciente_opcion_1") as mock_opcion1:
-            assert ingresar_paciente("nombre", centro_de_prueba) == True
+    with (
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.ingresar_paciente_opcion_1") as mock_opcion1,
+    ):
+        assert ingresar_paciente("nombre", centro_de_prueba) == True
     mock_opcion1.assert_called_once_with("nombre", centro_de_prueba)
-    
+
+
 def test_ingresar_paciente_anual(centro_de_prueba):
-    with patch("lógica.escoger_opcion", return_value = 2),\
-        patch ("lógica.ingresar_paciente_opcion_2") as mock_opcion2:
+    with (
+        patch("lógica.escoger_opcion", return_value=2),
+        patch("lógica.ingresar_paciente_opcion_2") as mock_opcion2,
+    ):
         assert ingresar_paciente("nombre", centro_de_prueba) == True
     mock_opcion2.assert_called_once_with("nombre", centro_de_prueba)
-        
+
+
 def test_ingresar_paciente_salir(centro_de_prueba):
-    with patch("lógica.escoger_opcion", return_value = 3):
+    with patch("lógica.escoger_opcion", return_value=3):
         assert ingresar_paciente("nombre", centro_de_prueba) == False
-        
-        
+
+
 def test_ingresar_paciente_opcion_2():
     centro_falso = MagicMock()
     datos_falsos = ("M", "Civil", 34, "95112345678", "ergcfewr", "erwgc")
-    with patch ("lógica.datos_generales_del_paciente", return_value = datos_falsos),\
-        patch("lógica.pedir_historia_clinica", return_value = "34567"),\
-        patch("lógica.menu_tipo_de_paciente"),\
-        patch("lógica.escoger_opcion", return_value = 1),\
-        patch("lógica.guardar_datos"):
-            ingresar_paciente_opcion_2("Alejandro", centro_falso)
+    with (
+        patch("lógica.datos_generales_del_paciente", return_value=datos_falsos),
+        patch("lógica.pedir_historia_clinica", return_value="34567"),
+        patch("lógica.menu_tipo_de_paciente"),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.guardar_datos"),
+    ):
+        ingresar_paciente_opcion_2("Alejandro", centro_falso)
     centro_falso.añadir_paciente.assert_called_once()
     paciente_creado = centro_falso.añadir_paciente.call_args[0][0]
     assert isinstance(paciente_creado, PC)
     assert paciente_creado.nombre == "Alejandro"
     assert paciente_creado.historia == "34567"
-    
+
+
 def test_ingresar_paciente_opcion_1():
     centro_falso = MagicMock()
     datos_falsos = ("M", "Civil", 34, "95112345678", "ergcfewr", "erwgc")
-    with patch ("lógica.datos_generales_del_paciente", return_value = datos_falsos),\
-        patch ("lógica.guardar_datos"):
-            ingresar_paciente_opcion_1("Nombre", centro_falso)
-    centro_falso.añadir_paciente.assert_called_once()    
+    with (
+        patch("lógica.datos_generales_del_paciente", return_value=datos_falsos),
+        patch("lógica.guardar_datos"),
+    ):
+        ingresar_paciente_opcion_1("Nombre", centro_falso)
+    centro_falso.añadir_paciente.assert_called_once()
     paciente_creado = centro_falso.añadir_paciente.call_args[0][0]
-    assert isinstance(paciente_creado, Asp)  
+    assert isinstance(paciente_creado, Asp)
     assert paciente_creado.nombre == "Nombre"
-    assert paciente_creado.edad == 34  
-    
-    
+    assert paciente_creado.edad == 34
+
+
 def test_gestionar_busqueda_de_pacientes(centro_de_prueba):
-    with patch ("lógica.menu_busqueda_de_pacientes"),\
-        patch("lógica.escoger_opcion", return_value = 1),\
-        patch("lógica.busqueda_de_pacientes_por_nombre"):
-            assert gestionar_busqueda_de_pacientes(centro_de_prueba) == True
-    with patch ("lógica.menu_busqueda_de_pacientes"),\
-        patch("lógica.escoger_opcion", return_value = 2),\
-        patch("lógica.buscar_paciente_por_historia_clinica"):
-            assert gestionar_busqueda_de_pacientes(centro_de_prueba) == True
-    with patch ("lógica.menu_busqueda_de_pacientes"),\
-        patch("lógica.escoger_opcion", return_value = 3),\
-        patch("lógica.buscar_paciente_por_ci"):
-            assert gestionar_busqueda_de_pacientes(centro_de_prueba) == True
-    with patch ("lógica.menu_busqueda_de_pacientes"),\
-        patch("lógica.escoger_opcion", return_value = 4):
-            assert gestionar_busqueda_de_pacientes(centro_de_prueba) == False
-            
-def test_gestionar_busqueda_de_pacientes_con_lista_de_pacientes_vacía(centro_de_prueba, capsys):
+    with (
+        patch("lógica.menu_busqueda_de_pacientes"),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.busqueda_de_pacientes_por_nombre"),
+    ):
+        assert gestionar_busqueda_de_pacientes(centro_de_prueba) == True
+    with (
+        patch("lógica.menu_busqueda_de_pacientes"),
+        patch("lógica.escoger_opcion", return_value=2),
+        patch("lógica.buscar_paciente_por_historia_clinica"),
+    ):
+        assert gestionar_busqueda_de_pacientes(centro_de_prueba) == True
+    with (
+        patch("lógica.menu_busqueda_de_pacientes"),
+        patch("lógica.escoger_opcion", return_value=3),
+        patch("lógica.buscar_paciente_por_ci"),
+    ):
+        assert gestionar_busqueda_de_pacientes(centro_de_prueba) == True
+    with (
+        patch("lógica.menu_busqueda_de_pacientes"),
+        patch("lógica.escoger_opcion", return_value=4),
+    ):
+        assert gestionar_busqueda_de_pacientes(centro_de_prueba) == False
+
+
+def test_gestionar_busqueda_de_pacientes_con_lista_de_pacientes_vacía(
+    centro_de_prueba, capsys
+):
     centro_de_prueba.lista_pacientes = []
     assert gestionar_busqueda_de_pacientes(centro_de_prueba) == None
     captured = capsys.readouterr()
     assert "No existe registro de pacientes" in captured.out
-    
-    
+
+
 def test_gestionar_mostrar_pacientes(centro_de_prueba):
-    with patch("lógica.menu_mostrar_pacientes", return_value = 1),\
-    patch("lógica.escoger_opcion", return_value = 1),\
-    patch.object(centro_de_prueba, "mostrar_pacientes_ordenados_por_nombre") as mock_mostrar:
+    with (
+        patch("lógica.menu_mostrar_pacientes", return_value=1),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch.object(
+            centro_de_prueba, "mostrar_pacientes_ordenados_por_nombre"
+        ) as mock_mostrar,
+    ):
         assert gestionar_mostrar_pacientes(centro_de_prueba) == True
     mock_mostrar.assert_called_once()
-   
+    
+    
+    
