@@ -12,7 +12,8 @@ from lógica import (
     gestionar_ingresar_paciente,
     ingresar_paciente,
     ingresar_paciente_opcion_2,
-    ingresar_paciente_opcion_1
+    ingresar_paciente_opcion_1,
+    gestionar_busqueda_de_pacientes
 )
 
 
@@ -161,7 +162,19 @@ def test_ingresar_paciente_opcion_1():
     assert paciente_creado.edad == 34  
     
     
-def test_gestionar_busqueda_de_pacientes(capsys):
+def test_gestionar_busqueda_de_pacientes(centro_de_prueba):
     with patch ("lógica.menu_busqueda_de_pacientes"),\
         patch("lógica.escoger_opcion", return_value = 1),\
-        patch("lógica.busqueda_de_pacientes_por_nombre")
+        patch("lógica.busqueda_de_pacientes_por_nombre"):
+            assert gestionar_busqueda_de_pacientes(centro_de_prueba) == True
+    with patch ("lógica.menu_busqueda_de_pacientes"),\
+        patch("lógica.escoger_opcion", return_value = 2),\
+        patch("lógica.buscar_paciente_por_historia_clinica"):
+            assert gestionar_busqueda_de_pacientes(centro_de_prueba) == True
+    with patch ("lógica.menu_busqueda_de_pacientes"),\
+        patch("lógica.escoger_opcion", return_value = 3),\
+        patch("lógica.buscar_paciente_por_ci"):
+            assert gestionar_busqueda_de_pacientes(centro_de_prueba) == True
+    with patch ("lógica.menu_busqueda_de_pacientes"),\
+        patch("lógica.escoger_opcion", return_value = 4):
+            assert gestionar_busqueda_de_pacientes(centro_de_prueba) == False
