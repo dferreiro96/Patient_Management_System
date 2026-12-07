@@ -377,3 +377,10 @@ def test_eliminar_especialista_no_existe(centro_de_prueba, capsys):
         assert eliminar_especialista(centro_de_prueba) == False
     captured = capsys.readouterr()
     assert "Especialista no existe" in captured.out
+
+
+def test_eliminar_especialista_lista_medicos_vacia(centro_de_prueba, capsys):
+    centro_de_prueba.lista_medicos = []
+    assert eliminar_especialista(centro_de_prueba) == False
+    captured = capsys.readouterr()
+    assert "Aún no ha registrado ningún especialista" in captured.out
