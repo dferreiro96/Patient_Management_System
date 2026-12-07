@@ -331,6 +331,17 @@ def editar_ci(centro, paciente):
     return True
 
 
+def editar_direccion(centro, paciente):
+    nueva_direccion = pedir_texto("\nNueva dirección: ")
+    modificar_generica(
+        centro.modificar_direccion(centro, paciente, nueva_direccion),
+        "la dirección",
+        "esa dirección",
+    )
+    print(paciente)
+    return True
+
+
 def gestionar_editar_pacientes(centro: Hospital):
     nombre = pedir_nombre()
     paciente = centro.buscar_paciente_por_nombre(nombre)
@@ -350,13 +361,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                     editar_ci(centro, paciente)
                     return True
                 case 4:
-                    nueva_direccion = pedir_texto("\nNueva dirección: ")
-                    modificar_generica(
-                        centro.modificar_direccion(centro, paciente, nueva_direccion),
-                        "la dirección",
-                        "esa dirección",
-                    )
-                    print(paciente)
+                    editar_direccion(centro, paciente)
                     return True
                 case 5:
                     menu_seleccionar_tipo_de_tropas_modificado()
