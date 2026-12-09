@@ -26,6 +26,7 @@ from lógica import (
     editar_historia,
     editar_ci,
     editar_direccion,
+    editar_tropas,
 )
 
 
@@ -509,3 +510,16 @@ def test_editar_direccion(centro_de_prueba):
         assert editar_direccion(centro_de_prueba, paciente)
     assert paciente.direccion != "calle 3ra e/ Martí y ernesto. La Habana"
     assert paciente.direccion == "jhfjhxjeghk"
+
+
+def test_editar_tropas_opcion_1(centro_de_prueba):
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Pedro")
+    assert paciente.grado_militar == "SO."
+    with (
+        patch("lógica.menu_seleccionar_tipo_de_tropas_modificado"),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.seleccionar_grados_terrestres", return_value="May."),
+    ):
+        assert editar_tropas(centro_de_prueba, paciente)
+    assert paciente.grado_militar != "SO."
+    assert paciente.grado_militar == "May."
