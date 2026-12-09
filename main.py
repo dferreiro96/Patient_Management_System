@@ -8,28 +8,26 @@ from utilidades import escoger_opcion
 
 
 def main():
-    programa = True
     print("\nSistema de gestión de pacientes")
     centro = Hospital()
     try:
-        while programa:
-            menu_inicial()
-            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5])
-            match opcion:
-                case 1:
-                    modulo_pacientes(centro)
-                    return True
-                case 2:
-                    modulo_especialistas(centro)
-                    return True
-                case 3:
-                    exportar_datos(centro)
-                    return True
-                case 4:
-                    centro.mostrar_resumen()
-                    return True
-                case 5:
-                    return False
+        menu_inicial()
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5])
+        match opcion:
+            case 1:
+                modulo_pacientes(centro)
+                return True
+            case 2:
+                modulo_especialistas(centro)
+                return True
+            case 3:
+                exportar_datos(centro)
+                return True
+            case 4:
+                centro.mostrar_resumen()
+                return True
+            case 5:
+                return False
 
     except KeyboardInterrupt:
         print("\n\n[!] Programa interrumpido por el usuario (Ctrl+C).")
