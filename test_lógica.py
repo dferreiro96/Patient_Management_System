@@ -678,3 +678,10 @@ def test_busqueda_de_especialistas_por_especialidad(centro_de_prueba):
         patch("lógica.pedir_texto", return_value="Clínico"),
     ):
         assert busqueda_de_especialistas_por_especialidad(centro_de_prueba)
+
+
+def test_busqueda_de_especialistas_por_especialidad_no_existe(centro_de_prueba):
+    with (
+        patch("lógica.pedir_texto", return_value="dermatólogo"),
+    ):
+        assert busqueda_de_especialistas_por_especialidad(centro_de_prueba) == False
