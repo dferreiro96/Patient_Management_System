@@ -450,6 +450,15 @@ def test_gestionar_editar_especialistas_especialidad(centro_de_prueba):
         assert especialista.especialidad == "Pediatra"
 
 
+def test_gestionar_editar_especialistas_case_3(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Yoel"),
+        patch("lógica.menu_editar_por_especialistas"),
+        patch("lógica.escoger_opcion", return_value=3),
+    ):
+        assert gestionar_editar_especialistas(centro_de_prueba) == False
+
+
 def test_seleccionar_grados_terrestres():
     with (
         patch("lógica.menu_grados_terrestres"),
