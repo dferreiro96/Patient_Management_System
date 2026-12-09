@@ -18,6 +18,8 @@ from lógica import (
     eliminar_todos_los_pacientes,
     escoger_sexo,
     escoger_tropas,
+    exportar_datos_de_pacientes,
+    exportar_datos_medicos,
     gestionar_añadir_especialista,
     gestionar_busqueda_de_especialistas,
     gestionar_busqueda_de_pacientes,
@@ -38,8 +40,6 @@ from lógica import (
     pedir_historia_clinica,
     seleccionar_grados_armada,
     seleccionar_grados_terrestres,
-    exportar_datos_medicos,
-    exportar_datos_de_pacientes,
 )
 
 
