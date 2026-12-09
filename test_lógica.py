@@ -584,3 +584,13 @@ def test_gestionar_editar_pacientes_aspirante_opcion_5(centro_de_prueba):
         patch("lógica.escoger_opcion", return_value=5),
     ):
         assert gestionar_editar_pacientes(centro_de_prueba) == False
+
+
+def test_gestionar_editar_pacientes_paciente_no_existe(centro_de_prueba, capsys):
+    with (
+        patch("lógica.pedir_nombre", return_value="Oscar Monteagudo"),
+    ):
+        assert gestionar_editar_pacientes(centro_de_prueba) == False
+
+    captured = capsys.readouterr()
+    assert "Paciente no existe" in captured.out
