@@ -56,3 +56,11 @@ def test_main_opcion_4(centro_de_prueba):
     ):
         assert main()
     mock_mostrar.assert_called_once()
+
+
+def test_main_opcion_5():
+    with (
+        patch("main.menu_inicial"),
+        patch("main.escoger_opcion", return_value=5),
+    ):
+        assert main() == False
