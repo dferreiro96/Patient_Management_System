@@ -500,8 +500,10 @@ def busqueda_de_especialistas_por_especialidad(centro: Hospital):
     if especialista:
         print()
         print(especialista)
+        return True
     else:
         print("\nEl especialista no existe")
+        return False
 
 
 def mostrar_resumen(centro: Hospital):

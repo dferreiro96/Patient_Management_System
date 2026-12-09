@@ -32,6 +32,7 @@ from lógica import (
     buscar_paciente_por_ci,
     busqueda_de_pacientes_por_nombre,
     busqueda_de_especialistas_por_nombre,
+    busqueda_de_especialistas_por_especialidad,
 )
 
 
@@ -670,3 +671,10 @@ def test_busqueda_de_especialistas_por_nombre_no_existe(centro_de_prueba):
         patch("lógica.pedir_nombre", return_value="Mauro"),
     ):
         assert busqueda_de_especialistas_por_nombre(centro_de_prueba) == False
+
+
+def test_busqueda_de_especialistas_por_especialidad(centro_de_prueba):
+    with (
+        patch("lógica.pedir_texto", return_value="Clínico"),
+    ):
+        assert busqueda_de_especialistas_por_especialidad(centro_de_prueba)
