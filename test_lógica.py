@@ -830,8 +830,8 @@ def test_modulo_pacientes_opcion_4_false(centro_de_prueba):
         patch("lógica.gestionar_editar_pacientes", return_value=False),
     ):
         assert modulo_pacientes(centro_de_prueba) == True
-        
-        
+
+
 def test_modulo_pacientes_opcion_5(centro_de_prueba):
     with (
         patch("lógica.menu_inicial_pacientes"),
@@ -848,3 +848,11 @@ def test_modulo_pacientes_opcion_5_false(centro_de_prueba):
         patch("lógica.gestionar_eliminar_pacientes", return_value=False),
     ):
         assert modulo_pacientes(centro_de_prueba) == True
+
+
+def test_modulo_pacientes_opcion_6(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_pacientes"),
+        patch("lógica.escoger_opcion", return_value=6),
+    ):
+        assert modulo_pacientes(centro_de_prueba) == False
