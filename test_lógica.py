@@ -633,3 +633,10 @@ def test_buscar_paciente_por_ci_paciente_no_existe(centro_de_prueba):
         patch("lógica.pedir_ci_sin_validar", return_value="12345678910"),
     ):
         assert buscar_paciente_por_ci(centro_de_prueba) == False
+
+
+def test_buscar_paciente_por_ci(centro_de_prueba):
+    with (
+        patch("lógica.pedir_ci_sin_validar", return_value="60022019381"),
+    ):
+        assert buscar_paciente_por_ci(centro_de_prueba)
