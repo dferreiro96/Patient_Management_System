@@ -731,3 +731,12 @@ def test_gestionar_eliminar_especialista_false(centro_de_prueba):
 def test_gestionar_busqueda_de_especialistas_no_existe(centro_de_prueba):
     centro_de_prueba.lista_medicos = []
     assert gestionar_busqueda_de_especialistas(centro_de_prueba) == False
+
+
+def test_gestionar_busqueda_de_especialistas(centro_de_prueba):
+    with (
+        patch("lógica.menu_busqueda_de_especialistas"),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.busqueda_de_especialistas_por_nombre", return_value=True),
+    ):
+        assert gestionar_busqueda_de_especialistas(centro_de_prueba)
