@@ -39,6 +39,7 @@ from lógica import (
     seleccionar_grados_armada,
     seleccionar_grados_terrestres,
     exportar_datos_medicos,
+    exportar_datos_de_pacientes,
 )
 
 
@@ -963,3 +964,19 @@ def test_exportar_datos_medicos_archivo_abierto(centro_de_prueba):
         patch("lógica.exportar_datos_especialistas", side_effect=PermissionError),
     ):
         assert exportar_datos_medicos(centro_de_prueba) == False
+
+
+def test_exportar_datos_pacientes_válido(centro_de_prueba):
+    assert exportar_datos_de_pacientes(centro_de_prueba) == True
+
+
+def test_exportar_datos_pacientes_lista_vacia(centro_de_prueba):
+    centro_de_prueba.lista_pacientes = []
+    assert exportar_datos_de_pacientes(centro_de_prueba) == False
+
+
+def test_exportar_datos_pacientes_archivo_abierto(centro_de_prueba):
+    with (
+        patch("lógica.exportar_datos_pacientes", side_effect=PermissionError),
+    ):
+        assert exportar_datos_de_pacientes(centro_de_prueba) == False

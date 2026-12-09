@@ -58,6 +58,7 @@ def exportar_datos_pacientes(centro):
         print(
             f"\nSe han exportado los datos de los pacientes correctamente al archivo llamado: {nombre_del_archivo}"
         )
+        return True
 
 
 def exportar_datos_especialistas(centro):
@@ -80,3 +81,4 @@ def exportar_datos_especialistas(centro):
         print(
             f"\nSe han exportado los datos de los especialistas correctamente al archivo llamado: {nombre_del_archivo}"
         )
+        return True
