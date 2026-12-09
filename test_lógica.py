@@ -30,6 +30,7 @@ from lógica import (
     seleccionar_grados_terrestres,
     buscar_paciente_por_historia_clinica,
     buscar_paciente_por_ci,
+    busqueda_de_pacientes_por_nombre,
 )
 
 
@@ -640,3 +641,10 @@ def test_buscar_paciente_por_ci(centro_de_prueba):
         patch("lógica.pedir_ci_sin_validar", return_value="60022019381"),
     ):
         assert buscar_paciente_por_ci(centro_de_prueba)
+
+
+def test_busqueda_de_pacientes_por_nombre_no_existe(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Daniel"),
+    ):
+        assert busqueda_de_pacientes_por_nombre(centro_de_prueba) == False

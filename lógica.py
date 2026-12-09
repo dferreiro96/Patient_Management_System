@@ -476,8 +476,10 @@ def busqueda_de_pacientes_por_nombre(centro: Hospital):
     if paciente:
         print()
         print(paciente)
+        return True
     else:
         print("\nEl paciente no existe")
+        return False
 
 
 def busqueda_de_especialistas_por_nombre(centro: Hospital):
