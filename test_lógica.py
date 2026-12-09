@@ -767,6 +767,15 @@ def test_modulo_pacientes(centro_de_prueba):
         patch("lógica.gestionar_ingresar_paciente", return_value=True),
     ):
         assert modulo_pacientes(centro_de_prueba) == True
+        
+        
+def test_modulo_pacientes_false(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_pacientes"),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.gestionar_ingresar_paciente", return_value=False),
+    ):
+        assert modulo_pacientes(centro_de_prueba) == True
 
 
 def test_modulo_pacientes_opcion_2(centro_de_prueba):
