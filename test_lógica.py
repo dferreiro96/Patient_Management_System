@@ -618,3 +618,10 @@ def test_buscar_paciente_por_historia_clinica(centro_de_prueba):
         patch("lógica.pedir_numero_historia_clinica", return_value="123456"),
     ):
         assert buscar_paciente_por_historia_clinica(centro_de_prueba)
+
+
+def test_buscar_paciente_por_historia_clinica_no_existe(centro_de_prueba):
+    with (
+        patch("lógica.pedir_numero_historia_clinica", return_value="993456"),
+    ):
+        assert buscar_paciente_por_historia_clinica(centro_de_prueba) == False
