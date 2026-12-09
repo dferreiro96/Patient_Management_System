@@ -663,3 +663,10 @@ def test_busqueda_de_especialistas_por_nombre(centro_de_prueba):
         patch("lógica.pedir_nombre", return_value="Yoel"),
     ):
         assert busqueda_de_especialistas_por_nombre(centro_de_prueba)
+
+
+def test_busqueda_de_especialistas_por_nombre_no_existe(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Mauro"),
+    ):
+        assert busqueda_de_especialistas_por_nombre(centro_de_prueba) == False
