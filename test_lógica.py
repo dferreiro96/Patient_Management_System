@@ -648,3 +648,10 @@ def test_busqueda_de_pacientes_por_nombre_no_existe(centro_de_prueba):
         patch("lógica.pedir_nombre", return_value="Daniel"),
     ):
         assert busqueda_de_pacientes_por_nombre(centro_de_prueba) == False
+
+
+def test_busqueda_de_pacientes_por_nombre(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Ana"),
+    ):
+        assert busqueda_de_pacientes_por_nombre(centro_de_prueba)
