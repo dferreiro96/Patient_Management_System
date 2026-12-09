@@ -25,6 +25,7 @@ from lógica import (
     editar_nombre,
     editar_historia,
     editar_ci,
+    editar_direccion,
 )
 
 
@@ -496,3 +497,15 @@ def test_editar_ci(centro_de_prueba):
         assert editar_ci(centro_de_prueba, paciente)
     assert paciente.carne_de_identidad != "96116519381"
     assert paciente.carne_de_identidad == "18391561169"
+
+
+def test_editar_direccion(centro_de_prueba):
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Pedro")
+    assert paciente.direccion == "calle 3ra e/ Martí y ernesto. La Habana"
+
+    with (
+        patch("lógica.pedir_texto", return_value="jhfjhxjeghk"),
+    ):
+        assert editar_direccion(centro_de_prueba, paciente)
+    assert paciente.direccion != "calle 3ra e/ Martí y ernesto. La Habana"
+    assert paciente.direccion == "jhfjhxjeghk"
