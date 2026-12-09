@@ -956,3 +956,10 @@ def test_exportar_datos_medicos_válido(centro_de_prueba):
 def test_exportar_datos_medicos_lista_vacia(centro_de_prueba):
     centro_de_prueba.lista_medicos = []
     assert exportar_datos_medicos(centro_de_prueba) == False
+
+
+def test_exportar_datos_medicos_archivo_abierto(centro_de_prueba):
+    with (
+        patch("lógica.exportar_datos_especialistas", side_effect=PermissionError),
+    ):
+        assert exportar_datos_medicos(centro_de_prueba) == False
