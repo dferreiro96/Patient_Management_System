@@ -523,3 +523,16 @@ def test_editar_tropas_opcion_1(centro_de_prueba):
         assert editar_tropas(centro_de_prueba, paciente)
     assert paciente.grado_militar != "SO."
     assert paciente.grado_militar == "May."
+
+
+def test_editar_tropas_opcion_2(centro_de_prueba):
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Pedro")
+    assert paciente.grado_militar == "SO."
+    with (
+        patch("lógica.menu_seleccionar_tipo_de_tropas_modificado"),
+        patch("lógica.escoger_opcion", return_value=2),
+        patch("lógica.seleccionar_grados_armada", return_value="Marinero"),
+    ):
+        assert editar_tropas(centro_de_prueba, paciente)
+    assert paciente.grado_militar != "SO."
+    assert paciente.grado_militar == "Marinero"
