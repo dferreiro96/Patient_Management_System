@@ -24,6 +24,7 @@ from lógica import (
     seleccionar_grados_armada,
     editar_nombre,
     editar_historia,
+    editar_ci,
 )
 
 
@@ -483,3 +484,15 @@ def test_editar_historia(centro_de_prueba):
         assert editar_historia(centro_de_prueba, paciente)
     assert paciente.historia != "123456"
     assert paciente.historia == "654321"
+
+
+def test_editar_ci(centro_de_prueba):
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Pedro")
+    assert paciente.carne_de_identidad == "96116519381"
+
+    with (
+        patch("lógica.pedir_ci", return_value="18391561169"),
+    ):
+        assert editar_ci(centro_de_prueba, paciente)
+    assert paciente.carne_de_identidad != "96116519381"
+    assert paciente.carne_de_identidad == "18391561169"
