@@ -22,6 +22,7 @@ from lógica import (
     pedir_historia_clinica,
     seleccionar_grados_terrestres,
     seleccionar_grados_armada,
+    editar_nombre,
 )
 
 
@@ -458,3 +459,14 @@ def test_seleccionar_grados_armada():
         patch("lógica.escoger_opcion", return_value=1),
     ):
         assert seleccionar_grados_armada() == "Cap Navío."
+
+
+def test_editar_nombre(centro_de_prueba):
+    assert centro_de_prueba.buscar_paciente_por_nombre("Mauricio") is None
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Yaima")
+    with (
+        patch("lógica.pedir_nombre", return_value="Mauricio"),
+    ):
+        assert editar_nombre(centro_de_prueba, paciente)
+    assert centro_de_prueba.buscar_paciente_por_nombre("Yaima") is None
+    assert centro_de_prueba.buscar_paciente_por_nombre("Mauricio") is not None
