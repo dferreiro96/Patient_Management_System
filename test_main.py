@@ -1,4 +1,5 @@
 from unittest.mock import patch
+
 from main import main
 
 
@@ -77,6 +78,8 @@ def test_main_keyboardinterrupt():
 
 def test_main_exception():
     with (
-        patch("main.main", side_effect=Exception),
+        patch("main.menu_inicial", side_effect=Exception),
+        patch("main.guardar_datos") as mock_guardar,
     ):
         assert main() == False
+    mock_guardar.assert_called_once()
