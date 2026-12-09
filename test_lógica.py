@@ -243,7 +243,7 @@ def test_gestionar_busqueda_de_pacientes_con_lista_de_pacientes_vacía(
     centro_de_prueba, capsys
 ):
     centro_de_prueba.lista_pacientes = []
-    assert gestionar_busqueda_de_pacientes(centro_de_prueba) == None
+    assert gestionar_busqueda_de_pacientes(centro_de_prueba) == False
     captured = capsys.readouterr()
     assert "No existe registro de pacientes" in captured.out
 
@@ -765,5 +765,14 @@ def test_modulo_pacientes(centro_de_prueba):
         patch("lógica.menu_inicial_pacientes"),
         patch("lógica.escoger_opcion", return_value=1),
         patch("lógica.gestionar_ingresar_paciente", return_value=True),
+    ):
+        assert modulo_pacientes(centro_de_prueba) == True
+
+
+def test_modulo_pacientes_opcion_2(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_pacientes"),
+        patch("lógica.escoger_opcion", return_value=2),
+        patch("lógica.gestionar_busqueda_de_pacientes", return_value=True),
     ):
         assert modulo_pacientes(centro_de_prueba) == True

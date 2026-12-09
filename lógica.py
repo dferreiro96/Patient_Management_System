@@ -249,6 +249,7 @@ def ingresar_paciente(nombre, centro: Hospital):
 def gestionar_busqueda_de_pacientes(centro: Hospital):
     if not centro.lista_pacientes:
         print("\nNo existe registro de pacientes")
+        return False
     else:
         menu_busqueda_de_pacientes()
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
