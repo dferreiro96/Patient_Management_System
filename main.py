@@ -27,7 +27,7 @@ def main():
                 centro.mostrar_resumen()
                 return True
             case 5:
-                return False
+                pass
 
     except KeyboardInterrupt:
         print("\n\n[!] Programa interrumpido por el usuario (Ctrl+C).")
@@ -44,6 +44,7 @@ def main():
         return False
 
     print("\nHa salido satisfactoriamente del programa.\n")
+    return False
 
 
 if __name__ == "__main__":

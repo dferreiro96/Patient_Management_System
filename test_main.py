@@ -59,12 +59,14 @@ def test_main_opcion_4(centro_de_prueba):
     mock_mostrar.assert_called_once()
 
 
-def test_main_opcion_5():
+def test_main_opcion_5(capsys):
     with (
         patch("main.menu_inicial"),
         patch("main.escoger_opcion", return_value=5),
     ):
         assert main() == False
+    captured = capsys.readouterr()
+    assert "Ha salido satisfactoriamente del programa" in captured.out
 
 
 def test_main_keyboardinterrupt():
