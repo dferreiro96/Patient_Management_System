@@ -20,6 +20,7 @@ from lógica import (
     pedir_ci,
     pedir_ci_sin_validar,
     pedir_historia_clinica,
+    seleccionar_grados_terrestres
 )
 
 
@@ -413,3 +414,11 @@ def test_gestionar_editar_especialistas_especialidad(centro_de_prueba):
         especialista = centro_de_prueba.buscar_especialista_por_nombre("Yoel")
         assert especialista.especialidad != "Clínico"
         assert especialista.especialidad == "Pediatra"
+        
+def test_seleccionar_grados_terrestres():
+    with (
+        patch("lógica.menu_grados_terrestres"),
+        patch("lógica.escoger_opcion", return_value=1),        
+    ):
+        assert seleccionar_grados_terrestres == "May."
+        
