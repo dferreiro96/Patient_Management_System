@@ -36,6 +36,7 @@ from lógica import (
     eliminar_todos_los_pacientes,
     gestionar_eliminar_especialista,
     gestionar_busqueda_de_especialistas,
+    modulo_pacientes,
 )
 
 
@@ -757,3 +758,12 @@ def test_gestionar_busqueda_de_especialistas_opcion_3(centro_de_prueba):
         patch("lógica.escoger_opcion", return_value=3),
     ):
         assert gestionar_busqueda_de_especialistas(centro_de_prueba) == False
+
+
+def test_modulo_pacientes(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_pacientes"),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.gestionar_ingresar_paciente", return_value=True),
+    ):
+        assert modulo_pacientes(centro_de_prueba) == True

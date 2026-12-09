@@ -190,6 +190,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
             return True
         else:
             print("\nYa registrado previamente")
+            
 
 
 def ingresar_paciente_opcion_1(nombre, centro: Hospital):
