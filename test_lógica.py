@@ -803,3 +803,12 @@ def test_modulo_pacientes_opcion_3(centro_de_prueba):
         patch("lógica.gestionar_busqueda_de_pacientes", return_value=True),
     ):
         assert modulo_pacientes(centro_de_prueba) == True
+        
+        
+def test_modulo_pacientes_opcion_3_false(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_pacientes"),
+        patch("lógica.escoger_opcion", return_value=3),
+        patch("lógica.gestionar_busqueda_de_pacientes", return_value=False),
+    ):
+        assert modulo_pacientes(centro_de_prueba) == True
