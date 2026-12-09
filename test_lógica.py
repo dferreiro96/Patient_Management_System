@@ -34,6 +34,7 @@ from lógica import (
     busqueda_de_especialistas_por_nombre,
     busqueda_de_especialistas_por_especialidad,
     eliminar_todos_los_pacientes,
+    gestionar_eliminar_especialista,
 )
 
 
@@ -710,3 +711,10 @@ def test_eliminar_todos_los_pacientes_false(centro_de_prueba):
         patch("lógica.confirmacion_borrar", return_value=False),
     ):
         assert eliminar_todos_los_pacientes(centro_de_prueba) == False
+
+
+def test_gestionar_eliminar_especialista(centro_de_prueba):
+    with (
+        patch("lógica.eliminar_especialista", return_value=True),
+    ):
+        assert gestionar_eliminar_especialista(centro_de_prueba)
