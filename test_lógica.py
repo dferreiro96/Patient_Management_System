@@ -23,6 +23,7 @@ from lógica import (
     seleccionar_grados_terrestres,
     seleccionar_grados_armada,
     editar_nombre,
+    editar_historia,
 )
 
 
@@ -470,3 +471,15 @@ def test_editar_nombre(centro_de_prueba):
         assert editar_nombre(centro_de_prueba, paciente)
     assert centro_de_prueba.buscar_paciente_por_nombre("Yaima") is None
     assert centro_de_prueba.buscar_paciente_por_nombre("Mauricio") is not None
+
+
+def test_editar_historia(centro_de_prueba):
+    paciente = centro_de_prueba.buscar_paciente_por_nombre("Pedro")
+    assert paciente.historia == "123456"
+
+    with (
+        patch("lógica.pedir_historia_clinica", return_value="654321"),
+    ):
+        assert editar_historia(centro_de_prueba, paciente)
+    assert paciente.historia != "123456"
+    assert paciente.historia == "654321"
