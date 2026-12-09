@@ -68,9 +68,11 @@ def test_main_opcion_5():
 
 def test_main_keyboardinterrupt():
     with (
-        patch("main.main", side_effect=KeyboardInterrupt),
+        patch("main.menu_inicial", side_effect=KeyboardInterrupt),
+        patch("main.guardar_datos") as mock_guardar,
     ):
         assert main() == False
+    mock_guardar.assert_called_once()
 
 
 def test_main_exception():
