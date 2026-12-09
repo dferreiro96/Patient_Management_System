@@ -696,3 +696,10 @@ def test_eliminar_pacientes_sin_paciente(centro_de_prueba):
 def test_eliminar_todos_los_pacientes_sin_pacientes(centro_de_prueba):
     centro_de_prueba.lista_pacientes = []
     assert eliminar_todos_los_pacientes(centro_de_prueba) == False
+
+
+def test_eliminar_todos_los_pacientes(centro_de_prueba):
+    with (
+        patch("lógica.confirmacion_borrar", return_value=True),
+    ):
+        assert eliminar_todos_los_pacientes(centro_de_prueba)
