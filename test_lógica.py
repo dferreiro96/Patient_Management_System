@@ -265,6 +265,13 @@ def test_gestionar_mostrar_pacientes_opcion_3(centro_de_prueba):
         assert gestionar_mostrar_pacientes(centro_de_prueba) == False
 
 
+def test_gestionar_mostrar_pacientes_sin_pacientes(centro_de_prueba, capsys):
+    centro_de_prueba.lista_pacientes = []
+    assert gestionar_mostrar_pacientes(centro_de_prueba) == False
+    captured = capsys.readouterr()
+    assert "Aún no se han añadido pacientes" in captured.out
+
+
 def test_gestionar_mostrar_especialistas(centro_de_prueba):
     with (
         patch("lógica.menu_mostrar_especialistas"),
