@@ -598,15 +598,18 @@ def gestionar_eliminar_especialista(centro):
 def gestionar_busqueda_de_especialistas(centro: Hospital):
     if not centro.lista_medicos:
         print("\nNo existe registro de médicos")
+        return False
     else:
         menu_busqueda_de_especialistas()
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
         if opcion == 1:
             busqueda_de_especialistas_por_nombre(centro)
+            return True
         elif opcion == 2:
             busqueda_de_especialistas_por_especialidad(centro)
+            return True
         else:
-            return
+            return False
 
 
 def cambiar_tipo_de_paciente(centro, paciente_viejo):
