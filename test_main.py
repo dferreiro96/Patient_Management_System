@@ -64,3 +64,10 @@ def test_main_opcion_5():
         patch("main.escoger_opcion", return_value=5),
     ):
         assert main() == False
+
+
+def test_main_keyboardinterrupt():
+    with (
+        patch("main.main", side_effect=KeyboardInterrupt),
+    ):
+        assert main() == False
