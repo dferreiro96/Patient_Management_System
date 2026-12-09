@@ -459,6 +459,13 @@ def test_gestionar_editar_especialistas_case_3(centro_de_prueba):
         assert gestionar_editar_especialistas(centro_de_prueba) == False
 
 
+def test_gestionar_editar_especialistas_no_existe(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Mauro"),
+    ):
+        assert gestionar_editar_especialistas(centro_de_prueba) == False
+
+
 def test_seleccionar_grados_terrestres():
     with (
         patch("lógica.menu_grados_terrestres"),
