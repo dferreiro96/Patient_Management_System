@@ -1,5 +1,4 @@
 from unittest.mock import patch
-
 from main import main
 
 
@@ -46,3 +45,14 @@ def test_main_opcion_3():
         patch("main.exportar_datos", return_value=True),
     ):
         assert main()
+
+
+def test_main_opcion_4(centro_de_prueba):
+    with (
+        patch("main.Hospital", return_value=centro_de_prueba),
+        patch("main.menu_inicial"),
+        patch("main.escoger_opcion", return_value=4),
+        patch.object(centro_de_prueba, "mostrar_resumen") as mock_mostrar,
+    ):
+        assert main()
+    mock_mostrar.assert_called_once()

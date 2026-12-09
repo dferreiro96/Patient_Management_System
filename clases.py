@@ -476,6 +476,7 @@ class Hospital:
         print("\nLista de pacientes")
         print("____________________")
         self.mostrar_pacientes_ordenados_por_nombre()
+        return True
 
     def modificar_nombre(self, centro, paciente, nuevo_nombre):
         repetido = self.comprobar_nombre_paciente(nuevo_nombre)
