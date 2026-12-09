@@ -389,6 +389,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                     return True
                 case 6:
                     cambiar_tipo_de_paciente(centro, paciente)
+                    return True
                 case 7:
                     return False
         else:

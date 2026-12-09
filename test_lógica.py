@@ -586,6 +586,56 @@ def test_gestionar_editar_pacientes(centro_de_prueba):
         assert gestionar_editar_pacientes(centro_de_prueba)
 
 
+def test_gestionar_editar_pacientes_opcion_1(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Pedro"),
+        patch("lógica.menu_editar_por"),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.editar_nombre", return_value=True),
+    ):
+        assert gestionar_editar_pacientes(centro_de_prueba)
+
+
+def test_gestionar_editar_pacientes_opcion_2(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Pedro"),
+        patch("lógica.menu_editar_por"),
+        patch("lógica.escoger_opcion", return_value=2),
+        patch("lógica.editar_historia", return_value=True),
+    ):
+        assert gestionar_editar_pacientes(centro_de_prueba)
+
+
+def test_gestionar_editar_pacientes_opcion_4(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Pedro"),
+        patch("lógica.menu_editar_por"),
+        patch("lógica.escoger_opcion", return_value=4),
+        patch("lógica.editar_direccion", return_value=True),
+    ):
+        assert gestionar_editar_pacientes(centro_de_prueba)
+
+
+def test_gestionar_editar_pacientes_opcion_5(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Pedro"),
+        patch("lógica.menu_editar_por"),
+        patch("lógica.escoger_opcion", return_value=5),
+        patch("lógica.editar_tropas", return_value=True),
+    ):
+        assert gestionar_editar_pacientes(centro_de_prueba)
+
+
+def test_gestionar_editar_pacientes_opcion_6(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Pedro"),
+        patch("lógica.menu_editar_por"),
+        patch("lógica.escoger_opcion", return_value=6),
+        patch("lógica.cambiar_tipo_de_paciente", return_value=True),
+    ):
+        assert gestionar_editar_pacientes(centro_de_prueba)
+
+
 def test_gestionar_editar_pacientes_opcion_7(centro_de_prueba):
     with (
         patch("lógica.pedir_nombre", return_value="Pedro"),
@@ -601,6 +651,36 @@ def test_gestionar_editar_pacientes_aspirante(centro_de_prueba):
         patch("lógica.menu_editar_por_asp"),
         patch("lógica.escoger_opcion", return_value=3),
         patch("lógica.editar_tropas", return_value=True),
+    ):
+        assert gestionar_editar_pacientes(centro_de_prueba)
+
+
+def test_gestionar_editar_pacientes_aspirante_opcion_1(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Oscar"),
+        patch("lógica.menu_editar_por_asp"),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.editar_nombre", return_value=True),
+    ):
+        assert gestionar_editar_pacientes(centro_de_prueba)
+
+
+def test_gestionar_editar_pacientes_aspirante_opcion_2(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Oscar"),
+        patch("lógica.menu_editar_por_asp"),
+        patch("lógica.escoger_opcion", return_value=2),
+        patch("lógica.editar_ci", return_value=True),
+    ):
+        assert gestionar_editar_pacientes(centro_de_prueba)
+
+
+def test_gestionar_editar_pacientes_aspirante_opcion_4(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Oscar"),
+        patch("lógica.menu_editar_por_asp"),
+        patch("lógica.escoger_opcion", return_value=4),
+        patch("lógica.editar_direccion", return_value=True),
     ):
         assert gestionar_editar_pacientes(centro_de_prueba)
 
