@@ -749,3 +749,11 @@ def test_gestionar_busqueda_de_especialistas_opcion_2(centro_de_prueba):
         patch("lógica.busqueda_de_especialistas_por_especialidad", return_value=True),
     ):
         assert gestionar_busqueda_de_especialistas(centro_de_prueba)
+
+
+def test_gestionar_busqueda_de_especialistas_opcion_3(centro_de_prueba):
+    with (
+        patch("lógica.menu_busqueda_de_especialistas"),
+        patch("lógica.escoger_opcion", return_value=3),
+    ):
+        assert gestionar_busqueda_de_especialistas(centro_de_prueba) == False
