@@ -652,16 +652,21 @@ def modulo_pacientes(centro):
     match opcion:
         case 1:
             gestionar_ingresar_paciente(centro)
+            return True
         case 2:
             gestionar_busqueda_de_pacientes(centro)
+            return True
         case 3:
             gestionar_mostrar_pacientes(centro)
+            return True
         case 4:
             gestionar_editar_pacientes(centro)
+            return True
         case 5:
             gestionar_eliminar_pacientes(centro)
+            return True
         case 6:
-            pass
+            return False
 
 
 def modulo_especialistas(centro):
