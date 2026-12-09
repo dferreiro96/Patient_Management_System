@@ -718,3 +718,10 @@ def test_gestionar_eliminar_especialista(centro_de_prueba):
         patch("lógica.eliminar_especialista", return_value=True),
     ):
         assert gestionar_eliminar_especialista(centro_de_prueba)
+
+
+def test_gestionar_eliminar_especialista_false(centro_de_prueba):
+    with (
+        patch("lógica.eliminar_especialista", return_value=False),
+    ):
+        assert gestionar_eliminar_especialista(centro_de_prueba)
