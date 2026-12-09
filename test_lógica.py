@@ -33,6 +33,7 @@ from lógica import (
     busqueda_de_pacientes_por_nombre,
     busqueda_de_especialistas_por_nombre,
     busqueda_de_especialistas_por_especialidad,
+    eliminar_todos_los_pacientes,
 )
 
 
@@ -690,3 +691,8 @@ def test_busqueda_de_especialistas_por_especialidad_no_existe(centro_de_prueba):
 def test_eliminar_pacientes_sin_paciente(centro_de_prueba):
     centro_de_prueba.lista_pacientes = []
     assert eliminar_paciente(centro_de_prueba) == False
+
+
+def test_eliminar_todos_los_pacientes_sin_pacientes(centro_de_prueba):
+    centro_de_prueba.lista_pacientes = []
+    assert eliminar_todos_los_pacientes(centro_de_prueba) == False
