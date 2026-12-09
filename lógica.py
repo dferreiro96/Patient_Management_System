@@ -724,3 +724,8 @@ def exportar_datos_de_pacientes(centro):
             "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
         )
         return False
+
+
+def exportar_datos(centro):
+    exportar_datos_medicos(centro)
+    exportar_datos_de_pacientes(centro)
