@@ -192,7 +192,6 @@ def gestionar_ingresar_paciente(centro: Hospital):
             return True
         else:
             print("\nYa registrado previamente")
-            
 
 
 def ingresar_paciente_opcion_1(nombre, centro: Hospital):
@@ -696,17 +695,31 @@ def modulo_especialistas(centro):
             return False
 
 
-def exportar_datos(centro):
+def exportar_datos_medicos(centro):
     try:
-        if centro.lista_pacientes:
-            exportar_datos_pacientes(centro)
-        else:
-            print("\nNo se ha añadido ningún paciente. Añada uno primero.")
         if centro.lista_medicos:
             exportar_datos_especialistas(centro)
+            return True
         else:
             print("\nNo se ha añadido ningún especialista. Añada uno primero.")
+            return False
     except PermissionError:
         print(
             "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
         )
+        return False
+
+
+def exportar_datos_de_pacientes(centro):
+    try:
+        if centro.lista_pacientes:
+            exportar_datos_pacientes(centro)
+            return True
+        else:
+            print("\nNo se ha añadido ningún paciente. Añada uno primero.")
+            return False
+    except PermissionError:
+        print(
+            "\nNo es posible guardar porque otra aplicación tiene abierto el programa. Ciérrelo e intente de nuevo."
+        )
+        return False

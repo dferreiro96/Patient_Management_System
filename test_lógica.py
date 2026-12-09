@@ -38,6 +38,7 @@ from lógica import (
     pedir_historia_clinica,
     seleccionar_grados_armada,
     seleccionar_grados_terrestres,
+    exportar_datos_medicos
 )
 
 
@@ -946,3 +947,7 @@ def test_modulo_especialistas_opcion_6(centro_de_prueba):
         patch("lógica.escoger_opcion", return_value=6),
     ):
         assert modulo_especialistas(centro_de_prueba) == False
+        
+        
+def test_exportar_datos_medicos_válido(centro_de_prueba):
+        assert exportar_datos_medicos(centro_de_prueba) == True
