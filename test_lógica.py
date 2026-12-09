@@ -35,6 +35,7 @@ from lógica import (
     busqueda_de_especialistas_por_especialidad,
     eliminar_todos_los_pacientes,
     gestionar_eliminar_especialista,
+    gestionar_busqueda_de_especialistas,
 )
 
 
@@ -725,3 +726,8 @@ def test_gestionar_eliminar_especialista_false(centro_de_prueba):
         patch("lógica.eliminar_especialista", return_value=False),
     ):
         assert gestionar_eliminar_especialista(centro_de_prueba)
+
+
+def test_gestionar_busqueda_de_especialistas_no_existe(centro_de_prueba):
+    centro_de_prueba.lista_medicos = []
+    assert gestionar_busqueda_de_especialistas(centro_de_prueba) == False
