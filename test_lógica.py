@@ -28,6 +28,7 @@ from lógica import (
     pedir_historia_clinica,
     seleccionar_grados_armada,
     seleccionar_grados_terrestres,
+    buscar_paciente_por_historia_clinica,
 )
 
 
@@ -610,3 +611,10 @@ def test_gestionar_editar_pacientes_paciente_no_existe(centro_de_prueba, capsys)
 
     captured = capsys.readouterr()
     assert "Paciente no existe" in captured.out
+
+
+def test_buscar_paciente_por_historia_clinica(centro_de_prueba):
+    with (
+        patch("lógica.pedir_numero_historia_clinica", return_value="123456"),
+    ):
+        assert buscar_paciente_por_historia_clinica(centro_de_prueba)
