@@ -3,6 +3,11 @@ from unittest.mock import MagicMock, patch
 from clases import PC, Asp, Hospital, Medico
 from lógica import (
     datos_generales_del_paciente,
+    editar_ci,
+    editar_direccion,
+    editar_historia,
+    editar_nombre,
+    editar_tropas,
     eliminar_especialista,
     eliminar_paciente,
     escoger_sexo,
@@ -10,6 +15,7 @@ from lógica import (
     gestionar_añadir_especialista,
     gestionar_busqueda_de_pacientes,
     gestionar_editar_especialistas,
+    gestionar_editar_pacientes,
     gestionar_eliminar_pacientes,
     gestionar_ingresar_paciente,
     gestionar_mostrar_especialistas,
@@ -20,13 +26,8 @@ from lógica import (
     pedir_ci,
     pedir_ci_sin_validar,
     pedir_historia_clinica,
-    seleccionar_grados_terrestres,
     seleccionar_grados_armada,
-    editar_nombre,
-    editar_historia,
-    editar_ci,
-    editar_direccion,
-    editar_tropas,
+    seleccionar_grados_terrestres,
 )
 
 
@@ -545,3 +546,13 @@ def test_editar_tropas_opcion_3(centro_de_prueba):
         patch("lógica.escoger_opcion", return_value=3),
     ):
         assert editar_tropas(centro_de_prueba, paciente) == False
+
+
+def test_gestionar_editar_pacientes(centro_de_prueba):
+    with (
+        patch("lógica.pedir_nombre", return_value="Pedro"),
+        patch("lógica.menu_editar_por"),
+        patch("lógica.escoger_opcion", return_value=3),
+        patch("lógica.editar_ci", return_value=True),
+    ):
+        assert gestionar_editar_pacientes(centro_de_prueba)
