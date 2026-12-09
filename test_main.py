@@ -37,3 +37,12 @@ def test_main_opcion_2_false():
         patch("main.modulo_especialistas", return_value=False),
     ):
         assert main()
+
+
+def test_main_opcion_3():
+    with (
+        patch("main.menu_inicial"),
+        patch("main.escoger_opcion", return_value=3),
+        patch("main.exportar_datos", return_value=True),
+    ):
+        assert main()

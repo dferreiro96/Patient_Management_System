@@ -729,3 +729,4 @@ def exportar_datos_de_pacientes(centro):
 def exportar_datos(centro):
     exportar_datos_medicos(centro)
     exportar_datos_de_pacientes(centro)
+    return True
