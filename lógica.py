@@ -111,8 +111,10 @@ def gestionar_añadir_especialista(centro: Hospital):
         centro.añadir_medico(medico)
         guardar_datos(centro)
         print(f"\nSe ha contratado a {medico}")
+        return True
     else:
         print("Ya existe un médico registrado con ese nombre")
+        return False
 
 
 def escoger_sexo():
@@ -677,16 +679,21 @@ def modulo_especialistas(centro):
     match opcion:
         case 1:
             gestionar_añadir_especialista(centro)
+            return True
         case 2:
             gestionar_busqueda_de_especialistas(centro)
+            return True
         case 3:
             gestionar_mostrar_especialistas(centro)
+            return True
         case 4:
             gestionar_editar_especialistas(centro)
+            return True
         case 5:
             gestionar_eliminar_especialista(centro)
+            return True
         case 6:
-            pass
+            return False
 
 
 def exportar_datos(centro):

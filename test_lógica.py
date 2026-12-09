@@ -2,6 +2,11 @@ from unittest.mock import MagicMock, patch
 
 from clases import PC, Asp, Hospital, Medico
 from lógica import (
+    buscar_paciente_por_ci,
+    buscar_paciente_por_historia_clinica,
+    busqueda_de_especialistas_por_especialidad,
+    busqueda_de_especialistas_por_nombre,
+    busqueda_de_pacientes_por_nombre,
     datos_generales_del_paciente,
     editar_ci,
     editar_direccion,
@@ -10,12 +15,15 @@ from lógica import (
     editar_tropas,
     eliminar_especialista,
     eliminar_paciente,
+    eliminar_todos_los_pacientes,
     escoger_sexo,
     escoger_tropas,
     gestionar_añadir_especialista,
+    gestionar_busqueda_de_especialistas,
     gestionar_busqueda_de_pacientes,
     gestionar_editar_especialistas,
     gestionar_editar_pacientes,
+    gestionar_eliminar_especialista,
     gestionar_eliminar_pacientes,
     gestionar_ingresar_paciente,
     gestionar_mostrar_especialistas,
@@ -23,20 +31,13 @@ from lógica import (
     ingresar_paciente,
     ingresar_paciente_opcion_1,
     ingresar_paciente_opcion_2,
+    modulo_especialistas,
+    modulo_pacientes,
     pedir_ci,
     pedir_ci_sin_validar,
     pedir_historia_clinica,
     seleccionar_grados_armada,
     seleccionar_grados_terrestres,
-    buscar_paciente_por_historia_clinica,
-    buscar_paciente_por_ci,
-    busqueda_de_pacientes_por_nombre,
-    busqueda_de_especialistas_por_nombre,
-    busqueda_de_especialistas_por_especialidad,
-    eliminar_todos_los_pacientes,
-    gestionar_eliminar_especialista,
-    gestionar_busqueda_de_especialistas,
-    modulo_pacientes,
 )
 
 
@@ -856,3 +857,92 @@ def test_modulo_pacientes_opcion_6(centro_de_prueba):
         patch("lógica.escoger_opcion", return_value=6),
     ):
         assert modulo_pacientes(centro_de_prueba) == False
+
+
+def test_modulo_especialistas(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_especialistas"),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.gestionar_añadir_especialista", return_value=True),
+    ):
+        assert modulo_especialistas(centro_de_prueba) == True
+
+
+def test_modulo_especialistas_false(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_especialistas"),
+        patch("lógica.escoger_opcion", return_value=1),
+        patch("lógica.gestionar_añadir_especialista", return_value=False),
+    ):
+        assert modulo_especialistas(centro_de_prueba) == True
+
+
+def test_modulo_especialistas_opcion_2(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_especialistas"),
+        patch("lógica.escoger_opcion", return_value=2),
+        patch("lógica.gestionar_busqueda_de_especialistas", return_value=True),
+    ):
+        assert modulo_especialistas(centro_de_prueba) == True
+
+
+def test_modulo_especialistas_opcion_2_false(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_especialistas"),
+        patch("lógica.escoger_opcion", return_value=2),
+        patch("lógica.gestionar_busqueda_de_especialistas", return_value=False),
+    ):
+        assert modulo_especialistas(centro_de_prueba) == True
+
+
+def test_modulo_especialistas_opcion_3(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_especialistas"),
+        patch("lógica.escoger_opcion", return_value=3),
+        patch("lógica.gestionar_mostrar_especialistas", return_value=True),
+    ):
+        assert modulo_especialistas(centro_de_prueba) == True
+
+
+def test_modulo_especialistas_opcion_3_false(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_especialistas"),
+        patch("lógica.escoger_opcion", return_value=3),
+        patch("lógica.gestionar_mostrar_especialistas", return_value=False),
+    ):
+        assert modulo_especialistas(centro_de_prueba) == True
+
+
+def test_modulo_especialistas_opcion_4(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_especialistas"),
+        patch("lógica.escoger_opcion", return_value=4),
+        patch("lógica.gestionar_editar_especialistas", return_value=True),
+    ):
+        assert modulo_especialistas(centro_de_prueba) == True
+
+
+def test_modulo_especialistas_opcion_4_false(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_especialistas"),
+        patch("lógica.escoger_opcion", return_value=4),
+        patch("lógica.gestionar_editar_especialistas", return_value=False),
+    ):
+        assert modulo_especialistas(centro_de_prueba) == True
+
+
+def test_modulo_especialistas_opcion_5(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_especialistas"),
+        patch("lógica.escoger_opcion", return_value=5),
+        patch("lógica.gestionar_eliminar_especialista", return_value=True),
+    ):
+        assert modulo_especialistas(centro_de_prueba) == True
+
+
+def test_modulo_especialistas_opcion_6(centro_de_prueba):
+    with (
+        patch("lógica.menu_inicial_especialistas"),
+        patch("lógica.escoger_opcion", return_value=6),
+    ):
+        assert modulo_especialistas(centro_de_prueba) == False
