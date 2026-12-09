@@ -71,3 +71,10 @@ def test_main_keyboardinterrupt():
         patch("main.main", side_effect=KeyboardInterrupt),
     ):
         assert main() == False
+
+
+def test_main_exception():
+    with (
+        patch("main.main", side_effect=Exception),
+    ):
+        assert main() == False
