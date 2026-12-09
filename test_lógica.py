@@ -21,7 +21,7 @@ from lógica import (
     pedir_ci_sin_validar,
     pedir_historia_clinica,
     seleccionar_grados_terrestres,
-    seleccionar_grados_armada
+    seleccionar_grados_armada,
 )
 
 
@@ -235,10 +235,22 @@ def test_gestionar_busqueda_de_pacientes_con_lista_de_pacientes_vacía(
 
 def test_gestionar_mostrar_pacientes(centro_de_prueba):
     with (
-        patch("lógica.menu_mostrar_pacientes", return_value=1),
+        patch("lógica.menu_mostrar_pacientes"),
         patch("lógica.escoger_opcion", return_value=1),
         patch.object(
             centro_de_prueba, "mostrar_pacientes_ordenados_por_nombre"
+        ) as mock_mostrar,
+    ):
+        assert gestionar_mostrar_pacientes(centro_de_prueba) == True
+    mock_mostrar.assert_called_once()
+
+
+def test_gestionar_mostrar_pacientes_opcion_2(centro_de_prueba):
+    with (
+        patch("lógica.menu_mostrar_pacientes"),
+        patch("lógica.escoger_opcion", return_value=2),
+        patch.object(
+            centro_de_prueba, "mostrar_pacientes_ordenados_por_especialidad"
         ) as mock_mostrar,
     ):
         assert gestionar_mostrar_pacientes(centro_de_prueba) == True
