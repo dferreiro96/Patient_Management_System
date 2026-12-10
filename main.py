@@ -17,20 +17,18 @@ def main():
             match opcion:
                 case 1:
                     modulo_pacientes(centro)
-                    continue
                 case 2:
                     modulo_especialistas(centro)
-                    continue
                 case 3:
                     exportar_datos(centro)
-                    continue
                 case 4:
                     centro.mostrar_resumen()
-                    continue
                 case 5:
-                    pass
-            print("\nHa salido satisfactoriamente del programa.\n")
-            return False
+                    break
+                
+        print("\nHa salido satisfactoriamente del programa.\n")
+        return False
+    
 
     except KeyboardInterrupt:
         print("\n\n[!] Programa interrumpido por el usuario (Ctrl+C).")
@@ -45,6 +43,7 @@ def main():
         guardar_datos(centro)
         print("Datos guardados")
         return False
+
 
 
 if __name__ == "__main__":  # pragma: no cover
