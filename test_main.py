@@ -6,7 +6,7 @@ from main import main
 def test_main():
     with (
         patch("main.menu_inicial"),
-        patch("main.escoger_opcion", return_value=1),
+        patch("main.escoger_opcion", side_effect=[1, 5]),
         patch("main.modulo_pacientes", return_value=True),
     ):
         assert main()
@@ -15,7 +15,7 @@ def test_main():
 def test_main_opcion_1_false():
     with (
         patch("main.menu_inicial"),
-        patch("main.escoger_opcion", return_value=1),
+        patch("main.escoger_opcion", side_effect=[1, 5]),
         patch("main.modulo_pacientes", return_value=False),
     ):
         assert main()
@@ -24,7 +24,7 @@ def test_main_opcion_1_false():
 def test_main_opcion_2():
     with (
         patch("main.menu_inicial"),
-        patch("main.escoger_opcion", return_value=2),
+        patch("main.escoger_opcion", side_effect=[2, 5]),
         patch("main.modulo_especialistas", return_value=True),
     ):
         assert main()
@@ -33,7 +33,7 @@ def test_main_opcion_2():
 def test_main_opcion_2_false():
     with (
         patch("main.menu_inicial"),
-        patch("main.escoger_opcion", return_value=2),
+        patch("main.escoger_opcion", side_effect=[2, 5]),
         patch("main.modulo_especialistas", return_value=False),
     ):
         assert main()
@@ -42,7 +42,7 @@ def test_main_opcion_2_false():
 def test_main_opcion_3():
     with (
         patch("main.menu_inicial"),
-        patch("main.escoger_opcion", return_value=3),
+        patch("main.escoger_opcion", side_effect=[3, 5]),
         patch("main.exportar_datos", return_value=True),
     ):
         assert main()
@@ -52,7 +52,7 @@ def test_main_opcion_4(centro_de_prueba):
     with (
         patch("main.Hospital", return_value=centro_de_prueba),
         patch("main.menu_inicial"),
-        patch("main.escoger_opcion", return_value=4),
+        patch("main.escoger_opcion", side_effect=[4, 5]),
         patch.object(centro_de_prueba, "mostrar_resumen") as mock_mostrar,
     ):
         assert main()
@@ -64,7 +64,7 @@ def test_main_opcion_5(capsys):
         patch("main.menu_inicial"),
         patch("main.escoger_opcion", return_value=5),
     ):
-        assert main() == False
+        assert main() == True
     captured = capsys.readouterr()
     assert "Ha salido satisfactoriamente del programa" in captured.out
 

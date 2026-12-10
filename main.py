@@ -25,10 +25,9 @@ def main():
                     centro.mostrar_resumen()
                 case 5:
                     break
-                
+
         print("\nHa salido satisfactoriamente del programa.\n")
-        return False
-    
+        return True
 
     except KeyboardInterrupt:
         print("\n\n[!] Programa interrumpido por el usuario (Ctrl+C).")
@@ -43,7 +42,6 @@ def main():
         guardar_datos(centro)
         print("Datos guardados")
         return False
-
 
 
 if __name__ == "__main__":  # pragma: no cover
