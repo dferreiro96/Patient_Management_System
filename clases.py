@@ -15,6 +15,7 @@ class Paciente:
         carne_de_identidad,
         direccion,
         entidad,
+        tipo_de_paciente,
         historia=None,
     ):
         self.grado_militar = grado_militar
@@ -25,6 +26,7 @@ class Paciente:
         self.historia = historia
         self.carne_de_identidad = carne_de_identidad
         self.direccion = direccion
+        self.tipo_de_paciente = tipo_de_paciente
 
     def devolver_tipo(self):
         tipo = self.__class__.__name__
