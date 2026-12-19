@@ -131,7 +131,25 @@ def escoger_tropas():
 
 
 def pedir_tipo_de_paciente():
-    
+    menu_tipo_de_paciente()
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+    tipos = {
+        1: "Asp",
+        2: "PC",
+        3: "PH",
+        4: "PT",
+        5: "Buzo",
+        6: "N/C",
+        7: "TMA",
+        8: "Nav",
+        9: "P_DRON",
+        10: "P/B",
+        11: "PGM",
+    }
+
+    return tipos[opcion]
+
+
 def datos_generales_del_paciente(nombre, centro):
     sexo = escoger_sexo()
     grado = escoger_tropas()
