@@ -134,17 +134,16 @@ def pedir_tipo_de_paciente():
     menu_tipo_de_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
     tipos = {
-        1: "Asp",
-        2: "PC",
-        3: "PH",
-        4: "PT",
-        5: "Buzo",
-        6: "N/C",
-        7: "TMA",
-        8: "Nav",
-        9: "P_DRON",
-        10: "P/B",
-        11: "PGM",
+        1: "PC",
+        2: "PH",
+        3: "PT",
+        4: "Buzo",
+        5: "N/C",
+        6: "TMA",
+        7: "Nav",
+        8: "P_DRON",
+        9: "P/B",
+        10: "PGM",
     }
 
     return tipos[opcion]
@@ -218,7 +217,7 @@ def ingresar_paciente_opcion_1(nombre, centro: Hospital):
 
 
 def ingresar_paciente_opcion_2(nombre, centro: Hospital):
-    sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
+    tipo_de_paciente, sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
         nombre, centro
     )
     historia = pedir_historia_clinica(centro)
