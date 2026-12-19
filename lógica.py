@@ -151,13 +151,14 @@ def pedir_tipo_de_paciente():
 
 
 def datos_generales_del_paciente(nombre, centro):
+    tipo_de_paciente = pedir_tipo_de_paciente()
     sexo = escoger_sexo()
     grado = escoger_tropas()
     edad = pedir_edad(f"\nIntroducir edad de {nombre}: ")
     ci = pedir_ci(centro)
     direccion = pedir_texto("\nDirección: ")
     entidad = pedir_texto("\nEntidad: ")
-    return sexo, grado, edad, ci, direccion, entidad  # type: ignore
+    return tipo_de_paciente, sexo, grado, edad, ci, direccion, entidad  # type: ignore
 
 
 def seleccionar_grados_terrestres():
