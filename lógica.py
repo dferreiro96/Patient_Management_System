@@ -155,9 +155,10 @@ def datos_generales_del_paciente(nombre, centro):
     grado = escoger_tropas()
     edad = pedir_edad(f"\nIntroducir edad de {nombre}: ")
     ci = pedir_ci(centro)
+    historia = pedir_historia_clinica(centro)
     direccion = pedir_texto("\nDirección: ")
     entidad = pedir_texto("\nEntidad: ")
-    return tipo_de_paciente, sexo, grado, edad, ci, direccion, entidad  # type: ignore
+    return tipo_de_paciente, sexo, grado, edad, ci, historia, direccion, entidad  # type: ignore
 
 
 def seleccionar_grados_terrestres():
@@ -220,7 +221,7 @@ def ingresar_paciente_opcion_2(nombre, centro: Hospital):
     tipo_de_paciente, sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
         nombre, centro
     )
-    historia = pedir_historia_clinica(centro)
+    
     menu_tipo_de_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     clase_pacientes = {
