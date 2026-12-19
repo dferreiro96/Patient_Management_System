@@ -37,15 +37,6 @@ class Paciente:
         return f"Paciente: {tipo} {self.grado_militar} {self.nombre}, Sexo {self.sexo}, {self.edad} años de edad. Entidad: {self.entidad}. Historia clínica: {historia_a_mostrar}"
 
 
-class Asp(Paciente):
-    def __init__(
-        self, grado_militar, nombre, sexo, edad, carne_de_identidad, direccion, entidad
-    ):
-        super().__init__(
-            grado_militar, nombre, sexo, edad, carne_de_identidad, direccion, entidad
-        )
-
-
 class Medico:
     def __init__(self, nombre, especialidad):
 
