@@ -32,9 +32,8 @@ class Paciente:
         return self.nombre
 
     def __str__(self):
-        tipo = self.devolver_tipo()
         historia_a_mostrar = self.historia if self.historia != None else "Aspirante"
-        return f"Paciente: {tipo} {self.grado_militar} {self.nombre}, Sexo {self.sexo}, {self.edad} años de edad. Entidad: {self.entidad}. Historia clínica: {historia_a_mostrar}"
+        return f"Paciente: {self.tipo_de_paciente} {self.grado_militar} {self.nombre}, Sexo {self.sexo}, {self.edad} años de edad. Entidad: {self.entidad}. Historia clínica: {historia_a_mostrar}"
 
 
 class Medico:
