@@ -205,8 +205,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
             print("\nYa registrado previamente")
 
 
-def ingresar_paciente_opcion_1(nombre, centro: Hospital):
-        
+def ingresar_paciente_aspirante(nombre, centro: Hospital):
     menu_tipo_de_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     clase_pacientes = {
@@ -248,10 +247,10 @@ def ingresar_paciente(nombre, centro: Hospital):
     menu_agregar_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
-        ingresar_paciente_opcion_1(nombre, centro)
+        ingresar_paciente_aspirante(nombre, centro)
         return True
     elif opcion == 2:
-        ingresar_paciente_opcion_2(nombre, centro)
+        ingresar_paciente_anual(nombre, centro)
         return True
     else:
         return False

@@ -119,6 +119,20 @@ def menu_tipo_de_paciente():
     print("8. P.DRON")
     print("9. P/B.")
     print("10. PGM")
+    
+    
+def menu_tipo_de_paciente_aspirante():
+    print("\n____Seleccionar especialidad____\n")
+    print("1. Asp. PC.")
+    print("2. Asp. PH.")
+    print("3. Asp. PT.")
+    print("4. Asp. Buzo.")
+    print("5. Asp. N/C")
+    print("6. Asp. TMA")
+    print("7. Asp. Nav.")
+    print("8. Asp. P.DRON")
+    print("9. Asp. P/B.")
+    print("10. Asp. PGM")
 
 
 def menu_busqueda_de_pacientes():
