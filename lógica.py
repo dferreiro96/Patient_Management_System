@@ -206,22 +206,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
 
 
 def ingresar_paciente_opcion_1(nombre, centro: Hospital):
-    sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
-        nombre, centro
-    )
-    aspirante = Asp(grado, nombre, sexo, edad, ci, direccion, entidad)
-    centro.añadir_paciente(aspirante)
-    guardar_datos(centro)
-    print(
-        f"\nSe ha añadido al paciente: {aspirante.devolver_tipo()} {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
-    )
-
-
-def ingresar_paciente_opcion_2(nombre, centro: Hospital):
-    tipo_de_paciente, sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
-        nombre, centro
-    )
-    
+        
     menu_tipo_de_paciente()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     clase_pacientes = {
@@ -236,12 +221,26 @@ def ingresar_paciente_opcion_2(nombre, centro: Hospital):
         9: PB,
         10: PGM,
     }
-    clase_elegida = clase_pacientes[opcion]
-    anual = clase_elegida(grado, nombre, sexo, edad, ci, direccion, entidad, historia)
+    sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
+        nombre, centro
+    )
+    aspirante = Asp(grado, nombre, sexo, edad, ci, direccion, entidad)
+    centro.añadir_paciente(aspirante)
+    guardar_datos(centro)
+    print(
+        f"\nSe ha añadido al paciente: {aspirante.devolver_tipo()} {aspirante.grado_militar} {aspirante.nombre}, {aspirante.edad} años, sexo {aspirante.sexo}, entidad: {aspirante.entidad}"
+    )
+
+
+def ingresar_paciente_anual(nombre, centro: Hospital):
+    tipo_de_paciente, sexo, grado, edad, ci, historia, direccion, entidad = datos_generales_del_paciente(
+        nombre, centro
+    )
+    anual = Paciente(grado, nombre, sexo, edad, ci, direccion, entidad, tipo_de_paciente, historia)
     centro.añadir_paciente(anual)
     guardar_datos(centro)
     print(
-        f"\nSe ha añadido al paciente: {anual.devolver_tipo()} {anual.grado_militar} {anual.nombre}, {anual.edad} años, sexo {anual.sexo}, entidad: {anual.entidad}, historia clínica: {anual.historia}"
+        f"\nSe ha añadido al paciente: {anual}"
     )
 
 
