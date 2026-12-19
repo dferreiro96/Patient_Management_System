@@ -28,9 +28,7 @@ class Paciente:
         self.direccion = direccion
         self.tipo_de_paciente = tipo_de_paciente
 
-    def devolver_tipo(self):
-        tipo = self.__class__.__name__
-        return tipo
+
 
     def mostrar_info(self):
         return self.nombre
