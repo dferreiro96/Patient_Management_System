@@ -109,17 +109,16 @@ def menu_escoger_sexo():
 
 def menu_tipo_de_paciente():
     print("\n____Seleccionar especialidad____\n")
-    print("1. Asp.")
-    print("2. PC.")
-    print("3. PH.")
-    print("4. PT.")
-    print("5. Buzo.")
-    print("6. N/C")
-    print("7. TMA")
-    print("8. Nav.")
-    print("9. P.DRON")
-    print("10. P/B.")
-    print("11. PGM")
+    print("1. PC.")
+    print("2. PH.")
+    print("3. PT.")
+    print("4. Buzo.")
+    print("5. N/C")
+    print("6. TMA")
+    print("7. Nav.")
+    print("8. P.DRON")
+    print("9. P/B.")
+    print("10. PGM")
 
 
 def menu_busqueda_de_pacientes():
