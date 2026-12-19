@@ -1,17 +1,7 @@
 from clases import (
-    NC,
-    P_DRON,
-    PB,
-    PC,
-    PGM,
-    PH,
-    PT,
-    TMA,
-    Asp,
-    Buzo,
+    Paciente,
     Hospital,
     Medico,
-    Nav,
 )
 from menus import (
     menu_agregar_paciente,
@@ -140,6 +130,8 @@ def escoger_tropas():
         return grado
 
 
+def pedir_tipo_de_paciente():
+    
 def datos_generales_del_paciente(nombre, centro):
     sexo = escoger_sexo()
     grado = escoger_tropas()
