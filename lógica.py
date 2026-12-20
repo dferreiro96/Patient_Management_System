@@ -216,7 +216,7 @@ def seleccionar_grados_armada():
 def gestionar_ingresar_paciente(centro: Hospital):
     while True:
         nombre = centro.validar_paciente()
-        if nombre is not None:
+        if nombre is False:
             ingresar_paciente(nombre, centro)
             return True
         else:
