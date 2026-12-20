@@ -6,14 +6,14 @@ from utilidades import validar_nombre
 class Paciente:
     def __init__(
         self,
+        tipo_de_paciente,
+        entidad,
         grado_militar,
         nombre,
         sexo,
         edad,
         carne_de_identidad,
         direccion,
-        entidad,
-        tipo_de_paciente,
         historia=None,
     ):
         self.grado_militar = grado_militar
@@ -81,6 +81,32 @@ class Hospital:
                                 especialidad TEXT NOT NULL
                             )
                             """)
+
+    def descargar_datos_de_pacientes(self):
+        self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
+        filas = self.cursor.fetchall()
+        for fila in filas:
+            
+            
+    def reconstruir_pacientes(self, filas):
+        for fila in filas:
+            if "Asp" in fila["tipo_de_paciente"]:
+                historia = None
+            historia = fila["historia"]
+            tipo_de_paciente = fila["tipo_de_paciente"]
+            entidad = fila["entidad"]
+            grado = fila["grado"]
+            nombre = fila["nombre"]
+            sexo = ["sexo"]
+            edad = fila["edad"]
+            carne_id = fila["carne_de_identidad"]    
+            direccion = fila["direccion"]
+            paciente = Paciente(grado, )
+            
+            
+            
+            
+            
 
     def comprobar_nombre_paciente(self, nombre):
         return bool(any(nombre == paciente.nombre for paciente in self.lista_pacientes))

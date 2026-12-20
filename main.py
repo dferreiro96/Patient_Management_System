@@ -1,7 +1,6 @@
 from clases import Hospital
 from lógica import exportar_datos, modulo_especialistas, modulo_pacientes
 from menus import menu_inicial
-
 from utilidades import escoger_opcion
 
 
