@@ -40,6 +40,7 @@ from utilidades import (
 
 
 def pedir_historia_clinica(centro: Hospital):
+    pacientes = centro.descargar_datos_de_pacientes()
     while True:
         try:
             historia = int(input("\nHistoria clínica: "))
@@ -49,7 +50,7 @@ def pedir_historia_clinica(centro: Hospital):
         if historia < 0 or historia > 100000:
             print("No válido")
             continue
-        elif any(str(historia) == str(p.historia) for p in centro.lista_pacientes):
+        elif any(str(historia) == str(p.historia) for p in pacientes):
             print("Ya existe un paciente registrado con esa HC")
             continue
         return str(historia)
