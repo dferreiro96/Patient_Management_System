@@ -142,66 +142,6 @@ class Hospital:
             print(f"{i}. {pac}")
         print(f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}")
 
-    def descargar_datos(self):
-        lista_medicos = []
-        lista_pacientes = []
-        clases_pacientes = {
-            "Asp": Asp,
-            "PGM": PGM,
-            "PC": PC,
-            "PH": PH,
-            "PT": PT,
-            "NC": NC,
-            "Buzo": Buzo,
-            "PB": PB,
-            "Nav": Nav,
-            "TMA": TMA,
-            "P_DRON": P_DRON,
-        }
-        try:
-            with open("Datos_hospital.json", "r", encoding="utf-8-sig") as archivo:
-                datos_descargados = json.load(archivo)
-                for d in datos_descargados:
-                    if d["Tipo"] == "Medico":
-                        medico = Medico(d["nombre"], d["especialidad"])
-                        lista_medicos.append(medico)
-                    elif d["Tipo"] in clases_pacientes:
-                        clase_elegida = clases_pacientes[d["Tipo"]]
-                        if clase_elegida == Asp:
-                            nuevo_paciente = Asp(
-                                d["grado_militar"],
-                                d["nombre"],
-                                d["sexo"],
-                                d["edad"],
-                                d["carne_de_identidad"],
-                                d["direccion"],
-                                d["entidad"],
-                            )
-                            lista_pacientes.append(nuevo_paciente)
-                        else:
-                            nuevo_paciente = clase_elegida(
-                                d["grado_militar"],
-                                d["nombre"],
-                                d["sexo"],
-                                d["edad"],
-                                d["carne_de_identidad"],
-                                d["direccion"],
-                                d["entidad"],
-                                d["historia"],
-                            )
-                            lista_pacientes.append(nuevo_paciente)
-                print("\nDatos recuperados correctamente")
-                return lista_pacientes, lista_medicos
-
-        except FileNotFoundError:
-            print("\nNo existen datos previos. Se creará una nueva base de datos")
-            return lista_pacientes, lista_medicos
-
-        except ValueError, TypeError, KeyError:
-            print("\nDatos corruptos. Se creará una nueva base de datos")
-            shutil.copy("Datos_hospital.json", "Datos.back")
-            print("\nSe guardó una copia de seguridad en Datos.back")
-            return lista_pacientes, lista_medicos
 
     def mostrar_resumen(self):
         print("\n_____RESUMEN______")
