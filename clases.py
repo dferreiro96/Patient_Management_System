@@ -126,7 +126,7 @@ class Hospital:
         entidad = fila["entidad"]
         grado = fila["grado"]
         nombre = fila["nombre"]
-        sexo = ["sexo"]
+        sexo = fila["sexo"]
         edad = fila["edad"]
         carne_id = fila["carne_de_identidad"]
         direccion = fila["direccion"]
