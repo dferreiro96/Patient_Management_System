@@ -16,15 +16,15 @@ class Paciente:
         direccion,
         historia=None,
     ):
+        self.tipo_de_paciente = tipo_de_paciente
+        self.entidad = entidad
         self.grado_militar = grado_militar
         self.nombre = nombre
-        self.edad = edad
         self.sexo = sexo
-        self.entidad = entidad
-        self.historia = historia
+        self.edad = edad
         self.carne_de_identidad = carne_de_identidad
         self.direccion = direccion
-        self.tipo_de_paciente = tipo_de_paciente
+        self.historia = historia
 
     def mostrar_info(self):
         return self.nombre
