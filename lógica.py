@@ -1,7 +1,7 @@
 from clases import (
-    Paciente,
     Hospital,
     Medico,
+    Paciente,
 )
 from menus import (
     menu_agregar_paciente,
@@ -21,6 +21,7 @@ from menus import (
     menu_seleccionar_tipo_de_tropas,
     menu_seleccionar_tipo_de_tropas_modificado,
     menu_tipo_de_paciente,
+    menu_tipo_de_paciente_aspirante,
 )
 from persistencia import (
     exportar_datos_especialistas,
@@ -206,7 +207,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
 
 
 def ingresar_paciente_aspirante(nombre, centro: Hospital):
-    menu_tipo_de_paciente()
+    menu_tipo_de_paciente_aspirante()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     clase_pacientes = {
         1: PC,
