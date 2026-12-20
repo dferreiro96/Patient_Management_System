@@ -231,9 +231,9 @@ class Hospital:
         cantidad_de_pacientes = self.comprobar_si_hay_datos_en_la_bd_pacientes()
         self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
         ordenados = self.cursor.fetchall()
-        contactos = [self.reconstruir_pacientes(fila) for fila in ordenados]
+        pacientes = [self.reconstruir_pacientes(fila) for fila in ordenados]
         print()
-        for i, pac in enumerate(contactos, start=1):
+        for i, pac in enumerate(pacientes, start=1):
             print(f"{i}. {pac}")
         print(f"\nTotal de pacientes en la base de datos: {cantidad_de_pacientes}")
 
