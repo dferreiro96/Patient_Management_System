@@ -182,9 +182,10 @@ class Hospital:
                 return nombre
 
     def buscar_paciente_por_nombre(self, nombre):
-        for c in self.lista_pacientes:
-            if c.nombre == nombre:
-                return c
+        self.cursor.execute("SELECT * FROM Pacientes WHERE nombre = ?", (nombre,))
+        filas = self.cursor.fetchall()
+        return [self.reconstruir_pacientes(fila) for fila in filas]
+
 
     def buscar_especialista_por_nombre(self, nombre):
         for c in self.lista_medicos:
