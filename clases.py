@@ -83,35 +83,39 @@ class Hospital:
                             """)
 
     def guardar_pacientes_en_db(self, paciente):
-        self.cursor.execute(
-            """
-                            INSERT INTO Pacientes(
-                                tipo_de_paciente,
-                                entidad,
-                                grado,
-                                nombre,
-                                sexo,
-                                edad,
-                                carne_de_identidad,
-                                direccion,
-                                historia
-                                ) VALUES (?,?,?,?,?,?,?,?,?)
-                            
-                            """,
-            (
-                paciente.tipo_de_paciente,
-                paciente.entidad,
-                paciente.grado_militar,
-                paciente.nombre,
-                paciente.sexo,
-                paciente.edad,
-                paciente.carne_de_identidad,
-                paciente.direccion,
-                paciente.historia,
-            ),
-        )
-        self.conexion.commit()
-        return True
+        try:
+            self.cursor.execute(
+                """
+                                INSERT INTO Pacientes(
+                                    tipo_de_paciente,
+                                    entidad,
+                                    grado,
+                                    nombre,
+                                    sexo,
+                                    edad,
+                                    carne_de_identidad,
+                                    direccion,
+                                    historia
+                                    ) VALUES (?,?,?,?,?,?,?,?,?)
+                                
+                                """,
+                (
+                    paciente.tipo_de_paciente,
+                    paciente.entidad,
+                    paciente.grado_militar,
+                    paciente.nombre,
+                    paciente.sexo,
+                    paciente.edad,
+                    paciente.carne_de_identidad,
+                    paciente.direccion,
+                    paciente.historia,
+                ),
+            )
+            self.conexion.commit()
+            return True
+        except sqlite3.IntegrityError:
+            print("\nYa existe un paciente con ese carné de identidad")
+            return False
 
     def descargar_datos_de_pacientes(self):
         self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
@@ -200,9 +204,11 @@ class Hospital:
         return lista
 
     def buscar_paciente_por_historia_clinica(self, historia):
-        self.cursor.execute("SELECT * FROM Pacientes WHERE historia = ? ORDER BY nombre", (historia,))
-        filas = self.cursor.fetchall()
-        return [self.reconstruir_pacientes(fila) for fila in filas]
+        self.cursor.execute("SELECT * FROM Pacientes WHERE historia = ? LIMIT 1", (historia,))
+        fila = self.cursor.fetchone()
+        if fila == None:
+            return None
+        return self.reconstruir_pacientes(fila)
 
     def buscar_paciente_por_ci(self, ci):
         for c in self.lista_pacientes:

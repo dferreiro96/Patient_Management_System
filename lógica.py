@@ -272,10 +272,10 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
             busqueda_de_pacientes_por_nombre(centro)
             return True
         elif opcion == 2:
-            buscar_paciente_por_historia_clinica(centro)
+            buscar_paciente_por_ci(centro)
             return True
         elif opcion == 3:
-            buscar_paciente_por_ci(centro)
+            buscar_paciente_por_historia_clinica(centro)
             return True
         else:
             return False
@@ -467,7 +467,7 @@ def gestionar_editar_especialistas(centro: Hospital):
 def buscar_paciente_por_historia_clinica(centro: Hospital):
     historia_clinica = pedir_numero_historia_clinica()
     paciente_buscado = centro.buscar_paciente_por_historia_clinica(historia_clinica)
-    if paciente_buscado != []:
+    if paciente_buscado is not None:
         print()
         print(paciente_buscado)
         return True
