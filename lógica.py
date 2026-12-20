@@ -666,12 +666,11 @@ def cambiar_tipo_de_paciente(centro, paciente_viejo):
 
 
 def modulo_pacientes(centro: Hospital):
-    pacientes = centro.descargar_datos_de_pacientes()
     menu_inicial_pacientes()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
     match opcion:
         case 1:
-            gestionar_ingresar_paciente(centro, pacientes)
+            gestionar_ingresar_paciente(centro)
             return True
         case 2:
             gestionar_busqueda_de_pacientes(centro)
