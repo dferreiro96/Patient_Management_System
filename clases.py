@@ -200,9 +200,9 @@ class Hospital:
         return lista
 
     def buscar_paciente_por_historia_clinica(self, historia):
-        for c in self.lista_pacientes:
-            if c.historia == historia:
-                return c
+        self.cursor.execute("SELECT * FROM Pacientes WHERE historia = ? ORDER BY nombre", (historia,))
+        filas = self.cursor.fetchall()
+        return [self.reconstruir_pacientes(fila) for fila in filas]
 
     def buscar_paciente_por_ci(self, ci):
         for c in self.lista_pacientes:
