@@ -101,7 +101,8 @@ class Hospital:
             edad = fila["edad"]
             carne_id = fila["carne_de_identidad"]    
             direccion = fila["direccion"]
-            paciente = Paciente(grado, )
+            paciente = Paciente(tipo_de_paciente, entidad, grado, nombre, sexo, edad, carne_id, direccion, historia)
+            return paciente
             
             
             
