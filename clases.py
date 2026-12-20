@@ -96,7 +96,7 @@ class Hospital:
                                 direccion,
                                 historia
                                 ) VALUES (?,?,?,?,?,?,?,?,?)
-                            )
+                            
                             """,
             (
                 {paciente.tipo_de_paciente},
