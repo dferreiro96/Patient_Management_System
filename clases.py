@@ -209,9 +209,9 @@ class Hospital:
         return self.reconstruir_pacientes(fila)
 
     def buscar_paciente_por_ci(self, ci):
-        for c in self.lista_pacientes:
-            if c.carne_de_identidad == ci:
-                return c
+        self.cursor.execute("SELECT * FROM Pacientes WHERE carne_de_identidad = ? LIMIT 1", (ci,))
+        fila = self.cursor.fetchone()
+        return self.reconstruir_pacientes(fila) is not None
 
     def mostrar_medicos_ordenados_por_especialidad(self):
         self.lista_medicos.sort(key=lambda x: x.especialidad)
