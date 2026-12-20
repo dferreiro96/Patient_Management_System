@@ -133,16 +133,16 @@ def pedir_tipo_de_paciente_aspirante():
     menu_tipo_de_paciente_aspirante()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     clase_pacientes = {
-        1: "Asp. PC",
-        2: "Asp. PH",
-        3: "Asp. PT",
-        4: "Asp. Buzo",
-        5: "Asp. NC",
-        6: "Asp. TMA",
-        7: "Asp. Nav",
-        8: "Asp. P_DRON",
-        9: "Asp. PB",
-        10: "Asp. PGM",
+        1: "Asp. PC.",
+        2: "Asp. PH.",
+        3: "Asp. PT.",
+        4: "Asp. Buzo.",
+        5: "Asp. NC.",
+        6: "Asp. TMA.",
+        7: "Asp. Nav.",
+        8: "Asp. P_DRON.",
+        9: "Asp. PB.",
+        10: "Asp. PGM.",
     }
     return clase_pacientes[opcion]
 
