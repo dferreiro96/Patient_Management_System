@@ -26,7 +26,6 @@ from menus import (
 from persistencia import (
     exportar_datos_especialistas,
     exportar_datos_pacientes,
-    guardar_datos,
 )
 from utilidades import (
     confirmacion_borrar,
@@ -100,7 +99,7 @@ def gestionar_añadir_especialista(centro: Hospital):
         especialidad = validar_especialidad_medica(nombre_del_medico)
         medico = Medico(nombre_del_medico, especialidad)
         centro.añadir_medico(medico)
-        guardar_datos(centro)
+        #guardar_datos(centro)
         print(f"\nSe ha contratado a {medico}")
         return True
     else:
@@ -228,9 +227,9 @@ def ingresar_paciente_aspirante(nombre, centro: Hospital):
     )
     aspirante = Paciente(grado, nombre, sexo, edad, ci, direccion, entidad, tipo_de_paciente)
     centro.añadir_paciente(aspirante)
-    guardar_datos(centro)
+    #guardar_datos(centro)
     print(
-        f"\nSe ha añadido al paciente: {aspirante}"
+        f"\nSe ha añadido a: {aspirante}"
     )
 
 
@@ -242,7 +241,7 @@ def ingresar_paciente_anual(nombre, centro: Hospital):
     historia = pedir_historia_clinica(centro)
     anual = Paciente(grado, nombre, sexo, edad, ci, direccion, entidad, tipo_de_paciente, historia)
     centro.añadir_paciente(anual)
-    guardar_datos(centro)
+    #guardar_datos(centro)
     print(
         f"\nSe ha añadido al paciente: {anual}"
     )
@@ -658,7 +657,7 @@ def cambiar_tipo_de_paciente(centro, paciente_viejo):
             centro.lista_pacientes[i] = nuevo_paciente
             break
 
-    guardar_datos(centro)
+    #guardar_datos(centro)
     print(f"\nLa especialidad del paciente ahora es {nuevo_paciente.devolver_tipo()}")
     print()
     print(nuevo_paciente)

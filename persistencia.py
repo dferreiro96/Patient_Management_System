@@ -2,10 +2,9 @@ import csv
 import json
 
 
-def guardar_datos(centro):
-    datos = convertir_a_diccionario(centro)
-    with open("Datos_hospital.json", "w", encoding="utf-8-sig") as archivo:
-        json.dump(datos, archivo, ensure_ascii=False, indent=4)
+# datos = convertir_a_diccionario(centro)
+   # with open("Datos_hospital.json", "w", encoding="utf-8-sig") as archivo:
+        #json.dump(datos, archivo, ensure_ascii=False, indent=4)
 
 
 def convertir_a_diccionario(centro):

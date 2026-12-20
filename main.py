@@ -1,9 +1,7 @@
 from clases import Hospital
 from lógica import exportar_datos, modulo_especialistas, modulo_pacientes
 from menus import menu_inicial
-from persistencia import (
-    guardar_datos,
-)
+
 from utilidades import escoger_opcion
 
 
@@ -32,14 +30,14 @@ def main():
     except KeyboardInterrupt:
         print("\n\n[!] Programa interrumpido por el usuario (Ctrl+C).")
         print("Guardando datos...")
-        guardar_datos(centro)
+        #guardar_datos(centro)
         print("Datos guardados")
         return False
 
     except Exception as e:  # capturar errores inesperados  # noqa: BLE001
         print(f"\n[!] Ocurrió un error inesperado: {e}")
         print("Guardando datos...")
-        guardar_datos(centro)
+        #guardar_datos(centro)
         print("Datos guardados")
         return False
 
