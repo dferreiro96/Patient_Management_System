@@ -137,7 +137,7 @@ class Hospital:
         print(f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}")
 
     def mostrar_pacientes_ordenados_por_especialidad(self):
-        ordenados = sorted(self.lista_pacientes, key=lambda x: x.devolver_tipo())
+        ordenados = sorted(self.lista_pacientes, key=lambda x: x.tipo_de_paciente)
         for i, pac in enumerate(ordenados, start=1):
             print(f"{i}. {pac}")
         print(f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}")
