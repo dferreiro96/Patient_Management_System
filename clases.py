@@ -92,7 +92,7 @@ class Hospital:
                                 nombre,
                                 sexo,
                                 edad,
-                                carne_id,
+                                carne__de_identidad,
                                 direccion,
                                 historia
                                 ) VALUES (?,?,?,?,?,?,?,?,?)
