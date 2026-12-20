@@ -467,7 +467,7 @@ def gestionar_editar_especialistas(centro: Hospital):
 def buscar_paciente_por_historia_clinica(centro: Hospital):
     historia_clinica = pedir_numero_historia_clinica()
     paciente_buscado = centro.buscar_paciente_por_historia_clinica(historia_clinica)
-    if paciente_buscado:
+    if paciente_buscado != []:
         print()
         print(paciente_buscado)
         return True
