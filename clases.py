@@ -238,10 +238,14 @@ class Hospital:
         print(f"\nTotal de pacientes en la base de datos: {cantidad_de_pacientes}")
 
     def mostrar_pacientes_ordenados_por_especialidad(self):
-        ordenados = sorted(self.lista_pacientes, key=lambda x: x.tipo_de_paciente)
-        for i, pac in enumerate(ordenados, start=1):
+        cantidad_de_pacientes = self.comprobar_si_hay_datos_en_la_bd_pacientes()
+        self.cursor.execute("SELECT * FROM Pacientes ORDER BY tipo_de_paciente ASC")
+        ordenados = self.cursor.fetchall()
+        pacientes = [self.reconstruir_pacientes(fila) for fila in ordenados]
+        print()
+        for i, pac in enumerate(pacientes, start=1):
             print(f"{i}. {pac}")
-        print(f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}")
+        print(f"\nTotal de pacientes en la base de datos: {cantidad_de_pacientes}")
 
     def mostrar_resumen(self):
         print("\n_____RESUMEN______")
