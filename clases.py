@@ -82,6 +82,35 @@ class Hospital:
                             )
                             """)
 
+    def guardar_pacientes_en_db(self, paciente):
+        self.cursor.execute(
+            """
+                            INSERT INTO Pacientes(
+                                tipo_de_paciente,
+                                entidad,
+                                grado,
+                                nombre,
+                                sexo,
+                                edad,
+                                carne_id,
+                                direccion,
+                                historia
+                                ) VALUES (?,?,?,?,?,?,?,?,?)
+                            )
+                            """,
+            (
+                {paciente.tipo_de_paciente},
+                {paciente.entidad},
+                {paciente.grado_militar},
+                {paciente.nombre},
+                {paciente.sexo},
+                {paciente.edad},
+                {paciente.carne_de_identidad},
+                {paciente.direccion},
+                {paciente.historia},
+            ),
+        )
+
     def descargar_datos_de_pacientes(self):
         self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
         filas = self.cursor.fetchall()
