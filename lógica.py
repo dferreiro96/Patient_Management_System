@@ -243,7 +243,7 @@ def ingresar_paciente_anual(nombre, centro: Hospital):
     centro.añadir_paciente(anual)
     #guardar_datos(centro)
     print(
-        f"\nSe ha añadido al paciente: {anual}"
+        f"\nSe ha añadido a: {anual}"
     )
 
 
