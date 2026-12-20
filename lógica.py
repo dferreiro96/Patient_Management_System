@@ -233,9 +233,10 @@ def ingresar_paciente_aspirante(nombre, centro: Hospital):
 
 
 def ingresar_paciente_anual(nombre, centro: Hospital):
-    tipo_de_paciente, sexo, grado, edad, ci, historia, direccion, entidad = datos_generales_del_paciente(
+    tipo_de_paciente, sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
         nombre, centro
     )
+    historia = pedir_historia_clinica(centro)
     anual = Paciente(grado, nombre, sexo, edad, ci, direccion, entidad, tipo_de_paciente, historia)
     centro.añadir_paciente(anual)
     guardar_datos(centro)
