@@ -153,6 +153,12 @@ class Hospital:
 
     def comprobar_nombre_medicos(self, nombre):
         return bool(any(nombre == medico.nombre for medico in self.lista_medicos))
+    
+    def comprobar_si_hay_datos_en_la_bd_pacientes(self):
+        self.cursor.execute("SELECT COUNT(*) FROM Pacientes")
+        pacientes = self.cursor.fetchone()[0]
+        return pacientes > 0
+    
 
     def validar_medico(self):
         while True:
