@@ -101,7 +101,7 @@ def gestionar_añadir_especialista(centro: Hospital):
         especialidad = validar_especialidad_medica(nombre_del_medico)
         medico = Medico(nombre_del_medico, especialidad)
         centro.añadir_medico(medico)
-        #guardar_datos(centro)
+        # guardar_datos(centro)
         print(f"\nSe ha contratado a {medico}")
         return True
     else:
@@ -130,6 +130,7 @@ def escoger_tropas():
     elif opcion == 3:
         grado = "Civil"
         return grado
+
 
 def pedir_tipo_de_paciente_aspirante():
     menu_tipo_de_paciente_aspirante()
@@ -227,11 +228,11 @@ def ingresar_paciente_aspirante(nombre, centro: Hospital):
     sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
         nombre, centro
     )
-    aspirante = Paciente(tipo_de_paciente, entidad, grado, nombre, sexo, edad, ci, direccion)
-    centro.guardar_pacientes_en_db(aspirante)
-    print(
-        f"\nSe ha añadido a: {aspirante}"
+    aspirante = Paciente(
+        tipo_de_paciente, entidad, grado, nombre, sexo, edad, ci, direccion
     )
+    centro.guardar_pacientes_en_db(aspirante)
+    print(f"\nSe ha añadido a: {aspirante}")
 
 
 def ingresar_paciente_anual(nombre, centro: Hospital):
@@ -240,11 +241,11 @@ def ingresar_paciente_anual(nombre, centro: Hospital):
         nombre, centro
     )
     historia = pedir_historia_clinica(centro)
-    anual = Paciente(tipo_de_paciente, entidad, grado, nombre, sexo, edad, ci, direccion, historia)
-    centro.guardar_pacientes_en_db(anual)
-    print(
-        f"\nSe ha añadido a: {anual}"
+    anual = Paciente(
+        tipo_de_paciente, entidad, grado, nombre, sexo, edad, ci, direccion, historia
     )
+    centro.guardar_pacientes_en_db(anual)
+    print(f"\nSe ha añadido a: {anual}")
 
 
 def ingresar_paciente(nombre, centro: Hospital):
@@ -492,10 +493,11 @@ def busqueda_de_pacientes_por_nombre(centro: Hospital):
     pacientes = centro.buscar_paciente_por_nombre(nombre)
     if pacientes != []:
         print()
-        print(paciente)
+        for i, p in enumerate(pacientes, start=1):
+            print(f"{i}. {p}")
         return True
     else:
-        print("\nEl paciente no existe")
+        print("\nNo existen pacientes con ese nombre")
         return False
 
 
@@ -657,7 +659,7 @@ def cambiar_tipo_de_paciente(centro, paciente_viejo):
             centro.lista_pacientes[i] = nuevo_paciente
             break
 
-    #guardar_datos(centro)
+    # guardar_datos(centro)
     print(f"\nLa especialidad del paciente ahora es {nuevo_paciente.devolver_tipo()}")
     print()
     print(nuevo_paciente)
