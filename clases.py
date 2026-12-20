@@ -175,15 +175,17 @@ class Hospital:
                 return nombre
 
 
-    def validar_paciente(self, pacientes):
+    def validar_paciente(self):
         while True:
             nombre = (
                 validar_nombre("\nIntroduzca el nombre del paciente: ").strip().title()
             )
-            if any(m.nombre == nombre for m in pacientes):
-                return None
-            else:
-                return nombre
+            self.cursor.execute("SELECT 1 FROM Pacientes WHERE nombre = ? LIMIT 1", (nombre,))
+            fila = self.cursor.fetchone()
+            if fila:
+                continue
+            return self.cursor.fetchone()
+                
 
     def buscar_paciente_por_nombre(self, nombre):
         self.cursor.execute("SELECT * FROM Pacientes WHERE nombre LIKE ? ORDER BY nombre ASC", (f"%{nombre}%",))
