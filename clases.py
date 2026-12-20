@@ -161,7 +161,7 @@ class Hospital:
     def comprobar_si_hay_datos_en_la_bd_pacientes(self):
         self.cursor.execute("SELECT COUNT(*) FROM Pacientes")
         pacientes = self.cursor.fetchone()[0]
-        return pacientes > 0
+        return pacientes
     
 
     def validar_medico(self):
