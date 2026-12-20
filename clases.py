@@ -232,6 +232,7 @@ class Hospital:
         self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
         ordenados = self.cursor.fetchall()
         contactos = [self.reconstruir_pacientes(fila) for fila in ordenados]
+        print()
         for i, pac in enumerate(contactos, start=1):
             print(f"{i}. {pac}")
         print(f"\nTotal de pacientes en la base de datos: {cantidad_de_pacientes}")
