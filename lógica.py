@@ -226,7 +226,7 @@ def ingresar_paciente_aspirante(nombre, centro: Hospital):
     sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
         nombre, centro
     )
-    aspirante = Paciente(grado, nombre, sexo, edad, ci, direccion, entidad, tipo_de_paciente)
+    aspirante = Paciente(tipo_de_paciente, entidad, grado, nombre, sexo, edad, ci, direccion)
     centro.guardar_pacientes_en_db(aspirante)
     print(
         f"\nSe ha añadido a: {aspirante}"

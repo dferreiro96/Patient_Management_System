@@ -31,7 +31,7 @@ class Paciente:
 
     def __str__(self):
         historia_a_mostrar = self.historia if self.historia != None else "Aspirante"
-        return f"Paciente: {self.tipo_de_paciente} {self.grado_militar} {self.nombre}, Sexo {self.sexo}, {self.edad} años de edad. Entidad: {self.entidad}. Historia clínica: {historia_a_mostrar}"
+        return f"Paciente {self.tipo_de_paciente} {self.grado_militar} {self.nombre}, Sexo {self.sexo}, {self.edad} años de edad. Entidad: {self.entidad}. Historia clínica: {historia_a_mostrar}"
 
 
 class Medico:
@@ -92,24 +92,26 @@ class Hospital:
                                 nombre,
                                 sexo,
                                 edad,
-                                carne__de_identidad,
+                                carne_de_identidad,
                                 direccion,
                                 historia
                                 ) VALUES (?,?,?,?,?,?,?,?,?)
                             
                             """,
             (
-                {paciente.tipo_de_paciente},
-                {paciente.entidad},
-                {paciente.grado_militar},
-                {paciente.nombre},
-                {paciente.sexo},
-                {paciente.edad},
-                {paciente.carne_de_identidad},
-                {paciente.direccion},
-                {paciente.historia},
+                paciente.tipo_de_paciente,
+                paciente.entidad,
+                paciente.grado_militar,
+                paciente.nombre,
+                paciente.sexo,
+                paciente.edad,
+                paciente.carne_de_identidad,
+                paciente.direccion,
+                paciente.historia,
             ),
         )
+        self.conexion.commit()
+        return True
 
     def descargar_datos_de_pacientes(self):
         self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
