@@ -130,7 +130,7 @@ def escoger_tropas():
         grado = "Civil"
         return grado
 
-def tipo_de_paciente_aspirante():
+def pedir_tipo_de_paciente_aspirante():
     menu_tipo_de_paciente_aspirante()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     clase_pacientes = {
@@ -223,7 +223,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
 
 
 def ingresar_paciente_aspirante(nombre, centro: Hospital):
-
+    tipo_de_paciente = pedir_tipo_de_paciente_aspirante()
     sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
         nombre, centro
     )
