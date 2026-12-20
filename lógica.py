@@ -261,7 +261,7 @@ def ingresar_paciente(nombre, centro: Hospital):
 
 
 def gestionar_busqueda_de_pacientes(centro: Hospital):
-    if not centro.lista_pacientes:
+    if not centro.comprobar_si_hay_datos_en_la_bd_pacientes():
         print("\nNo existe registro de pacientes")
         return False
     else:

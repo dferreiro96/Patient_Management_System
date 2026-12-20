@@ -49,7 +49,12 @@ def pedir_sexo():
 
 
 def pedir_nombre():
-    return input("\nNombre: ").title().strip()
+    while True:
+        nombre =  input("\nNombre: ").title().strip()
+        if nombre:
+            return nombre
+        else:
+            print("\nDebe introducir un nombre válido")
 
 
 def pedir_numero_historia_clinica():
