@@ -211,7 +211,9 @@ class Hospital:
     def buscar_paciente_por_ci(self, ci):
         self.cursor.execute("SELECT * FROM Pacientes WHERE carne_de_identidad = ? LIMIT 1", (ci,))
         fila = self.cursor.fetchone()
-        return self.reconstruir_pacientes(fila) is not None
+        if fila:
+            return self.reconstruir_pacientes(fila)
+        return None
 
     def mostrar_medicos_ordenados_por_especialidad(self):
         self.lista_medicos.sort(key=lambda x: x.especialidad)
@@ -226,8 +228,10 @@ class Hospital:
         print(f"\nTotal de especialistas: {len(self.lista_medicos)}")
 
     def mostrar_pacientes_ordenados_por_nombre(self):
-        ordenados = sorted(self.lista_pacientes, key=lambda x: x.nombre)
-        for i, pac in enumerate(ordenados, start=1):
+        self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
+        ordenados = self.cursor.fetchall()
+        contactos = [self.reconstruir_pacientes(fila) for fila in ordenados]
+        for i, pac in enumerate(contactos, start=1):
             print(f"{i}. {pac}")
         print(f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}")
 
