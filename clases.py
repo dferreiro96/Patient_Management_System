@@ -182,7 +182,7 @@ class Hospital:
                 return nombre
 
     def buscar_paciente_por_nombre(self, nombre):
-        self.cursor.execute("SELECT * FROM Pacientes WHERE nombre = ?", (nombre,))
+        self.cursor.execute("SELECT * FROM Pacientes WHERE nombre = ? ORDER BY nombre ASC", (nombre,))
         filas = self.cursor.fetchall()
         return [self.reconstruir_pacientes(fila) for fila in filas]
 
