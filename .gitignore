@@ -4,4 +4,4 @@ __pycache__/
 *.csv
 .coverage
 htmlcov/
-.db
+*.db
