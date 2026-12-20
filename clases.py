@@ -1,5 +1,4 @@
-import json
-import shutil
+import sqlite3
 
 from utilidades import validar_nombre
 
@@ -52,7 +51,27 @@ class Hospital:
     def __init__(self):
 
         self.nombre = "CEMAS"
-        self.lista_pacientes, self.lista_medicos = [],[] #self.descargar_datos()
+        self.conexion = sqlite3.connect("Hospital.db")
+        self.conexion.row_factory = sqlite3.Row
+        self.cursor = self.conexion.cursor()
+        self.crear_tabla_pacientes()
+        self.crear_tabla_medicos()
+        
+    def crear_tabla_pacientes(self):
+        self.cursor.execute("""
+                            CREATE TABLE IF NOT EXISTS Pacientes(
+                                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                tipo_de_paciente TEXT NOT NULL,
+                                entidad TEXT NOT NULL,
+                                grado TEXT NOT NULL,
+                                nombre TEXT NOT NULL,
+                                sexo TEXT NOT NULL,
+                                edad INTEGER NOT NULL,
+                                carne_de_identidad TEXT UNIQUE NOT NULL,
+                                direccion TEXT NOT NULL,
+                                historia TEXT UNIQUE
+                            )
+                            """)
 
     def comprobar_nombre_paciente(self, nombre):
         return bool(any(nombre == paciente.nombre for paciente in self.lista_pacientes))
