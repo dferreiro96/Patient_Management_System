@@ -239,8 +239,7 @@ def ingresar_paciente_anual(nombre, centro: Hospital):
     )
     historia = pedir_historia_clinica(centro)
     anual = Paciente(grado, nombre, sexo, edad, ci, direccion, entidad, tipo_de_paciente, historia)
-    centro.añadir_paciente(anual)
-    #guardar_datos(centro)
+    centro.guardar_pacientes_en_db(anual)
     print(
         f"\nSe ha añadido a: {anual}"
     )
