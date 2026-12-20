@@ -162,11 +162,6 @@ class Hospital:
             else:
                 return nombre
 
-    def añadir_medico(self, nuevo_medico):
-        self.lista_medicos.append(nuevo_medico)
-
-    def añadir_paciente(self, nuevo_paciente):
-        self.lista_pacientes.append(nuevo_paciente)
 
     def validar_paciente(self, pacientes):
         while True:
