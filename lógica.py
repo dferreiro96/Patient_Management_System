@@ -210,9 +210,9 @@ def seleccionar_grados_armada():
     return grados[opcion - 1]
 
 
-def gestionar_ingresar_paciente(centro: Hospital):
+def gestionar_ingresar_paciente(centro: Hospital, pacientes):
     while True:
-        nombre = centro.validar_paciente()
+        nombre = centro.validar_paciente(pacientes)
         if nombre is not None:
             ingresar_paciente(nombre, centro)
             return True
@@ -663,12 +663,13 @@ def cambiar_tipo_de_paciente(centro, paciente_viejo):
     print(nuevo_paciente)
 
 
-def modulo_pacientes(centro):
+def modulo_pacientes(centro: Hospital):
+    pacientes = centro.descargar_datos_de_pacientes()
     menu_inicial_pacientes()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6])
     match opcion:
         case 1:
-            gestionar_ingresar_paciente(centro)
+            gestionar_ingresar_paciente(centro, pacientes)
             return True
         case 2:
             gestionar_busqueda_de_pacientes(centro)

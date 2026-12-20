@@ -85,27 +85,32 @@ class Hospital:
     def descargar_datos_de_pacientes(self):
         self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
         filas = self.cursor.fetchall()
-        return [self.reconstruir_pacientes(fila) for fila in filas] 
-            
+        return [self.reconstruir_pacientes(fila) for fila in filas]
+
     def reconstruir_pacientes(self, fila):
-            if "Asp" in fila["tipo_de_paciente"]:
-                historia = None
-            historia = fila["historia"]
-            tipo_de_paciente = fila["tipo_de_paciente"]
-            entidad = fila["entidad"]
-            grado = fila["grado"]
-            nombre = fila["nombre"]
-            sexo = ["sexo"]
-            edad = fila["edad"]
-            carne_id = fila["carne_de_identidad"]    
-            direccion = fila["direccion"]
-            paciente = Paciente(tipo_de_paciente, entidad, grado, nombre, sexo, edad, carne_id, direccion, historia)
-            return paciente
-            
-            
-            
-            
-            
+        if "Asp" in fila["tipo_de_paciente"]:
+            historia = None
+        historia = fila["historia"]
+        tipo_de_paciente = fila["tipo_de_paciente"]
+        entidad = fila["entidad"]
+        grado = fila["grado"]
+        nombre = fila["nombre"]
+        sexo = ["sexo"]
+        edad = fila["edad"]
+        carne_id = fila["carne_de_identidad"]
+        direccion = fila["direccion"]
+        paciente = Paciente(
+            tipo_de_paciente,
+            entidad,
+            grado,
+            nombre,
+            sexo,
+            edad,
+            carne_id,
+            direccion,
+            historia,
+        )
+        return paciente
 
     def comprobar_nombre_paciente(self, nombre):
         return bool(any(nombre == paciente.nombre for paciente in self.lista_pacientes))
@@ -134,12 +139,12 @@ class Hospital:
     def añadir_paciente(self, nuevo_paciente):
         self.lista_pacientes.append(nuevo_paciente)
 
-    def validar_paciente(self):
+    def validar_paciente(self, pacientes):
         while True:
             nombre = (
                 validar_nombre("\nIntroduzca el nombre del paciente: ").strip().title()
             )
-            if any(m.nombre == nombre for m in self.lista_pacientes):
+            if any(m.nombre == nombre for m in pacientes):
                 return None
             else:
                 return nombre
