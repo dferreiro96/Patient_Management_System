@@ -56,7 +56,7 @@ class Hospital:
         self.cursor = self.conexion.cursor()
         self.crear_tabla_pacientes()
         self.crear_tabla_medicos()
-        
+
     def crear_tabla_pacientes(self):
         self.cursor.execute("""
                             CREATE TABLE IF NOT EXISTS Pacientes(
@@ -70,6 +70,15 @@ class Hospital:
                                 carne_de_identidad TEXT UNIQUE NOT NULL,
                                 direccion TEXT NOT NULL,
                                 historia TEXT UNIQUE
+                            )
+                            """)
+
+    def crear_tabla_medicos(self):
+        self.cursor.execute("""
+                            CREATE TABLE IF NOT EXISTS Especialistas(
+                                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                nombre TEXT NOT NULL,
+                                especialidad TEXT NOT NULL
                             )
                             """)
 
@@ -161,7 +170,6 @@ class Hospital:
             print(f"{i}. {pac}")
         print(f"\nTotal de pacientes en la base de datos: {len(self.lista_pacientes)}")
 
-
     def mostrar_resumen(self):
         print("\n_____RESUMEN______")
         print(f"\n{self.nombre}\n")
@@ -178,57 +186,57 @@ class Hospital:
         repetido = self.comprobar_nombre_paciente(nuevo_nombre)
         if not repetido:
             paciente.nombre = nuevo_nombre
-            #guardar_datos(centro)
+            # guardar_datos(centro)
             return True
         return False
 
     def modificar_entidad(self, centro, paciente, nuevo_entidad):
         paciente.entidad = nuevo_entidad
-        #guardar_datos(centro)
+        # guardar_datos(centro)
         return True
 
     def modificar_especialidad_medica(self, centro, medico, nueva_especialidad):
         medico.especialidad = nueva_especialidad
-        #guardar_datos(centro)
+        # guardar_datos(centro)
         return True
 
     def modificar_historia(self, centro, paciente, nueva_historia):
         paciente.historia = nueva_historia
-        #guardar_datos(centro)
+        # guardar_datos(centro)
         return True
 
     def modificar_ci(self, centro, paciente, nuevo_ci):
         paciente.carne_de_identidad = nuevo_ci
-        #guardar_datos(centro)
+        # guardar_datos(centro)
         return True
 
     def modificar_grado(self, centro, paciente, nuevo_grado):
         paciente.grado_militar = nuevo_grado
-        #guardar_datos(centro)
+        # guardar_datos(centro)
         return True
 
     def modificar_direccion(self, centro, paciente, nueva_direccion):
         paciente.direccion = nueva_direccion
-        #guardar_datos(centro)
+        # guardar_datos(centro)
         return True
 
     def eliminar_pacientes(self, retorno, centro):
         if retorno:
             self.lista_pacientes.clear()
-            #guardar_datos(centro)
+            # guardar_datos(centro)
             return True
         return False
 
     def eliminar_paciente_por_nombre(self, contacto, retorno, centro):
         if retorno:
             self.lista_pacientes.remove(contacto)
-            #guardar_datos(centro)
+            # guardar_datos(centro)
             return True
         return False
 
     def eliminar_especialista_por_nombre(self, contacto, retorno, centro):
         if retorno:
             self.lista_medicos.remove(contacto)
-            #guardar_datos(centro)
+            # guardar_datos(centro)
             return True
         return False
