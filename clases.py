@@ -85,11 +85,9 @@ class Hospital:
     def descargar_datos_de_pacientes(self):
         self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
         filas = self.cursor.fetchall()
-        for fila in filas:
+        return [self.reconstruir_pacientes(fila) for fila in filas] 
             
-            
-    def reconstruir_pacientes(self, filas):
-        for fila in filas:
+    def reconstruir_pacientes(self, fila):
             if "Asp" in fila["tipo_de_paciente"]:
                 historia = None
             historia = fila["historia"]
