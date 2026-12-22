@@ -331,6 +331,7 @@ def editar_nombre(centro: Hospital, paciente):
     if se_modifico_el_nombre:
         print(f"\nEl nombre del paciente ahora es {nuevo_nombre}\n"
         )
+        paciente.nombre = nuevo_nombre
         print(paciente)
         return True
     print("\nRegresando al menú principal")
