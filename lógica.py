@@ -438,8 +438,8 @@ def gestionar_editar_pacientes(centro: Hospital):
         if opcion:
             print(f"\nHa seleccionado a {pacientes[opcion - 1]}")
             menu_editar_por()
-            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
-            match opcion:
+            editar = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
+            match editar:
                 case 1:
                     editar_nombre(centro, pacientes[opcion - 1])
                     return True
