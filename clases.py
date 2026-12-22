@@ -127,8 +127,8 @@ class Hospital:
     
     def comprobar_si_ci_repetido(self, ci):
         self.cursor.execute("SELECT 1 FROM Pacientes WHERE carne_de_identidad = ? LIMIT 1", (ci,))
-        fila = self.cursor.fetchone()
-        return self.reconstruir_pacientes(fila) is not None
+        return self.cursor.fetchone() is not None
+
 
     def reconstruir_pacientes(self, fila):
         if "Asp" in fila["tipo_de_paciente"]:
