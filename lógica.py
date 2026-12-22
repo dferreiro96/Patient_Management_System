@@ -368,6 +368,8 @@ def editar_historia(centro: Hospital, paciente):
             return True
         print("\nRegresando al menú principal")
         return False
+    print("\nA este paciente no se le puede asignar un número de HC")
+    return False
 
 
 
