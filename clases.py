@@ -159,8 +159,8 @@ class Hospital:
 
     def comprobar_nombre_paciente(self, nombre):
         self.cursor.execute("SELECT 1 FROM Pacientes WHERE nombre = ? LIMIT 1", (nombre,))
-        fila = self.cursor.fetchone()
-        return self.reconstruir_pacientes(fila) is not None
+        return self.cursor.fetchone() is not None
+
 
     def comprobar_carne_de_identidad(self, ci):
         return bool(
