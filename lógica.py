@@ -396,39 +396,45 @@ def mostrar_la_verdadera_lista_de_pacientes(pacientes):
         )
     return True
 
+def seleccionar_pacientes(pacientes):
+    print("0. Cancelar")
+    opcion = escoger_opcion("\nSeleccionar paciente: ", range(len(pacientes) + 1))
+    if opcion == 0:
+        return None
+    return opcion
+
 
 def gestionar_editar_pacientes(centro: Hospital):
     ok, pacientes = busqueda_de_pacientes_por_nombre(centro)
     if ok:
         mostrar_la_verdadera_lista_de_pacientes(pacientes)
-        print("0. Cancelar")
-        opcion = escoger_opcion("\nSeleccionar paciente: ", range(len(pacientes) + 1))
-        if opcion == 0:
-            return False
-        print(f"\nHa seleccionado a {pacientes[opcion - 1]}")
-        menu_editar_por()
-        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
-        match opcion:
-            case 1:
-                editar_nombre(centro, pacientes[opcion - 1])
-                return True
-            case 2:
-                editar_historia(centro, paciente)
-                return True
-            case 3:
-                editar_ci(centro, paciente)
-                return True
-            case 4:
-                editar_direccion(centro, paciente)
-                return True
-            case 5:
-                editar_tropas(centro, paciente)
-                return True
-            case 6:
-                cambiar_tipo_de_paciente(centro, paciente)
-                return True
-            case 8:
-                return False
+        opcion = seleccionar_pacientes(pacientes)
+        if opcion:
+            print(f"\nHa seleccionado a {pacientes[opcion - 1]}")
+            menu_editar_por()
+            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
+            match opcion:
+                case 1:
+                    editar_nombre(centro, pacientes[opcion - 1])
+                    return True
+                case 2:
+                    editar_historia(centro, paciente)
+                    return True
+                case 3:
+                    editar_ci(centro, paciente)
+                    return True
+                case 4:
+                    editar_direccion(centro, paciente)
+                    return True
+                case 5:
+                    editar_tropas(centro, paciente)
+                    return True
+                case 6:
+                    cambiar_tipo_de_paciente(centro, paciente)
+                    return True
+                case 8:
+                    return False
+        return False        
     else:
         print(pacientes)
         return False
