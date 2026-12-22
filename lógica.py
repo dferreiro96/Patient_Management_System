@@ -327,7 +327,7 @@ def gestionar_mostrar_especialistas(centro: Hospital):
 
 
 def editar_nombre(centro, paciente):
-    nuevo_nombre = pedir_nombre()
+    nuevo_nombre = pedir_nombre("\nNuevo nombre: ")
     modificar_generica(
         centro.modificar_nombre(centro, paciente, nuevo_nombre),
         "el nombre del paciente",
@@ -427,7 +427,7 @@ def gestionar_editar_pacientes(centro: Hospital):
 
 
 def gestionar_editar_especialistas(centro: Hospital):
-    nombre = pedir_nombre()
+    nombre = pedir_nombre("\nNombre: ")
     especialista = centro.buscar_especialista_por_nombre(nombre)
     if especialista is not None:
         print(f"\n{especialista}")
@@ -552,7 +552,7 @@ def eliminar_especialista(centro: Hospital):
         print("\nAún no ha registrado ningún especialista")
         return False
     else:
-        nombre = pedir_nombre()
+        nombre = pedir_nombre("\nNombre del especialista: ")
         especialista = centro.buscar_especialista_por_nombre(nombre)
         if especialista is not None:
             print(f"\n{especialista}")
