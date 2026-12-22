@@ -232,7 +232,7 @@ def comprobar_nombre(centro: Hospital):
             confirmacion = confirmar_añadir_nombre_repetido(nombre)
             if confirmacion:
                 return nombre
-            return None
+            continue
         return nombre
 
 
