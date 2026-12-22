@@ -336,8 +336,8 @@ def editar_nombre(centro: Hospital, paciente):
 
 def editar_historia(centro: Hospital, paciente):
     if "Asp" not in paciente.tipo_de_paciente:
-        nueva_historia = pedir_historia_clinica(centro, paciente)
-        se_modifico_la_historia = centro.modificar_nombre(paciente, nuevo_nombre)
+        nueva_historia = pedir_historia_clinica()
+        se_modifico_la_historia = centro.modificar_nombre(paciente, nueva_historia)
         if se_modifico_la_historia:
             print(f"\nEl nombre del paciente ahora es {nuevo_nombre}\n"
             )
