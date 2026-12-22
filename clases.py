@@ -153,7 +153,9 @@ class Hospital:
         return paciente
 
     def comprobar_nombre_paciente(self, nombre):
-        return bool(any(nombre == paciente.nombre for paciente in self.lista_pacientes))
+        self.cursor.execute("SELECT 1 FROM Pacientes WHERE nombre = ? LIMIT 1", (nombre,))
+        fila = self.cursor.fetchone()
+        return self.reconstruir_pacientes(fila) is not None
 
     def comprobar_carne_de_identidad(self, ci):
         return bool(
@@ -264,7 +266,7 @@ class Hospital:
         self.mostrar_pacientes_ordenados_por_nombre()
         return True
 
-    def modificar_nombre(self, centro, paciente, nuevo_nombre):
+    def modificar_nombre(self, paciente, nuevo_nombre):
         repetido = self.comprobar_nombre_paciente(nuevo_nombre)
         if not repetido:
             paciente.nombre = nuevo_nombre
