@@ -347,15 +347,6 @@ def editar_historia(centro: Hospital, paciente):
         print("\nRegresando al menú principal")
         return False
 
-def editar_historia(centro, paciente):
-    nueva_historia = pedir_historia_clinica(centro)
-    modificar_generica(
-        centro.modificar_historia(centro, paciente, nueva_historia),
-        "el número de historia clínica",
-        "ese número de historia clínica",
-    )
-    print(paciente)
-    return True
 
 
 def editar_ci(centro, paciente):
