@@ -1,6 +1,7 @@
 import sqlite3
 
 from utilidades import validar_nombre
+from lógica import confirmar_añadir_nombre_repetido
 
 
 class Paciente:
@@ -273,9 +274,13 @@ class Hospital:
     def modificar_nombre(self, paciente, nuevo_nombre):
         repetido = self.comprobar_nombre_paciente(nuevo_nombre)
         if repetido:
-            confirmar_añadir_nombre_repetido()
-            return False
+            confirmacion = confirmar_añadir_nombre_repetido(nuevo_nombre)
+            if confirmacion:
+                self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nuevo_nombre, paciente.id))
+                self.conexion.commit()
+                return True
         self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nuevo_nombre, paciente.id))
+        self.conexion.commit()
         return True
 
 
