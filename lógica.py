@@ -411,7 +411,7 @@ def gestionar_editar_pacientes(centro: Hospital):
         opcion = seleccionar_pacientes(pacientes)
         if opcion:
             print(f"\nHa seleccionado a {pacientes[opcion - 1]}")
-            centro.cursor.execute("SELECT id FROM Pacientes WHERE id = ?", (f"{pacientes[opcion - 1].id}",))
+            centro.cursor.execute("SELECT id FROM Pacientes WHERE id = ?", (f"{pacientes[opcion - 1].carne_de_identidad}",))
             fila = centro.cursor.fetchone()
             id_paciente = fila["id"]
             print(id_paciente)
