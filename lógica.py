@@ -402,7 +402,7 @@ def mostrar_la_verdadera_lista_de_pacientes(pacientes):
 def gestionar_editar_pacientes(centro: Hospital):
     ok, pacientes = busqueda_de_pacientes_por_nombre(centro)
     if ok:
-        
+        mostrar_la_verdadera_lista_de_pacientes(pacientes)
         print("0. Cancelar")
         opcion = escoger_opcion("\nSeleccionar paciente: ", range(len(pacientes) + 1))
         if opcion == 0:
