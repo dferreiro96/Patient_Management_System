@@ -213,6 +213,7 @@ def seleccionar_grados_armada():
 def gestionar_ingresar_paciente(centro: Hospital):
     menu_agregar_paciente()
     opcion = escoger_opcion("\nOpción: ", [1,2,3])
+    nombre = comprobar_nombre(centro)
     if opcion == 1:
         ingresar_paciente_aspirante(nombre, centro)
         return True
