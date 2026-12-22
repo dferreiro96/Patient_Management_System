@@ -211,25 +211,30 @@ def seleccionar_grados_armada():
 
 
 def gestionar_ingresar_paciente(centro: Hospital):
+    menu_agregar_paciente()
+    opcion = escoger_opcion("\nOpción: ", [1,2,3])
+    if opcion == 1:
+        ingresar_paciente_aspirante(nombre, centro)
+        return True
+    elif opcion == 2:
+        ingresar_paciente_anual(nombre, centro)
+        return True
+    else:
+        return False
+
+
+
+def comprobar_nombre(centro: Hospital):
     while True:
         nombre = validar_nombre("\nNombre: ")
-        nombre = centro.validar_paciente()
+        repetido = centro.validar_paciente(nombre)
         if repetido:
             confirmacion = confirmar_añadir_nombre_repetido(nombre)
             if confirmacion:
-                centro.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nombre, paciente.id))
-                centro.conexion.commit()
-                return True
-            return False
-        centro.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nombre, paciente.id))
-        centro.conexion.commit()
-        #return True
-        nombre = centro.validar_paciente()
-        if not nombre:
-            ingresar_paciente(nombre, centro)
-            return True
-        else:
-            print("\nYa registrado previamente")
+                return nombre
+            return None
+        return nombre
+
 
 
 def ingresar_paciente_aspirante(nombre, centro: Hospital):
