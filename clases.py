@@ -292,13 +292,9 @@ class Hospital:
         from lógica import historia_repetida
         repetido = self.comprobar_historia_clinica(nueva_historia)
         if repetido:
-            confirmacion = historia_repetida(nueva_historia)
-            if confirmacion:
-                self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nueva_historia, paciente.id))
-                self.conexion.commit()
-                return True
+            historia_repetida(nueva_historia)
             return False
-        self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nueva_historia, paciente.id))
+        self.cursor.execute("UPDATE Pacientes SET historia = ? WHERE id = ?", (nueva_historia, paciente.id))
         self.conexion.commit()
         return True
 
