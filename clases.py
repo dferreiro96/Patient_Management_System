@@ -290,7 +290,7 @@ class Hospital:
     
     def modificar_historia(self, paciente, nueva_historia):
         from lógica import confirmar_añadir_nombre_repetido
-        repetido = self.comprobar_nombre_paciente(nueva_historia)
+        repetido = self.comprobar_historia_clinica(nueva_historia)
         if repetido:
             confirmacion = confirmar_añadir_nombre_repetido(nueva_historia)
             if confirmacion:
