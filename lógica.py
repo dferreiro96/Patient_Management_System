@@ -327,13 +327,17 @@ def gestionar_mostrar_especialistas(centro: Hospital):
 
 def editar_nombre(centro: Hospital, paciente):
     nuevo_nombre = pedir_nombre("\nNuevo nombre: ")
-    modificar_generica(
-        centro.modificar_nombre( paciente, nuevo_nombre),
-        "el nombre del paciente",
-        "ese nombre",
-    )
-    print(paciente)
-    return True
+    se_modifico_el_nombre = centro.modificar_nombre(paciente, nuevo_nombre)
+    if se_modifico_el_nombre:
+        modificar_generica(
+            centro.modificar_nombre( paciente, nuevo_nombre),
+            "el nombre del paciente",
+            "ese nombre",
+        )
+        print(paciente)
+        return True
+    print("\nRegresando al menú principal")
+    return False
 
 
 def editar_historia(centro, paciente):
