@@ -486,7 +486,7 @@ def buscar_paciente_por_ci(centro: Hospital):
 
 
 def busqueda_de_pacientes_por_nombre(centro: Hospital):
-    nombre = pedir_nombre()
+    nombre = pedir_nombre("\nNombre del paciente: ")
     pacientes = centro.buscar_paciente_por_nombre(nombre)
     if pacientes != []:
         return True, pacientes
@@ -495,7 +495,7 @@ def busqueda_de_pacientes_por_nombre(centro: Hospital):
 
 
 def busqueda_de_especialistas_por_nombre(centro: Hospital):
-    nombre = pedir_nombre()
+    nombre = pedir_nombre("\nNombre del especialista: ")
     especialista = centro.buscar_especialista_por_nombre(nombre)
     if especialista:
         print()
