@@ -227,7 +227,7 @@ def gestionar_ingresar_paciente(centro: Hospital):
 
 def comprobar_nombre(centro: Hospital):
     while True:
-        nombre = validar_nombre("\nNombre: ")
+        nombre = validar_nombre("\nNombre del paciente: ")
         repetido = centro.validar_paciente(nombre)
         if repetido:
             confirmacion = confirmar_añadir_nombre_repetido(nombre)
@@ -781,7 +781,7 @@ def exportar_datos(centro):
 def confirmar_añadir_nombre_repetido(nombre):
     print(f"\nEl nombre '{nombre}' ya existe en la base de datos.")
     while True:
-        opcion = input("¿Está seguro de que se trata de un paciente distinto? (s/n): ")
+        opcion = input("\n¿Está seguro de que se trata de un paciente distinto? (s/n): ")
         if opcion in ("s", "S"):
             return True
         elif opcion in ("n", "N"):

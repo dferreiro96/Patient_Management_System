@@ -33,7 +33,7 @@ class Paciente:
 
     def __str__(self):
         historia_a_mostrar = self.historia if self.historia != None else "Aspirante"
-        return f"Paciente {self.tipo_de_paciente:<12} | {self.grado_militar:<10} | {self.nombre:<10} | Sexo {self.sexo:<1} | {self.edad:<3} años de edad | Entidad: {self.entidad:<8} | Historia clínica: {historia_a_mostrar:<6}"
+        return f"Paciente {self.tipo_de_paciente:<9} | Grado: {self.grado_militar:<9} | Nombre: {self.nombre:<10} | Sexo {self.sexo:<1} | {self.edad:<2} años de edad | Entidad: {self.entidad:<8} | Historia clínica: {historia_a_mostrar:<6}"
 
 
 class Medico:

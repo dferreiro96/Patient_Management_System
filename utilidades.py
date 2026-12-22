@@ -1,6 +1,6 @@
 def validar_nombre(mensaje):
     while True:
-        nombre = pedir_texto(mensaje)
+        nombre = pedir_texto(mensaje) .title()
         if len(nombre) < 3 or any(c.isdigit() for c in nombre):
             print(
                 "\nEl nombre debe tener más de 3 caracteres, y contener únicamente letras."
