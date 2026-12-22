@@ -269,8 +269,15 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
         menu_busqueda_de_pacientes()
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
         if opcion == 1:
-            busqueda_de_pacientes_por_nombre(centro)
-            return True
+            ok, pacientes = busqueda_de_pacientes_por_nombre(centro)
+            if ok:
+                print()
+                for i, p in enumerate(pacientes, start=1):
+                    print(f"{i}. {p}")
+                return True
+            else:
+                print(pacientes)
+                return False
         elif opcion == 2:
             buscar_paciente_por_ci(centro)
             return True
