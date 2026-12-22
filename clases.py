@@ -3,7 +3,6 @@ import sqlite3
 from utilidades import validar_nombre
 
 
-
 class Paciente:
     def __init__(
         self,
@@ -34,7 +33,7 @@ class Paciente:
 
     def __str__(self):
         historia_a_mostrar = self.historia if self.historia != None else "Aspirante"
-        return f"Paciente {self.tipo_de_paciente} {self.grado_militar} {self.nombre}, Sexo {self.sexo}, {self.edad} años de edad. Entidad: {self.entidad}. Historia clínica: {historia_a_mostrar}"
+        return f"Paciente {self.tipo_de_paciente:<8} | {self.grado_militar:<10} | {self.nombre:<10} | Sexo {self.sexo:<2} | {self.edad:<3} años de edad | Entidad: {self.entidad:<8} | Historia clínica: {historia_a_mostrar:<6}"
 
 
 class Medico:
