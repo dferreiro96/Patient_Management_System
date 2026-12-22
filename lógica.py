@@ -435,7 +435,7 @@ def gestionar_editar_especialistas(centro: Hospital):
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
         match opcion:
             case 1:
-                nuevo_nombre = pedir_nombre()
+                nuevo_nombre = pedir_nombre("\nNuevo nombre: ")
                 modificar_generica(
                     centro.modificar_nombre(centro, especialista, nuevo_nombre),
                     "el nombre del especialista",
