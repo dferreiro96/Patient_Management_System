@@ -122,8 +122,8 @@ class Hospital:
         filas = self.cursor.fetchall()
         return [self.reconstruir_pacientes(fila) for fila in filas]
     
-    def comprobar_si_nombre_repetido(self, nombre):
-        self.cursor.execute("SELECT 1 FROM Pacientes WHERE nombre = ? LIMIT 1", (nombre,))
+    def comprobar_si_ci_repetido(self, ci):
+        self.cursor.execute("SELECT 1 FROM Pacientes WHERE carne_de_identidad = ? LIMIT 1", (ci,))
         fila = self.cursor.fetchone()
         return self.reconstruir_pacientes(fila) is not None
 
