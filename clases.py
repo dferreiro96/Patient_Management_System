@@ -289,10 +289,10 @@ class Hospital:
         return True
     
     def modificar_historia(self, paciente, nueva_historia):
-        from lógica import confirmar_añadir_nombre_repetido
+        from lógica import historia_repetida
         repetido = self.comprobar_historia_clinica(nueva_historia)
         if repetido:
-            confirmacion = confirmar_añadir_nombre_repetido(nueva_historia)
+            confirmacion = historia_repetida(nueva_historia)
             if confirmacion:
                 self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nueva_historia, paciente.id))
                 self.conexion.commit()

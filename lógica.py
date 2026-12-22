@@ -778,6 +778,6 @@ def confirmar_añadir_nombre_repetido(nombre):
             
 def historia_repetida(historia):
     print(f"\nLa historia clínica '{historia}' ya existe en la base de datos.")
-    return True
+    return False
 
             
