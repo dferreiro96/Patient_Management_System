@@ -39,8 +39,7 @@ from utilidades import (
 )
 
 
-def pedir_historia_clinica(centro: Hospital):
-    pacientes = centro.descargar_datos_de_pacientes()
+def pedir_historia_clinica():
     while True:
         try:
             historia = int(input("\nHistoria clínica: "))
@@ -50,10 +49,8 @@ def pedir_historia_clinica(centro: Hospital):
         if historia < 0 or historia > 100000:
             print("No válido")
             continue
-        elif any(str(historia) == str(p.historia) for p in pacientes):
-            print("Ya existe un paciente registrado con esa HC")
-            continue
         return str(historia)
+
 
 
 def pedir_ci(centro: Hospital):
@@ -337,6 +334,18 @@ def editar_nombre(centro: Hospital, paciente):
     print("\nRegresando al menú principal")
     return False
 
+def editar_historia(centro: Hospital, paciente):
+    if "Asp" not in paciente.tipo_de_paciente:
+        nueva_historia = pedir_historia_clinica(centro, paciente)
+        se_modifico_la_historia = centro.modificar_nombre(paciente, nuevo_nombre)
+        if se_modifico_la_historia:
+            print(f"\nEl nombre del paciente ahora es {nuevo_nombre}\n"
+            )
+            paciente.nombre = nuevo_nombre
+            print(paciente)
+            return True
+        print("\nRegresando al menú principal")
+        return False
 
 def editar_historia(centro, paciente):
     nueva_historia = pedir_historia_clinica(centro)
@@ -420,7 +429,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                     editar_nombre(centro, pacientes[opcion - 1])
                     return True
                 case 2:
-                    editar_historia(centro, paciente)
+                    editar_historia(centro, pacientes[opcion - 1])
                     return True
                 case 3:
                     editar_ci(centro, paciente)
