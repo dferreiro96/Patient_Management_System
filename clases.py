@@ -6,7 +6,6 @@ from utilidades import validar_nombre
 class Paciente:
     def __init__(
         self,
-        idp,
         tipo_de_paciente,
         entidad,
         grado_militar,
@@ -16,6 +15,7 @@ class Paciente:
         carne_de_identidad,
         direccion,
         historia=None,
+        idp = None
     ):
         self.id = idp
         self.tipo_de_paciente = tipo_de_paciente
@@ -132,6 +132,7 @@ class Hospital:
     def reconstruir_pacientes(self, fila):
         if "Asp" in fila["tipo_de_paciente"]:
             historia = None
+        idp = fila["id"]
         historia = fila["historia"]
         tipo_de_paciente = fila["tipo_de_paciente"]
         entidad = fila["entidad"]
@@ -151,6 +152,7 @@ class Hospital:
             carne_id,
             direccion,
             historia,
+            idp
         )
         return paciente
 
