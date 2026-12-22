@@ -279,6 +279,7 @@ class Hospital:
                 self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nuevo_nombre, paciente.id))
                 self.conexion.commit()
                 return True
+            return False
         self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nuevo_nombre, paciente.id))
         self.conexion.commit()
         return True
