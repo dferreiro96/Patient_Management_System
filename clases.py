@@ -190,10 +190,7 @@ class Hospital:
                 return nombre
 
 
-    def validar_paciente(self):
-        nombre = (
-            validar_nombre("\nIntroduzca el nombre del paciente: ").strip().title()
-        )
+    def validar_paciente(self, nombre):
         self.cursor.execute("SELECT 1 FROM Pacientes WHERE nombre = ? LIMIT 1", (nombre,))
         return self.cursor.fetchone() is not None
                 
