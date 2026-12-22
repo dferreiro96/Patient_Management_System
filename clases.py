@@ -161,6 +161,10 @@ class Hospital:
         return self.cursor.fetchone() is not None
 
 
+    def comprobar_historia_clinica(self, historia):
+        self.cursor.execute("SELECT 1 FROM Pacientes WHERE historia = ? LIMIT 1", (historia,))
+        return self.cursor.fetchone() is not None
+
     def comprobar_carne_de_identidad(self, ci):
         return bool(
             any(ci == paciente.carne_de_identidad for paciente in self.lista_pacientes)
@@ -281,6 +285,20 @@ class Hospital:
                 return True
             return False
         self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nuevo_nombre, paciente.id))
+        self.conexion.commit()
+        return True
+    
+    def modificar_historia(self, paciente, nueva_historia):
+        from lógica import confirmar_añadir_nombre_repetido
+        repetido = self.comprobar_nombre_paciente(nueva_historia)
+        if repetido:
+            confirmacion = confirmar_añadir_nombre_repetido(nueva_historia)
+            if confirmacion:
+                self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nueva_historia, paciente.id))
+                self.conexion.commit()
+                return True
+            return False
+        self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nueva_historia, paciente.id))
         self.conexion.commit()
         return True
 
