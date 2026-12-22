@@ -435,16 +435,17 @@ def gestionar_editar_pacientes(centro: Hospital):
     if ok:
         mostrar_la_verdadera_lista_de_pacientes(pacientes)
         opcion = seleccionar_pacientes(pacientes)
-        if opcion:
-            print(f"\nHa seleccionado a {pacientes[opcion - 1]}")
+        if opcion is not None:
+            seleccionado = pacientes[opcion - 1]
+            print(f"\nHa seleccionado a {seleccionado}")
             menu_editar_por()
             editar = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
             match editar:
                 case 1:
-                    editar_nombre(centro, pacientes[opcion - 1])
+                    editar_nombre(centro, seleccionado)
                     return True
                 case 2:
-                    editar_historia(centro, pacientes[opcion - 1])
+                    editar_historia(centro, seleccionado)
                     return True
                 case 3:
                     editar_ci(centro, paciente)
@@ -460,6 +461,7 @@ def gestionar_editar_pacientes(centro: Hospital):
                     return True
                 case 8:
                     return False
+        print("\nRegresando al menú principal")
         return False        
     else:
         print(pacientes)
