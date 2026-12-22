@@ -378,8 +378,7 @@ def editar_tropas(centro, paciente):
 
 
 def gestionar_editar_pacientes(centro: Hospital):
-    nombre = pedir_nombre()
-    paciente = centro.buscar_paciente_por_nombre(nombre)
+    busqueda_de_pacientes_por_nombre(centro)
     print(paciente)
     if paciente is not None:
         if paciente.devolver_tipo() != "Asp":
@@ -492,13 +491,9 @@ def busqueda_de_pacientes_por_nombre(centro: Hospital):
     nombre = pedir_nombre()
     pacientes = centro.buscar_paciente_por_nombre(nombre)
     if pacientes != []:
-        print()
-        for i, p in enumerate(pacientes, start=1):
-            print(f"{i}. {p}")
-        return True
+        return True, pacientes
     else:
-        print("\nNo existen pacientes con ese nombre")
-        return False
+        return False, "\nNo existen pacientes con ese nombre"
 
 
 def busqueda_de_especialistas_por_nombre(centro: Hospital):
