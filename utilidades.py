@@ -48,9 +48,9 @@ def pedir_sexo():
         return sexo
 
 
-def pedir_nombre():
+def pedir_nombre(mensaje):
     while True:
-        nombre =  input("\nNombre: ").title().strip()
+        nombre =  input(mensaje).title().strip()
         if nombre:
             return nombre
         else:

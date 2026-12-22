@@ -389,53 +389,40 @@ def editar_tropas(centro, paciente):
 
 
 def gestionar_editar_pacientes(centro: Hospital):
-    mostrar_lista_de_pacientes(centro)
-    print(paciente)
-    if paciente is not None:
-        if paciente.devolver_tipo() != "Asp":
-            menu_editar_por()
-            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
-            match opcion:
-                case 1:
-                    editar_nombre(centro, paciente)
-                    return True
-                case 2:
-                    editar_historia(centro, paciente)
-                    return True
-                case 3:
-                    editar_ci(centro, paciente)
-                    return True
-                case 4:
-                    editar_direccion(centro, paciente)
-                    return True
-                case 5:
-                    editar_tropas(centro, paciente)
-                    return True
-                case 6:
-                    cambiar_tipo_de_paciente(centro, paciente)
-                    return True
-                case 7:
-                    return False
-        else:
-            menu_editar_por_asp()
-            opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5])
-            match opcion:
-                case 1:
-                    editar_nombre(centro, paciente)
-                    return True
-                case 2:
-                    editar_ci(centro, paciente)
-                    return True
-                case 3:
-                    editar_tropas(centro, paciente)
-                    return True
-                case 4:
-                    editar_direccion(centro, paciente)
-                    return True
-                case 5:
+    ok, pacientes = busqueda_de_pacientes_por_nombre(centro)
+    if ok:
+        for i,p in enumerate(pacientes,start=1):
+            print(f"{i}. {p.nombre} | {p.tipo_de_paciente} | {p.entidad} | {p.edad} | {p.carne_de_identidad} | {p.historia}")
+        print("0. Cancelar")
+        opcion = escoger_opcion("\nSeleccionar paciente: ", [range(len(pacientes)+1)])
+        if opcion == 0:
+            return False
+        print(f"\nHa seleccionado al paciente {pacientes[opcion-1]}, {pacientes[opcion-1].tipo_de_paciente}")
+        menu_editar_por()
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
+        match opcion:
+            case 1:
+                editar_nombre(centro, paciente)
+                return True
+            case 2:
+                editar_historia(centro, paciente)
+                return True
+            case 3:
+                editar_ci(centro, paciente)
+                return True
+            case 4:
+                editar_direccion(centro, paciente)
+                return True
+            case 5:
+                editar_tropas(centro, paciente)
+                return True
+            case 6:
+                cambiar_tipo_de_paciente(centro, paciente)
+                return True
+            case 7:
                     return False
     else:
-        print("\nPaciente no existe")
+        print(pacientes)
         return False
 
 
