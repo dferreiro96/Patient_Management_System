@@ -266,10 +266,10 @@ def mostrar_lista_de_pacientes(centro):
         print()
         for i, p in enumerate(pacientes, start=1):
             print(f"{i}. {p}")
-        return True
+        return pacientes
     else:
         print(pacientes)
-        return False
+        return None
 
 
 def gestionar_busqueda_de_pacientes(centro: Hospital):
@@ -389,7 +389,7 @@ def editar_tropas(centro, paciente):
 
 
 def gestionar_editar_pacientes(centro: Hospital):
-    busqueda_de_pacientes_por_nombre(centro)
+    mostrar_lista_de_pacientes(centro)
     print(paciente)
     if paciente is not None:
         if paciente.devolver_tipo() != "Asp":
