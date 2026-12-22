@@ -530,7 +530,7 @@ def eliminar_paciente(centro: Hospital):
         print("\nAún no ha registrado ningún paciente")
         return False
     else:
-        nombre = pedir_nombre()
+        nombre = pedir_nombre("\nNombre del paciente: ")
         paciente = centro.buscar_paciente_por_nombre(nombre)
         if paciente is not None:
             retorno = confirmacion_borrar(
