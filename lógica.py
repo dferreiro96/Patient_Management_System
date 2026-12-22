@@ -329,10 +329,7 @@ def editar_nombre(centro: Hospital, paciente):
     nuevo_nombre = pedir_nombre("\nNuevo nombre: ")
     se_modifico_el_nombre = centro.modificar_nombre(paciente, nuevo_nombre)
     if se_modifico_el_nombre:
-        modificar_generica(
-            centro.modificar_nombre( paciente, nuevo_nombre),
-            "el nombre del paciente",
-            "ese nombre",
+        print(f"\nEl nombre del paciente ahora es {nuevo_nombre}"
         )
         print(paciente)
         return True
@@ -767,5 +764,5 @@ def confirmar_añadir_nombre_repetido(nombre):
         elif opcion in ("n", "N"):
             return False
         else:
-            print("\nNo válido")
+            print("\nNo válido\n")
             

@@ -274,7 +274,7 @@ class Hospital:
     def modificar_nombre(self, paciente, nuevo_nombre):
         from lógica import confirmar_añadir_nombre_repetido
         repetido = self.comprobar_nombre_paciente(nuevo_nombre)
-        if repetido:
+        if repetido is not None:
             confirmacion = confirmar_añadir_nombre_repetido(nuevo_nombre)
             if confirmacion:
                 self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nuevo_nombre, paciente.id))
