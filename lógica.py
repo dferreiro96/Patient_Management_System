@@ -266,10 +266,10 @@ def mostrar_lista_de_pacientes(centro):
         print()
         for i, p in enumerate(pacientes, start=1):
             print(f"{i}. {p}")
-        return pacientes
+        return True
     else:
         print(pacientes)
-        return None
+        return False
 
 
 def gestionar_busqueda_de_pacientes(centro: Hospital):
