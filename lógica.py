@@ -329,7 +329,7 @@ def editar_nombre(centro: Hospital, paciente):
     nuevo_nombre = pedir_nombre("\nNuevo nombre: ")
     se_modifico_el_nombre = centro.modificar_nombre(paciente, nuevo_nombre)
     if se_modifico_el_nombre:
-        print(f"\nEl nombre del paciente ahora es {nuevo_nombre}"
+        print(f"\nEl nombre del paciente ahora es {nuevo_nombre}\n"
         )
         print(paciente)
         return True
