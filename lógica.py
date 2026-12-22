@@ -280,8 +280,8 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
         menu_busqueda_de_pacientes()
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
         if opcion == 1:
-            
-            mostrar_lista_de_pacientes
+            mostrar_lista_de_pacientes(centro)
+            return True
         elif opcion == 2:
             buscar_paciente_por_ci(centro)
             return True
