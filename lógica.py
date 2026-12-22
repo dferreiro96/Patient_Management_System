@@ -260,6 +260,16 @@ def ingresar_paciente(nombre, centro: Hospital):
     else:
         return False
 
+def mostrar_lista_de_pacientes(ok, pacientes):
+    if ok:
+        print()
+        for i, p in enumerate(pacientes, start=1):
+            print(f"{i}. {p}")
+        return True
+    else:
+        print(pacientes)
+        return False
+
 
 def gestionar_busqueda_de_pacientes(centro: Hospital):
     if not centro.comprobar_si_hay_datos_en_la_bd_pacientes():
@@ -270,14 +280,7 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4])
         if opcion == 1:
             ok, pacientes = busqueda_de_pacientes_por_nombre(centro)
-            if ok:
-                print()
-                for i, p in enumerate(pacientes, start=1):
-                    print(f"{i}. {p}")
-                return True
-            else:
-                print(pacientes)
-                return False
+            
         elif opcion == 2:
             buscar_paciente_por_ci(centro)
             return True
