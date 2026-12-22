@@ -328,7 +328,7 @@ def gestionar_mostrar_especialistas(centro: Hospital):
 def editar_nombre(centro: Hospital, paciente):
     nuevo_nombre = pedir_nombre("\nNuevo nombre: ")
     modificar_generica(
-        centro.modificar_nombre(centro, paciente, nuevo_nombre),
+        centro.modificar_nombre( paciente, nuevo_nombre),
         "el nombre del paciente",
         "ese nombre",
     )
@@ -411,10 +411,6 @@ def gestionar_editar_pacientes(centro: Hospital):
         opcion = seleccionar_pacientes(pacientes)
         if opcion:
             print(f"\nHa seleccionado a {pacientes[opcion - 1]}")
-            centro.cursor.execute("SELECT id FROM Pacientes WHERE id = ?", (f"{pacientes[opcion - 1].carne_de_identidad}",))
-            fila = centro.cursor.fetchone()
-            id_paciente = fila["id"]
-            print(id_paciente)
             menu_editar_por()
             opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8])
             match opcion:

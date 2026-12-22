@@ -273,8 +273,10 @@ class Hospital:
     def modificar_nombre(self, paciente, nuevo_nombre):
         repetido = self.comprobar_nombre_paciente(nuevo_nombre)
         if repetido:
-            confirmar_añadir_nombre_repetido
-        self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE ")
+            confirmar_añadir_nombre_repetido()
+            return False
+        self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nuevo_nombre, paciente.id))
+        return True
 
 
     def modificar_entidad(self, centro, paciente, nuevo_entidad):
