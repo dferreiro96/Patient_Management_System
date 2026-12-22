@@ -121,6 +121,11 @@ class Hospital:
         self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
         filas = self.cursor.fetchall()
         return [self.reconstruir_pacientes(fila) for fila in filas]
+    
+    def comprobar_si_nombre_repetido(self, nombre):
+        self.cursor.execute("SELECT 1 FROM Pacientes WHERE nombre = ? LIMIT 1", (nombre,))
+        fila = self.cursor.fetchone()
+        return self.reconstruir_pacientes(fila) is not None
 
     def reconstruir_pacientes(self, fila):
         if "Asp" in fila["tipo_de_paciente"]:
