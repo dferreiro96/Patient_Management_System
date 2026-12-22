@@ -264,9 +264,7 @@ def ingresar_paciente(nombre, centro: Hospital):
 def mostrar_lista_de_pacientes(centro):
     ok, pacientes = busqueda_de_pacientes_por_nombre(centro)
     if ok:
-        print()
-        for i, p in enumerate(pacientes, start=1):
-            print(f"{i}. {p}")
+        mostrar_la_verdadera_lista_de_pacientes(pacientes)
         return True
     else:
         print(pacientes)
