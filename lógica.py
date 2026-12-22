@@ -391,13 +391,16 @@ def editar_tropas(centro, paciente):
 def gestionar_editar_pacientes(centro: Hospital):
     ok, pacientes = busqueda_de_pacientes_por_nombre(centro)
     if ok:
+        print()
         for i,p in enumerate(pacientes,start=1):
-            print(f"{i}. {p.nombre} | {p.tipo_de_paciente} | {p.entidad} | {p.edad} | {p.carne_de_identidad} | {p.historia}")
+            if p.historia is None:
+                p.historia = "Aspirante"
+            print(f"{i}. {p.grado_militar:<10} | {p.nombre:<10} | {p.tipo_de_paciente:<8} | Entidad: {p.entidad:<8} | Edad: {p.edad:<3} | CI: {p.carne_de_identidad:<11} | HC: {p.historia:<6}")
         print("0. Cancelar")
-        opcion = escoger_opcion("\nSeleccionar paciente: ", [range(len(pacientes)+1)])
+        opcion = escoger_opcion("\nSeleccionar paciente: ", range(len(pacientes)+1))
         if opcion == 0:
             return False
-        print(f"\nHa seleccionado al paciente {pacientes[opcion-1]}, {pacientes[opcion-1].tipo_de_paciente}")
+        print(f"\nHa seleccionado a {pacientes[opcion-1]}")
         menu_editar_por()
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7])
         match opcion:

@@ -42,7 +42,8 @@ def menu_editar_por():
     print("4. Editar dirección")
     print("5. Editar grado militar")
     print("6. Cambiar especialidad")
-    print("7. Salir")
+    print("7. Cambiar UM, Entidad o empresa")
+    print("8. Salir")
 
 
 def menu_editar_por_asp():
