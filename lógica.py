@@ -760,6 +760,12 @@ def exportar_datos(centro):
 
 def confirmar_añadir_nombre_repetido(nombre):
     print(f"\nEl nombre '{nombre}' ya existe en la base de datos.")
-    opcion = escoger_opcion("\n¿Está seguro que se trata de un paciente distinto?: (s/n)", ["s", "S", "N", "n"])
-    return opcion in ("s", "S")
-        
+    while True:
+        opcion = input("¿Está seguro de que se trata de un paciente distinto? (s/n): ")
+        if opcion in ("s", "S"):
+            return True
+        elif opcion in ("n", "N"):
+            return False
+        else:
+            print("\nNo válido")
+            
