@@ -49,7 +49,9 @@ def pedir_historia_clinica(centro: Hospital):
         if historia < 0 or historia > 100000:
             print("No válido")
             continue
-        if centro.comprobar_historia_clinica()
+        if centro.comprobar_historia_clinica(historia):
+            print("\nYa existe un paciente con esa HC")
+            continue
         return str(historia)
 
 
