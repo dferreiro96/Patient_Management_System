@@ -179,11 +179,12 @@ class Hospital:
                                     grado,
                                     nombre,
                                     sexo,
-                                    edad,
-                                    carne_de_identidad,
+                                    fecha_de_nacimiento,
                                     direccion,
+                                    carne_de_identidad,
+                                    fecha_de_ingreso,
                                     historia
-                                    ) VALUES (?,?,?,?,?,?,?,?,?)
+                                    ) VALUES (?,?,?,?,?,?,?,?,?,?)
                                 
                                 """,
                 (
@@ -192,17 +193,24 @@ class Hospital:
                     paciente.grado,
                     paciente.nombre,
                     paciente.sexo,
-                    paciente.edad,
-                    paciente.carne_de_identidad,
+                    paciente.fecha_de_nacimiento,
                     paciente.direccion,
+                    paciente.carne_de_identidad,
+                    paciente.fecha_de_ingreso,
                     paciente.historia,
                 ),
             )
             self.conexion.commit()
             return True
-        except sqlite3.IntegrityError:
-            print("\nYa existe un paciente con ese carné de identidad")
-            return False
+        except sqlite3.IntegrityError as e:
+            self.conexion.rollback()
+            error = str(e)
+            if "identidad" in error:
+                return False, "\nYa existe un paciente con ese carné de identidad"
+            elif "historia" in error:
+                return False, "\nYa existe un paciente con ese número de HC"
+            else:
+                return False, f"\nError de integridad en la base de datos: {error}"
 
     def descargar_datos_de_pacientes(self):
         self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
