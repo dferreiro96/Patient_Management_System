@@ -15,7 +15,8 @@ class Paciente:
         carne_de_identidad,
         direccion,
         historia=None,
-        idp = None
+        idp = None,
+        activo = 1
     ):
         self.id = idp
         self.tipo_de_paciente = tipo_de_paciente
@@ -27,6 +28,7 @@ class Paciente:
         self.carne_de_identidad = carne_de_identidad
         self.direccion = direccion
         self.historia = historia
+        self.activo = activo
 
     def mostrar_info(self):
         return self.nombre
