@@ -63,7 +63,7 @@ def pedir_ci(centro: Hospital):
         except ValueError:
             print("No válido")
             continue
-        if ci < (1010100000) or ci > 99123199999:
+        if len(str(ci)) != 11:
             print("No válido")
             continue
         if centro.comprobar_si_ci_repetido(ci):
@@ -170,18 +170,18 @@ def pedir_tipo_de_paciente():
     return tipos[opcion]
 
 
-def datos_generales_del_paciente(paciente: Paciente, centro: Hospital):
+def datos_generales_del_paciente(centro: Hospital):
     entidad = pedir_texto("\nEntidad: ")
     grado = escoger_tropas()
     sexo = escoger_sexo()
     direccion = pedir_texto("\nDirección: ")
-    ci = pedir_ci(centro)
     while True:
         try:
-            fecha_de_nacimiento = paciente.fecha_nacimiento_desde_carne(ci)
+            ci = pedir_ci(centro)
+            fecha_de_nacimiento = Paciente.fecha_nacimiento_desde_carne(ci)
+            break
         except ValueError:
             print("\nIntroduzca un carné de identidad válido")
-        break
     fecha_ultimo_chequeo = pedir_fecha_de_ultimo_chequeo()
     return entidad, grado, sexo, direccion, ci, fecha_de_nacimiento, fecha_ultimo_chequeo
 
