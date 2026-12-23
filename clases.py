@@ -101,7 +101,8 @@ class Paciente:
 
     def __str__(self):
         historia_a_mostrar = self.historia if self.historia != None else "Aspirante"
-        return f"Paciente {self.tipo_de_paciente:<9} | Grado: {self.grado:<9} | Nombre: {self.nombre:<10} | Sexo {self.sexo:<1} | {self.edad:<2} años | Entidad: {self.entidad:<8} | Fecha de último chequeo: {self.fecha_de_ingreso:<8} | Historia clínica: {historia_a_mostrar:<6}"
+        fecha_txt = self.fecha_de_ingreso.strftime("%d/%m/%Y")
+        return f"Paciente {self.tipo_de_paciente:<6} | Grado: {self.grado:<6} | Nombre: {self.nombre:<10} | Sexo {self.sexo:<1} | {self.edad:<2} años | Entidad: {self.entidad:<8} | Fecha de último chequeo: {fecha_txt:<10} | Historia clínica: {historia_a_mostrar:<6}"
 
 
 class Medico:
