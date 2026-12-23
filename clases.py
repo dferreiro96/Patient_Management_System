@@ -246,7 +246,7 @@ class Hospital:
         return bool(any(nombre == medico.nombre for medico in self.lista_medicos))
 
     def comprobar_si_hay_datos_en_la_bd_pacientes(self):
-        self.cursor.execute("SELECT COUNT(*) FROM Pacientes")
+        self.cursor.execute("SELECT COUNT(*) FROM Pacientes WHERE activo = 1")
         pacientes = self.cursor.fetchone()[0]
         return pacientes
 
