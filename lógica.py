@@ -167,17 +167,25 @@ def pedir_tipo_de_paciente():
     return tipos[opcion]
 
 
-def datos_generales_del_paciente(nombre, centro):
+def datos_generales_del_paciente(paciente: Paciente, centro: Hospital):
     entidad = pedir_texto("\nEntidad: ")
     grado = escoger_tropas()
     sexo = escoger_sexo()
     direccion = pedir_texto("\nDirección: ")
     ci = pedir_ci(centro)
-    fecha_de_nacimiento
-    fehca_de_ingreso
+    while True:
+        try:
+            fecha_de_nacimiento = paciente.fecha_nacimiento_desde_carne(ci)
+        except ValueError:
+            print("\nIntroduzca un carné de identidad válido")
+        break
+        
+    fecha_de_ingreso = fecha_de_ingreso()
     
     
     return sexo, grado, edad, ci, direccion, entidad  # type: ignore
+
+     
 
 
 def seleccionar_grados_terrestres():

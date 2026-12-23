@@ -1,3 +1,5 @@
+from datetime import date
+
 def validar_nombre(mensaje):
     while True:
         nombre = pedir_texto(mensaje) .title()
@@ -88,3 +90,11 @@ def confirmacion_borrar(mensaje):
             return False
         else:
             print("\nNo válido")
+
+def pedir_fecha_de_ultimo_chequeo():
+
+    opcion = escoger_opcion("\nSeleccionar fecha: ", [1,2])
+    if opcion == 1:
+        return date.today()
+    else:
+        
