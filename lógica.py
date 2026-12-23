@@ -31,7 +31,7 @@ from utilidades import (
     confirmacion_borrar,
     escoger_opcion,
     modificar_generica,
-    pedir_edad,
+    pedir_fecha_de_ultimo_chequeo,
     pedir_nombre,
     pedir_numero_historia_clinica,
     pedir_texto,
@@ -179,11 +179,8 @@ def datos_generales_del_paciente(paciente: Paciente, centro: Hospital):
         except ValueError:
             print("\nIntroduzca un carné de identidad válido")
         break
-        
-    fecha_de_ingreso = fecha_de_ingreso()
-    
-    
-    return sexo, grado, edad, ci, direccion, entidad  # type: ignore
+    fecha_ultimo_chequeo = pedir_fecha_de_ultimo_chequeo()
+    return entidad, grado, sexo, direccion, ci, fecha_de_nacimiento, fecha_ultimo_chequeo
 
      
 
