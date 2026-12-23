@@ -29,6 +29,7 @@ class Paciente:
         self.direccion = direccion
         self.historia = historia
         self.activo = activo
+        
 
     def mostrar_info(self):
         return self.nombre
@@ -73,7 +74,9 @@ class Hospital:
                                 edad INTEGER NOT NULL,
                                 carne_de_identidad TEXT UNIQUE NOT NULL,
                                 direccion TEXT NOT NULL,
-                                historia TEXT UNIQUE
+                                historia TEXT,
+                                activo INTEGER NOT NULL DEFAULT 1
+                                
                             )
                             """)
 
