@@ -253,7 +253,7 @@ def comprobar_nombre(centro: Hospital):
 def ingresar_paciente_aspirante(nombre, centro: Hospital):
     tipo_de_paciente = pedir_tipo_de_paciente_aspirante()
     entidad, grado, sexo, direccion, ci, fecha_de_nacimiento, fecha_de_ingreso = datos_generales_del_paciente(
-        nombre, centro
+        nombre
     )
     aspirante = Paciente(tipo_de_paciente, entidad, grado, nombre, sexo, fecha_de_nacimiento, direccion, ci, fecha_de_ingreso)
     centro.guardar_pacientes_en_db(aspirante)
@@ -263,7 +263,7 @@ def ingresar_paciente_aspirante(nombre, centro: Hospital):
 def ingresar_paciente_anual(nombre, centro: Hospital):
     tipo_de_paciente = pedir_tipo_de_paciente()
     entidad, grado, sexo, direccion, ci, fecha_de_nacimiento, fecha_de_ingreso = datos_generales_del_paciente(
-        nombre, centro
+        nombre
     )
     historia = pedir_historia_clinica(centro)
     anual = Paciente(
