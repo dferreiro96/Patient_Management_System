@@ -15,8 +15,8 @@ class Paciente:
         carne_de_identidad,
         direccion,
         historia=None,
-        idp = None,
-        activo = 1
+        idp=None,
+        activo=1,
     ):
         self.id = idp
         self.tipo_de_paciente = tipo_de_paciente
@@ -29,7 +29,6 @@ class Paciente:
         self.direccion = direccion
         self.historia = historia
         self.activo = activo
-        
 
     def mostrar_info(self):
         return self.nombre
@@ -59,7 +58,11 @@ class Hospital:
         self.conexion = sqlite3.connect("Hospital.db")
         self.conexion.row_factory = sqlite3.Row
         self.cursor = self.conexion.cursor()
+        self.crear_tablas()
+
+    def crear_tablas(self):
         self.crear_tabla_pacientes()
+        self.crear_indice_historia_activa()
         self.crear_tabla_medicos()
 
     def crear_tabla_pacientes(self):
@@ -79,6 +82,14 @@ class Hospital:
                                 
                             )
                             """)
+
+    def crear_indice_historia_activa(self):
+        self.cursor.execute("""
+                            CREATE UNIQUE INDEX IF NOT EXISTS idx_historia_activa
+                            ON Pacientes(historia)
+                            WHERE activo = 1
+                            """)
+        self.conexion.commit()
 
     def crear_tabla_medicos(self):
         self.cursor.execute("""
@@ -128,11 +139,12 @@ class Hospital:
         self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
         filas = self.cursor.fetchall()
         return [self.reconstruir_pacientes(fila) for fila in filas]
-    
-    def comprobar_si_ci_repetido(self, ci):
-        self.cursor.execute("SELECT 1 FROM Pacientes WHERE carne_de_identidad = ? LIMIT 1", (ci,))
-        return self.cursor.fetchone() is not None
 
+    def comprobar_si_ci_repetido(self, ci):
+        self.cursor.execute(
+            "SELECT 1 FROM Pacientes WHERE carne_de_identidad = ? LIMIT 1", (ci,)
+        )
+        return self.cursor.fetchone() is not None
 
     def reconstruir_pacientes(self, fila):
         if "Asp" in fila["tipo_de_paciente"]:
@@ -157,17 +169,20 @@ class Hospital:
             carne_id,
             direccion,
             historia,
-            idp
+            idp,
         )
         return paciente
 
     def comprobar_nombre_paciente(self, nombre):
-        self.cursor.execute("SELECT 1 FROM Pacientes WHERE nombre = ? LIMIT 1", (nombre,))
+        self.cursor.execute(
+            "SELECT 1 FROM Pacientes WHERE nombre = ? LIMIT 1", (nombre,)
+        )
         return self.cursor.fetchone() is not None
 
-
     def comprobar_historia_clinica(self, historia):
-        self.cursor.execute("SELECT 1 FROM Pacientes WHERE historia = ? LIMIT 1", (historia,))
+        self.cursor.execute(
+            "SELECT 1 FROM Pacientes WHERE historia = ? LIMIT 1", (historia,)
+        )
         return self.cursor.fetchone() is not None
 
     def comprobar_carne_de_identidad(self, ci):
@@ -177,12 +192,11 @@ class Hospital:
 
     def comprobar_nombre_medicos(self, nombre):
         return bool(any(nombre == medico.nombre for medico in self.lista_medicos))
-    
+
     def comprobar_si_hay_datos_en_la_bd_pacientes(self):
         self.cursor.execute("SELECT COUNT(*) FROM Pacientes")
         pacientes = self.cursor.fetchone()[0]
         return pacientes
-    
 
     def validar_medico(self):
         while True:
@@ -194,17 +208,19 @@ class Hospital:
             else:
                 return nombre
 
-
     def validar_paciente(self, nombre):
-        self.cursor.execute("SELECT 1 FROM Pacientes WHERE nombre = ? LIMIT 1", (nombre,))
+        self.cursor.execute(
+            "SELECT 1 FROM Pacientes WHERE nombre = ? LIMIT 1", (nombre,)
+        )
         return self.cursor.fetchone() is not None
-                
 
     def buscar_paciente_por_nombre(self, nombre):
-        self.cursor.execute("SELECT * FROM Pacientes WHERE nombre LIKE ? ORDER BY nombre ASC", (f"%{nombre}%",))
+        self.cursor.execute(
+            "SELECT * FROM Pacientes WHERE nombre LIKE ? ORDER BY nombre ASC",
+            (f"%{nombre}%",),
+        )
         filas = self.cursor.fetchall()
         return [self.reconstruir_pacientes(fila) for fila in filas]
-
 
     def buscar_especialista_por_nombre(self, nombre):
         for c in self.lista_medicos:
@@ -219,14 +235,18 @@ class Hospital:
         return lista
 
     def buscar_paciente_por_historia_clinica(self, historia):
-        self.cursor.execute("SELECT * FROM Pacientes WHERE historia = ? LIMIT 1", (historia,))
+        self.cursor.execute(
+            "SELECT * FROM Pacientes WHERE historia = ? LIMIT 1", (historia,)
+        )
         fila = self.cursor.fetchone()
         if fila == None:
             return None
         return self.reconstruir_pacientes(fila)
 
     def buscar_paciente_por_ci(self, ci):
-        self.cursor.execute("SELECT * FROM Pacientes WHERE carne_de_identidad = ? LIMIT 1", (ci,))
+        self.cursor.execute(
+            "SELECT * FROM Pacientes WHERE carne_de_identidad = ? LIMIT 1", (ci,)
+        )
         fila = self.cursor.fetchone()
         if fila:
             return self.reconstruir_pacientes(fila)
@@ -278,28 +298,37 @@ class Hospital:
 
     def modificar_nombre(self, paciente, nuevo_nombre):
         from lógica import confirmar_añadir_nombre_repetido
+
         repetido = self.comprobar_nombre_paciente(nuevo_nombre)
         if repetido:
             confirmacion = confirmar_añadir_nombre_repetido(nuevo_nombre)
             if confirmacion:
-                self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nuevo_nombre, paciente.id))
+                self.cursor.execute(
+                    "UPDATE Pacientes SET nombre = ? WHERE id = ?",
+                    (nuevo_nombre, paciente.id),
+                )
                 self.conexion.commit()
                 return True
             return False
-        self.cursor.execute("UPDATE Pacientes SET nombre = ? WHERE id = ?", (nuevo_nombre, paciente.id))
+        self.cursor.execute(
+            "UPDATE Pacientes SET nombre = ? WHERE id = ?", (nuevo_nombre, paciente.id)
+        )
         self.conexion.commit()
         return True
-    
+
     def modificar_historia(self, paciente, nueva_historia):
         from lógica import historia_repetida
+
         repetido = self.comprobar_historia_clinica(nueva_historia)
         if repetido:
             historia_repetida(nueva_historia)
             return False
-        self.cursor.execute("UPDATE Pacientes SET historia = ? WHERE id = ?", (nueva_historia, paciente.id))
+        self.cursor.execute(
+            "UPDATE Pacientes SET historia = ? WHERE id = ?",
+            (nueva_historia, paciente.id),
+        )
         self.conexion.commit()
         return True
-
 
     def modificar_entidad(self, centro, paciente, nuevo_entidad):
         paciente.entidad = nuevo_entidad
@@ -310,7 +339,6 @@ class Hospital:
         medico.especialidad = nueva_especialidad
         # guardar_datos(centro)
         return True
-
 
     def modificar_ci(self, centro, paciente, nuevo_ci):
         paciente.carne_de_identidad = nuevo_ci
