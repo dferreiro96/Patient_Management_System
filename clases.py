@@ -57,6 +57,16 @@ class Paciente:
             raise ValueError("La fecha de nacimiento no puede ser futura")
 
         return fecha
+    
+    @property
+    def edad(self):
+        if not self.fecha_de_nacimiento:
+            return None
+        hoy = date.today()
+        edad = hoy.year - self.fecha_de_nacimiento.year
+        if (hoy.month, hoy.day) < (self.fecha_de_nacimiento.month, self.fecha_de_nacimiento.day):
+            edad -= 1
+        return edad
 
     def mostrar_info(self):
         return self.nombre
