@@ -68,6 +68,8 @@ def pedir_ci(centro: Hospital):
             print("Ya existe un paciente registrado con ese carné de identidad")
             continue
         return str(ci)
+    
+
 
 
 def pedir_ci_sin_validar():
@@ -167,12 +169,15 @@ def pedir_tipo_de_paciente():
 
 
 def datos_generales_del_paciente(nombre, centro):
-    sexo = escoger_sexo()
-    grado = escoger_tropas()
-    edad = pedir_edad(f"\nIntroducir edad de {nombre}: ")
-    ci = pedir_ci(centro)
-    direccion = pedir_texto("\nDirección: ")
     entidad = pedir_texto("\nEntidad: ")
+    grado = escoger_tropas()
+    sexo = escoger_sexo()
+    direccion = pedir_texto("\nDirección: ")
+    ci = pedir_ci(centro)
+    fecha_de_nacimiento
+    fehca_de_ingreso
+    
+    
     return sexo, grado, edad, ci, direccion, entidad  # type: ignore
 
 

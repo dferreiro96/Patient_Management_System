@@ -225,7 +225,7 @@ class Hospital:
 
     def comprobar_si_ci_repetido(self, ci):
         self.cursor.execute(
-            "SELECT 1 FROM Pacientes WHERE carne_de_identidad = ? LIMIT 1", (ci,)
+            "SELECT 1 FROM Pacientes WHERE carne_de_identidad = ? AND activo = 1 LIMIT 1", (ci,)
         )
         return self.cursor.fetchone() is not None
 
