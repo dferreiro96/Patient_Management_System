@@ -39,7 +39,7 @@ from utilidades import (
 )
 
 
-def pedir_historia_clinica():
+def pedir_historia_clinica(centro: Hospital):
     while True:
         try:
             historia = int(input("\nHistoria clínica: "))
@@ -49,6 +49,7 @@ def pedir_historia_clinica():
         if historia < 0 or historia > 100000:
             print("No válido")
             continue
+        if centro.comprobar_historia_clinica()
         return str(historia)
 
 
@@ -259,7 +260,7 @@ def ingresar_paciente_aspirante(nombre, centro: Hospital):
 
 def ingresar_paciente_anual(nombre, centro: Hospital):
     tipo_de_paciente = pedir_tipo_de_paciente()
-    sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
+    entidad, grado, sexo, direccion, ci, fecha_de_nacimiento, fecha_de_ingreso = datos_generales_del_paciente(
         nombre, centro
     )
     historia = pedir_historia_clinica()

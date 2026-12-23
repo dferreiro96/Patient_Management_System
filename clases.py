@@ -238,7 +238,7 @@ class Hospital:
 
     def comprobar_historia_clinica(self, historia):
         self.cursor.execute(
-            "SELECT 1 FROM Pacientes WHERE historia = ? LIMIT 1", (historia,)
+            "SELECT 1 FROM Pacientes WHERE historia = ? AND activo = 1 LIMIT 1", (historia,)
         )
         return self.cursor.fetchone() is not None
 
