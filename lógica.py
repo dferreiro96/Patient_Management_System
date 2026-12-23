@@ -54,7 +54,7 @@ def pedir_historia_clinica():
 
 
 def pedir_ci(centro: Hospital):
-    pacientes = centro.descargar_datos_de_pacientes()
+    pacientes = centro.listar_pacientes_activos()
     while True:
         try:
             ci = int(input("\nCarné de identidad: "))
