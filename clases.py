@@ -7,29 +7,29 @@ from utilidades import validar_nombre
 class Paciente:
     def __init__(
         self,
+        idp,
         tipo_de_paciente,
         entidad,
-        grado_militar,
+        grado,
         nombre,
         sexo,
-        fecha_de_ingreso,
-        carne_de_identidad,
         fecha_de_nacimiento,
         direccion,
+        carne_de_identidad,
+        fecha_de_ingreso,
         historia=None,
-        idp=None,
         activo=1,
     ):
         self.id = idp
         self.tipo_de_paciente = tipo_de_paciente
         self.entidad = entidad
-        self.grado_militar = grado_militar
+        self.grado = grado
         self.nombre = nombre
         self.sexo = sexo
-        self.fecha_de_ingreso = fecha_de_ingreso
-        self.carne_de_identidad = carne_de_identidad
         self.fecha_de_nacimiento = fecha_de_nacimiento
         self.direccion = direccion
+        self.carne_de_identidad = carne_de_identidad
+        self.fecha_de_ingreso = fecha_de_ingreso
         self.historia = historia
         self.activo = activo
 
