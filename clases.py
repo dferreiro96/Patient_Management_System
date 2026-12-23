@@ -11,8 +11,9 @@ class Paciente:
         grado_militar,
         nombre,
         sexo,
-        edad,
+        fecha_de_ingreso,
         carne_de_identidad,
+        fecha_de_nacimiento,
         direccion,
         historia=None,
         idp=None,
@@ -24,8 +25,9 @@ class Paciente:
         self.grado_militar = grado_militar
         self.nombre = nombre
         self.sexo = sexo
-        self.edad = edad
+        self.fecha_de_ingreso = fecha_de_ingreso
         self.carne_de_identidad = carne_de_identidad
+        self.fecha_de_nacimiento = fecha_de_nacimiento
         self.direccion = direccion
         self.historia = historia
         self.activo = activo
@@ -74,8 +76,9 @@ class Hospital:
                                 grado TEXT NOT NULL,
                                 nombre TEXT NOT NULL,
                                 sexo TEXT NOT NULL,
-                                edad INTEGER NOT NULL,
+                                fecha_de_ingreso TEXT NOT NULL,
                                 carne_de_identidad TEXT UNIQUE NOT NULL,
+                                fecha_de_nacimiento TEXT NOT NULL,
                                 direccion TEXT NOT NULL,
                                 historia TEXT,
                                 activo INTEGER NOT NULL DEFAULT 1
