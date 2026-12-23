@@ -216,6 +216,12 @@ class Hospital:
         self.cursor.execute("SELECT * FROM Pacientes WHERE activo = 1 ORDER BY nombre ASC")
         filas = self.cursor.fetchall()
         return [Paciente.desde_fila(fila) for fila in filas]
+    
+    
+    def listar_pacientes_inactivos(self):
+        self.cursor.execute("SELECT * FROM Pacientes WHERE activo = 0 ORDER BY nombre ASC")
+        filas = self.cursor.fetchall()
+        return [Paciente.desde_fila(fila) for fila in filas]
 
     def comprobar_si_ci_repetido(self, ci):
         self.cursor.execute(
