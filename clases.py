@@ -1,5 +1,5 @@
 import sqlite3
-from datetime import date
+from datetime import date, datetime
 
 from utilidades import validar_nombre
 
@@ -33,6 +33,34 @@ class Paciente:
         self.historia = historia
         self.activo = activo
 
+    @classmethod
+    def desde_fila(cls, fila):
+        fecha_nac = (
+            datetime.strptime(fila["fecha_de_nacimiento"], "%Y-%m-%d").date()
+            if fila["fecha_de_nacimiento"]
+            else None
+        )
+        fecha_ing = (
+            datetime.strptime(fila["fecha__de_ingreso"], "%Y-%m-%d").date()
+            if fila["fecha_de_ingreso"]
+            else None
+        )
+
+        return cls(
+            idp=fila["id"],
+            tipo_de_paciente=fila["tipo_de_paciente"],
+            grado_militar=fila["grado_militar"],
+            historia=fila["historia"],
+            carne_de_identidad=fila["carne_de_identidad"],
+            nombre=fila["nombre"],
+            fecha_de_nacimiento=fecha_nac,
+            fecha_de_ingreso=fecha_ing,
+            sexo=fila["sexo"],
+            entidad=fila["entidad"],
+            direccion=fila["direccion"],
+            activo=fila["activo"],
+        )
+
     @staticmethod
     def fecha_nacimiento_desde_carne(carne: str) -> date:
         if not (isinstance(carne, str) and len(carne) == 11 and carne.isdigit()):
@@ -57,14 +85,17 @@ class Paciente:
             raise ValueError("La fecha de nacimiento no puede ser futura")
 
         return fecha
-    
+
     @property
     def edad(self):
         if not self.fecha_de_nacimiento:
             return None
         hoy = date.today()
         edad = hoy.year - self.fecha_de_nacimiento.year
-        if (hoy.month, hoy.day) < (self.fecha_de_nacimiento.month, self.fecha_de_nacimiento.day):
+        if (hoy.month, hoy.day) < (
+            self.fecha_de_nacimiento.month,
+            self.fecha_de_nacimiento.day,
+        ):
             edad -= 1
         return edad
 
