@@ -41,23 +41,22 @@ class Paciente:
             else None
         )
         fecha_ing = (
-            datetime.strptime(fila["fecha__de_ingreso"], "%Y-%m-%d").date()
+            datetime.strptime(fila["fecha_de_ingreso"], "%Y-%m-%d").date()
             if fila["fecha_de_ingreso"]
             else None
         )
-
         return cls(
             idp=fila["id"],
             tipo_de_paciente=fila["tipo_de_paciente"],
-            grado_militar=fila["grado_militar"],
-            historia=fila["historia"],
-            carne_de_identidad=fila["carne_de_identidad"],
-            nombre=fila["nombre"],
-            fecha_de_nacimiento=fecha_nac,
-            fecha_de_ingreso=fecha_ing,
-            sexo=fila["sexo"],
             entidad=fila["entidad"],
+            grado=fila["grado"],
+            nombre=fila["nombre"],
+            sexo=fila["sexo"],
+            fecha_de_nacimiento=fecha_nac,
             direccion=fila["direccion"],
+            carne_de_identidad=fila["carne_de_identidad"],
+            fecha_de_ingreso=fecha_ing,
+            historia=fila["historia"],
             activo=fila["activo"],
         )
 
