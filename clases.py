@@ -1,4 +1,5 @@
 import sqlite3
+from datetime import date
 
 from utilidades import validar_nombre
 
@@ -31,6 +32,31 @@ class Paciente:
         self.direccion = direccion
         self.historia = historia
         self.activo = activo
+
+    @staticmethod
+    def fecha_nacimiento_desde_carne(carne: str) -> date:
+        if not (isinstance(carne, str) and len(carne) == 11 and carne.isdigit()):
+            raise ValueError("Introduzca el número de identidad de 11 dígitos")
+
+        yy = int(carne[0:2])
+        mes = int(carne[2:4])
+        dia = int(carne[4:6])
+
+        hoy = date.today()
+        siglo_actual = (hoy.year // 100) * 100
+        año = siglo_actual + yy
+        if año > hoy.year:
+            año -= 100
+
+        try:
+            fecha = date(año, mes, dia)
+        except ValueError:
+            raise ValueError("Fecha de nacimiento inválida")
+
+        if fecha > hoy:
+            raise ValueError("La fecha de nacimiento no puede ser futura")
+
+        return fecha
 
     def mostrar_info(self):
         return self.nombre
