@@ -172,6 +172,6 @@ def menu_mostrar_especialistas():
     print("3. Salir")
 
 def fecha_de_chequeo():
-    print("\n____MENÚ____\n")
+    print("\n____FECHA DEL CHEQUEO____\n")
     print("1. Hoy")
     print("2. Otra fecha")
