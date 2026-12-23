@@ -266,12 +266,8 @@ def ingresar_paciente_anual(nombre, centro: Hospital):
         nombre, centro
     )
     historia = pedir_historia_clinica(centro)
-    repetido = centro.comprobar_historia_clinica(historia)
-    if repetido:
-        historia_repetida(historia)
-        return False
     anual = Paciente(
-        tipo_de_paciente, entidad, grado, nombre, sexo, edad, ci, direccion, historia
+       tipo_de_paciente, entidad, grado, nombre, sexo, fecha_de_nacimiento, direccion, ci, fecha_de_ingreso, historia
     )
     centro.guardar_pacientes_en_db(anual)
     print(f"\nSe ha añadido a: {anual}")
