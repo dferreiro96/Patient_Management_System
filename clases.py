@@ -212,10 +212,10 @@ class Hospital:
             else:
                 return False, f"\nError de integridad en la base de datos: {error}"
 
-    def descargar_datos_de_pacientes(self):
-        self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
+    def listar_pacientes_activos(self):
+        self.cursor.execute("SELECT * FROM Pacientes WHERE activo = 1 ORDER BY nombre ASC")
         filas = self.cursor.fetchall()
-        return [self.reconstruir_pacientes(fila) for fila in filas]
+        return [Paciente.desde_fila(fila) for fila in filas]
 
     def comprobar_si_ci_repetido(self, ci):
         self.cursor.execute(
