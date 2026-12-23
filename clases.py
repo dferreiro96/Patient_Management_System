@@ -242,10 +242,6 @@ class Hospital:
         )
         return self.cursor.fetchone() is not None
 
-    def comprobar_carne_de_identidad(self, ci):
-        return bool(
-            any(ci == paciente.carne_de_identidad for paciente in self.lista_pacientes)
-        )
 
     def comprobar_nombre_medicos(self, nombre):
         return bool(any(nombre == medico.nombre for medico in self.lista_medicos))

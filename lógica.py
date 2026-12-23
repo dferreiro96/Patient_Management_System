@@ -54,7 +54,6 @@ def pedir_historia_clinica():
 
 
 def pedir_ci(centro: Hospital):
-    pacientes = centro.listar_pacientes_activos()
     while True:
         try:
             ci = int(input("\nCarné de identidad: "))
@@ -64,9 +63,7 @@ def pedir_ci(centro: Hospital):
         if ci < 100000 or ci > 99999999999:
             print("No válido")
             continue
-        if any(str(ci) == str(p.carne_de_identidad) for p in pacientes):
-            print("Ya existe un paciente registrado con ese carné de identidad")
-            continue
+        centro.comprobar_si_ci_repetido
         return str(ci)
     
 
