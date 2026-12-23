@@ -418,7 +418,7 @@ def mostrar_la_verdadera_lista_de_pacientes(pacientes):
         if p.historia is None:
             p.historia = "Aspirante"
         print(
-            f"{i}. {p.grado_militar:<10} | {p.nombre:<10} | {p.tipo_de_paciente:<8} | Entidad: {p.entidad:<8} | Edad: {p.edad:<3} | CI: {p.carne_de_identidad:<11} | HC: {p.historia:<6}"
+            f"{i}. {p.grado:<10} | {p.nombre:<10} | {p.tipo_de_paciente:<8} | Entidad: {p.entidad:<8} | Edad: {p.edad:<3} | CI: {p.carne_de_identidad:<11} | HC: {p.historia:<6}"
         )
     return True
 

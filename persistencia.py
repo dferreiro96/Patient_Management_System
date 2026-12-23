@@ -41,7 +41,7 @@ def exportar_datos_pacientes(centro):
                 {
                     "Centro": centro.nombre,
                     "Especialidad": persona.devolver_tipo(),
-                    "Grado Militar": persona.grado_militar,
+                    "Grado Militar": persona.grado,
                     "Nombre": persona.nombre,
                     "Sexo": persona.sexo,
                     "Edad": persona.edad,

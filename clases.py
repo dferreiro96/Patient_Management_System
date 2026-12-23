@@ -103,7 +103,7 @@ class Paciente:
 
     def __str__(self):
         historia_a_mostrar = self.historia if self.historia != None else "Aspirante"
-        return f"Paciente {self.tipo_de_paciente:<9} | Grado: {self.grado_militar:<9} | Nombre: {self.nombre:<10} | Sexo {self.sexo:<1} | {self.edad:<2} años de edad | Entidad: {self.entidad:<8} | Historia clínica: {historia_a_mostrar:<6}"
+        return f"Paciente {self.tipo_de_paciente:<9} | Grado: {self.grado:<9} | Nombre: {self.nombre:<10} | Sexo {self.sexo:<1} | {self.edad:<2} años de edad | Entidad: {self.entidad:<8} | Historia clínica: {historia_a_mostrar:<6}"
 
 
 class Medico:
@@ -189,7 +189,7 @@ class Hospital:
                 (
                     paciente.tipo_de_paciente,
                     paciente.entidad,
-                    paciente.grado_militar,
+                    paciente.grado,
                     paciente.nombre,
                     paciente.sexo,
                     paciente.edad,
@@ -415,7 +415,7 @@ class Hospital:
         return True
 
     def modificar_grado(self, centro, paciente, nuevo_grado):
-        paciente.grado_militar = nuevo_grado
+        paciente.grado = nuevo_grado
         # guardar_datos(centro)
         return True
 
