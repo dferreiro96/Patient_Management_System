@@ -223,32 +223,6 @@ class Hospital:
         )
         return self.cursor.fetchone() is not None
 
-    def reconstruir_pacientes(self, fila):
-        if "Asp" in fila["tipo_de_paciente"]:
-            historia = None
-        idp = fila["id"]
-        historia = fila["historia"]
-        tipo_de_paciente = fila["tipo_de_paciente"]
-        entidad = fila["entidad"]
-        grado = fila["grado"]
-        nombre = fila["nombre"]
-        sexo = fila["sexo"]
-        edad = fila["edad"]
-        carne_id = fila["carne_de_identidad"]
-        direccion = fila["direccion"]
-        paciente = Paciente(
-            tipo_de_paciente,
-            entidad,
-            grado,
-            nombre,
-            sexo,
-            edad,
-            carne_id,
-            direccion,
-            historia,
-            idp,
-        )
-        return paciente
 
     def comprobar_nombre_paciente(self, nombre):
         self.cursor.execute(
