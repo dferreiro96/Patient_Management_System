@@ -142,10 +142,10 @@ class Hospital:
                                 grado TEXT NOT NULL,
                                 nombre TEXT NOT NULL,
                                 sexo TEXT NOT NULL,
-                                fecha_de_ingreso TEXT NOT NULL,
-                                carne_de_identidad TEXT UNIQUE NOT NULL,
                                 fecha_de_nacimiento TEXT NOT NULL,
                                 direccion TEXT NOT NULL,
+                                carne_de_identidad TEXT UNIQUE NOT NULL,
+                                fecha_de_ingreso TEXT NOT NULL,
                                 historia TEXT,
                                 activo INTEGER NOT NULL DEFAULT 1
                                 
