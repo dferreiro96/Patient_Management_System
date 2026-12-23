@@ -7,7 +7,6 @@ from utilidades import validar_nombre
 class Paciente:
     def __init__(
         self,
-        idp,
         tipo_de_paciente,
         entidad,
         grado,
@@ -18,6 +17,7 @@ class Paciente:
         carne_de_identidad,
         fecha_de_ingreso,
         historia=None,
+        idp = None,
         activo=1,
     ):
         self.id = idp

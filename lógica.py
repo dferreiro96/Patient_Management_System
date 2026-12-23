@@ -249,12 +249,10 @@ def comprobar_nombre(centro: Hospital):
 
 def ingresar_paciente_aspirante(nombre, centro: Hospital):
     tipo_de_paciente = pedir_tipo_de_paciente_aspirante()
-    sexo, grado, edad, ci, direccion, entidad = datos_generales_del_paciente(
+    entidad, grado, sexo, direccion, ci, fecha_de_nacimiento, fecha_de_ingreso = datos_generales_del_paciente(
         nombre, centro
     )
-    aspirante = Paciente(
-        tipo_de_paciente, entidad, grado, nombre, sexo, edad, ci, direccion
-    )
+    aspirante = Paciente(tipo_de_paciente, entidad, grado, nombre, sexo, fecha_de_nacimiento, direccion, ci, fecha_de_ingreso)
     centro.guardar_pacientes_en_db(aspirante)
     print(f"\nSe ha añadido a: {aspirante}")
 
