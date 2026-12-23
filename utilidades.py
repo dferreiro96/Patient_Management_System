@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import date, datetime
+from menus import fecha_de_chequeo
 
 def validar_nombre(mensaje):
     while True:
@@ -92,9 +93,28 @@ def confirmacion_borrar(mensaje):
             print("\nNo válido")
 
 def pedir_fecha_de_ultimo_chequeo():
-
+    fecha_de_chequeo()
+    hoy = date.today()
     opcion = escoger_opcion("\nSeleccionar fecha: ", [1,2])
     if opcion == 1:
-        return date.today()
+        return hoy
     else:
-        
+        while True:
+            texto = input("\nFecha de último chequeo (DD/MM/YYYY): ").strip()
+            try:
+                fecha = datetime.strptime(texto, "%d/%m/%Y").date()
+            except ValueError:
+                print(
+                    "\n[!] Fecha no válida. Use el formato DD/MM/YYYY y asegúrese "
+                    "de que la fecha exista (ej. 30/02 no es válida)."
+                )
+                continue
+    
+            if fecha > hoy:
+                print("\n[!] La fecha no puede ser posterior a hoy.")
+                continue
+    
+            return fecha
+
+   
+
