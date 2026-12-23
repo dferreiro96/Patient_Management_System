@@ -265,7 +265,7 @@ def ingresar_paciente_anual(nombre, centro: Hospital):
     entidad, grado, sexo, direccion, ci, fecha_de_nacimiento, fecha_de_ingreso = datos_generales_del_paciente(
         nombre, centro
     )
-    historia = pedir_historia_clinica()
+    historia = pedir_historia_clinica(centro)
     repetido = centro.comprobar_historia_clinica(historia)
     if repetido:
         historia_repetida(historia)
@@ -803,8 +803,4 @@ def confirmar_añadir_nombre_repetido(nombre):
         else:
             print("\nNo válido\n")
             
-def historia_repetida(historia):
-    print(f"\nLa historia clínica '{historia}' ya existe en la base de datos.")
-    return False
-
             
