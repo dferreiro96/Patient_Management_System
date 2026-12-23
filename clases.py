@@ -62,8 +62,6 @@ class Paciente:
 
     @staticmethod
     def fecha_nacimiento_desde_carne(carne: str) -> date:
-        if not (isinstance(carne, str) and len(carne) == 11 and carne.isdigit()):
-            raise ValueError("Introduzca el número de identidad de 11 dígitos")
 
         yy = int(carne[0:2])
         mes = int(carne[2:4])
