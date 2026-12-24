@@ -288,12 +288,12 @@ class Hospital:
 
     def buscar_paciente_por_historia_clinica(self, historia):
         self.cursor.execute(
-            "SELECT * FROM Pacientes WHERE historia = ? LIMIT 1", (historia,)
+            "SELECT * FROM Pacientes WHERE activo = 1 AND historia = ? LIMIT 1", (historia,)
         )
         fila = self.cursor.fetchone()
         if fila == None:
             return None
-        return self.reconstruir_pacientes(fila)
+        return Paciente.desde_fila(fila)
 
     def buscar_paciente_por_ci(self, ci):
         self.cursor.execute(
