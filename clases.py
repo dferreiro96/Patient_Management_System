@@ -297,11 +297,11 @@ class Hospital:
 
     def buscar_paciente_por_ci(self, ci):
         self.cursor.execute(
-            "SELECT * FROM Pacientes WHERE carne_de_identidad = ? LIMIT 1", (ci,)
+            "SELECT * FROM Pacientes WHERE activo = 1 AND carne_de_identidad = ? LIMIT 1", (ci,)
         )
         fila = self.cursor.fetchone()
         if fila:
-            return self.reconstruir_pacientes(fila)
+            return Paciente.desde_fila(fila)
         return None
 
     def mostrar_medicos_ordenados_por_especialidad(self):
