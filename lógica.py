@@ -398,6 +398,7 @@ def editar_ci(centro: Hospital, paciente):
     print(f"\nEl CI del paciente ahora es {ci}\n"
     )
     paciente.carne_de_identidad = ci
+    paciente.fecha_de_nacimiento = fecha_de_nacimiento
     print(paciente)
     return True
 
