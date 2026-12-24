@@ -77,11 +77,11 @@ def pedir_ci(centro: Hospital):
 def pedir_ci_sin_validar():
     while True:
         try:
-            ci = int(input("\nCarné de identidad: "))
+            ci = int(input("\nCarné de identidad de 11 dígitos: "))
         except ValueError:
             print("No válido")
             continue
-        if ci < 100000 or ci > 99999999999:
+        if len(str(ci)) != 11:
             print("No válido")
             continue
         return str(ci)
