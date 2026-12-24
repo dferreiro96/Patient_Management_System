@@ -395,9 +395,12 @@ class Hospital:
         # guardar_datos(centro)
         return True
 
-    def modificar_direccion(self, centro, paciente, nueva_direccion):
-        paciente.direccion = nueva_direccion
-        # guardar_datos(centro)
+    def modificar_direccion(self, paciente, nueva_direccion):
+        self.cursor.execute(
+            "UPDATE Pacientes SET direccion = ? WHERE id = ?",
+            (nueva_direccion, paciente.id),
+        )
+        self.conexion.commit()
         return True
 
     def eliminar_pacientes(self, retorno, centro):
