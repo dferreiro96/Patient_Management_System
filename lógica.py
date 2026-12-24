@@ -326,6 +326,10 @@ def gestionar_mostrar_pacientes(centro: Hospital):
         elif opcion == 2:
             centro.mostrar_pacientes_ordenados_por_especialidad()
             return True
+        elif opcion == 3:
+            
+        elif opcion == 4:
+            
         else:
             return False
     else:

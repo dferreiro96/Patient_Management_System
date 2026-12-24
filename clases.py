@@ -316,9 +316,9 @@ class Hospital:
             print(f"{i}. {med}")
         print(f"\nTotal de especialistas: {len(self.lista_medicos)}")
 
-    def mostrar_pacientes_ordenados_por_nombre(self):
+    def mostrar_pacientes_ordenados(self, campo):
         cantidad_de_pacientes = self.comprobar_si_hay_datos_en_la_bd_pacientes()
-        self.cursor.execute("SELECT * FROM Pacientes WHERE activo = 1 ORDER BY nombre ASC")
+        self.cursor.execute(f"SELECT * FROM Pacientes WHERE activo = 1 ORDER BY {campo} ASC")
         ordenados = self.cursor.fetchall()
         pacientes = [Paciente.desde_fila(fila) for fila in ordenados]
         print()
@@ -326,15 +326,6 @@ class Hospital:
             print(f"{i}. {pac}")
         print(f"\nTotal de pacientes en la base de datos: {cantidad_de_pacientes}")
 
-    def mostrar_pacientes_ordenados_por_especialidad(self):
-        cantidad_de_pacientes = self.comprobar_si_hay_datos_en_la_bd_pacientes()
-        self.cursor.execute("SELECT * FROM Pacientes WHERE activo = 1 ORDER BY tipo_de_paciente ASC")
-        ordenados = self.cursor.fetchall()
-        pacientes = [Paciente.desde_fila(fila) for fila in ordenados]
-        print()
-        for i, pac in enumerate(pacientes, start=1):
-            print(f"{i}. {pac}")
-        print(f"\nTotal de pacientes en la base de datos: {cantidad_de_pacientes}")
 
     def mostrar_resumen(self):
         print("\n_____RESUMEN______")
