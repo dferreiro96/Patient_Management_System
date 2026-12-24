@@ -347,7 +347,6 @@ class Hospital:
 
     def modificar_nombre(self, paciente, nuevo_nombre):
         from lógica import confirmar_añadir_nombre_repetido
-
         repetido = self.comprobar_nombre_paciente(nuevo_nombre)
         if repetido:
             confirmacion = confirmar_añadir_nombre_repetido(nuevo_nombre)
@@ -383,9 +382,12 @@ class Hospital:
         # guardar_datos(centro)
         return True
 
-    def modificar_ci(self, centro, paciente, nuevo_ci):
-        paciente.carne_de_identidad = nuevo_ci
-        # guardar_datos(centro)
+    def modificar_ci(self, paciente, nuevo_ci):
+        self.cursor.execute(
+            "UPDATE Pacientes SET carne_de_identidad = ? WHERE id = ?",
+            (nuevo_ci, paciente.id),
+        )
+        self.conexion.commit()
         return True
 
     def modificar_grado(self, centro, paciente, nuevo_grado):
