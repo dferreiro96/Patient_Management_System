@@ -17,7 +17,7 @@ class Paciente:
         carne_de_identidad,
         fecha_de_ingreso,
         historia=None,
-        idp = None,
+        idp=None,
         activo=1,
     ):
         self.id = idp
@@ -212,22 +212,25 @@ class Hospital:
                 return False, f"\nError de integridad en la base de datos: {error}"
 
     def listar_pacientes_activos(self):
-        self.cursor.execute("SELECT * FROM Pacientes WHERE activo = 1 ORDER BY nombre ASC")
+        self.cursor.execute(
+            "SELECT * FROM Pacientes WHERE activo = 1 ORDER BY nombre ASC"
+        )
         filas = self.cursor.fetchall()
         return [Paciente.desde_fila(fila) for fila in filas]
-    
-    
+
     def listar_pacientes_inactivos(self):
-        self.cursor.execute("SELECT * FROM Pacientes WHERE activo = 0 ORDER BY nombre ASC")
+        self.cursor.execute(
+            "SELECT * FROM Pacientes WHERE activo = 0 ORDER BY nombre ASC"
+        )
         filas = self.cursor.fetchall()
         return [Paciente.desde_fila(fila) for fila in filas]
 
     def comprobar_si_ci_repetido(self, ci):
         self.cursor.execute(
-            "SELECT 1 FROM Pacientes WHERE carne_de_identidad = ? AND activo = 1 LIMIT 1", (ci,)
+            "SELECT 1 FROM Pacientes WHERE carne_de_identidad = ? AND activo = 1 LIMIT 1",
+            (ci,),
         )
         return self.cursor.fetchone() is not None
-
 
     def comprobar_nombre_paciente(self, nombre):
         self.cursor.execute(
@@ -237,10 +240,10 @@ class Hospital:
 
     def comprobar_historia_clinica(self, historia):
         self.cursor.execute(
-            "SELECT 1 FROM Pacientes WHERE historia = ? AND activo = 1 LIMIT 1", (historia,)
+            "SELECT 1 FROM Pacientes WHERE historia = ? AND activo = 1 LIMIT 1",
+            (historia,),
         )
         return self.cursor.fetchone() is not None
-
 
     def comprobar_nombre_medicos(self, nombre):
         return bool(any(nombre == medico.nombre for medico in self.lista_medicos))
@@ -288,7 +291,8 @@ class Hospital:
 
     def buscar_paciente_por_historia_clinica(self, historia):
         self.cursor.execute(
-            "SELECT * FROM Pacientes WHERE activo = 1 AND historia = ? LIMIT 1", (historia,)
+            "SELECT * FROM Pacientes WHERE activo = 1 AND historia = ? LIMIT 1",
+            (historia,),
         )
         fila = self.cursor.fetchone()
         if fila == None:
@@ -297,7 +301,8 @@ class Hospital:
 
     def buscar_paciente_por_ci(self, ci):
         self.cursor.execute(
-            "SELECT * FROM Pacientes WHERE activo = 1 AND carne_de_identidad = ? LIMIT 1", (ci,)
+            "SELECT * FROM Pacientes WHERE activo = 1 AND carne_de_identidad = ? LIMIT 1",
+            (ci,),
         )
         fila = self.cursor.fetchone()
         if fila:
@@ -318,14 +323,15 @@ class Hospital:
 
     def mostrar_pacientes_ordenados(self, campo):
         cantidad_de_pacientes = self.comprobar_si_hay_datos_en_la_bd_pacientes()
-        self.cursor.execute(f"SELECT * FROM Pacientes WHERE activo = 1 ORDER BY {campo} ASC")
+        self.cursor.execute(
+            f"SELECT * FROM Pacientes WHERE activo = 1 ORDER BY {campo} ASC"
+        )
         ordenados = self.cursor.fetchall()
         pacientes = [Paciente.desde_fila(fila) for fila in ordenados]
         print()
         for i, pac in enumerate(pacientes, start=1):
             print(f"{i}. {pac}")
         print(f"\nTotal de pacientes en la base de datos: {cantidad_de_pacientes}")
-
 
     def mostrar_resumen(self):
         print("\n_____RESUMEN______")

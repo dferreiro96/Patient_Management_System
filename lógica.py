@@ -319,17 +319,21 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
 def gestionar_mostrar_pacientes(centro: Hospital):
     if centro.comprobar_si_hay_datos_en_la_bd_pacientes():
         menu_mostrar_pacientes()
-        opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
+        opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5])
         if opcion == 1:
-            centro.mostrar_pacientes_ordenados_por_nombre()
+            campo = "nombre"
+            centro.mostrar_pacientes_ordenados(campo)
             return True
         elif opcion == 2:
-            centro.mostrar_pacientes_ordenados_por_especialidad()
+            campo = "especialidad"
+            centro.mostrar_pacientes_ordenados(campo)
             return True
         elif opcion == 3:
-            
+            campo = "fecha_de_nacimiento"
+            centro.mostrar_pacientes_ordenados(campo)
         elif opcion == 4:
-            
+            campo = "historia"
+            centro.mostrar_pacientes_ordenados(campo)
         else:
             return False
     else:
