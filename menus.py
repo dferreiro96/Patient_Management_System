@@ -177,3 +177,13 @@ def fecha_de_chequeo():
     print("\n____FECHA DEL CHEQUEO____\n")
     print("1. Hoy")
     print("2. Otra fecha")
+    
+def entidades_aviacion():
+    print("\n____FUERZA AÉREA____\n")
+    print("1. UM 1728")
+    print("2. UM 3710")
+    print("3. UM 3698")
+    print("4. UM 2002")
+    print("5. YURI Gagarin")
+    print("6. UM EAG")
+    print("3. Salir")

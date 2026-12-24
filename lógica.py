@@ -705,7 +705,7 @@ def editar_tipo_de_paciente(centro: Hospital, paciente):
     centro.cursor.execute("UPDATE Pacientes SET tipo_de_paciente = ? WHERE id = ?", (nueva_especialidad, paciente.id))
     centro.conexion.commit()
     paciente.tipo_de_paciente  = nueva_especialidad
-    print(f"\nSe ha cambiado la especialidad de {paciente.nombre}, ahora es '{nueva_especialidad}\n")
+    print(f"\nSe ha cambiado la especialidad de {paciente.nombre}, ahora es '{nueva_especialidad}'\n")
     print(paciente)
 
 
