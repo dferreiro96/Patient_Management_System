@@ -76,7 +76,7 @@ class Paciente:
         try:
             fecha = date(año, mes, dia)
         except ValueError:
-            raise ValueError("Fecha de nacimiento inválida")
+            raise ValueError("Número de identidad incorrecto. Verifique")
 
         if fecha > hoy:
             raise ValueError("La fecha de nacimiento no puede ser futura")
