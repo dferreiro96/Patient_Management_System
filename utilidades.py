@@ -64,7 +64,7 @@ def pedir_numero_historia_clinica():
     while True:
         try:
             historia = int(
-                input("\nIntroduzca el número de historia clínica a buscar: ")
+                input("\nIntroduzca el número de HC a buscar: ")
             )
         except ValueError:
             print("\nNo válido. Introduzca un número entre 1 y 100000")
