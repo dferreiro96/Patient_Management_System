@@ -328,9 +328,9 @@ class Hospital:
 
     def mostrar_pacientes_ordenados_por_especialidad(self):
         cantidad_de_pacientes = self.comprobar_si_hay_datos_en_la_bd_pacientes()
-        self.cursor.execute("SELECT * FROM Pacientes ORDER BY tipo_de_paciente ASC")
+        self.cursor.execute("SELECT * FROM Pacientes WHERE activo = 1 ORDER BY tipo_de_paciente ASC")
         ordenados = self.cursor.fetchall()
-        pacientes = [self.reconstruir_pacientes(fila) for fila in ordenados]
+        pacientes = [Paciente.desde_fila(fila) for fila in ordenados]
         print()
         for i, pac in enumerate(pacientes, start=1):
             print(f"{i}. {pac}")
