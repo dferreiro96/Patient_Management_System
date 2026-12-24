@@ -436,7 +436,7 @@ def mostrar_la_verdadera_lista_de_pacientes(pacientes):
     return True
 
 def seleccionar_pacientes(pacientes):
-    print("0. Cancelar")
+    print("\n0. Cancelar")
     opcion = escoger_opcion("\nSeleccionar paciente: ", range(len(pacientes) + 1))
     if opcion == 0:
         return None
