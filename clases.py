@@ -366,12 +366,6 @@ class Hospital:
         return True
 
     def modificar_historia(self, paciente, nueva_historia):
-        from lógica import historia_repetida
-
-        repetido = self.comprobar_historia_clinica(nueva_historia)
-        if repetido:
-            historia_repetida(nueva_historia)
-            return False
         self.cursor.execute(
             "UPDATE Pacientes SET historia = ? WHERE id = ?",
             (nueva_historia, paciente.id),
