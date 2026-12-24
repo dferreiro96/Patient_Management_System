@@ -234,7 +234,7 @@ class Hospital:
 
     def comprobar_nombre_paciente(self, nombre):
         self.cursor.execute(
-            "SELECT 1 FROM Pacientes WHERE nombre = ? LIMIT 1", (nombre,)
+            "SELECT 1 FROM Pacientes WHERE ACTIVO = 1 AND nombre = ? LIMIT 1", (nombre,)
         )
         return self.cursor.fetchone() is not None
 
