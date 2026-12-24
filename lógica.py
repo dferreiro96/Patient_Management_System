@@ -395,10 +395,10 @@ def editar_ci(centro: Hospital, paciente):
 
 def editar_direccion(centro: Hospital, paciente):
     nueva_direccion = pedir_texto("\nNueva dirección: ")
-    centro.modificar_ci(paciente, nuevo_ci)
-    print(f"\nEl CI del paciente ahora es {nuevo_ci}\n"
+    centro.modificar_direccion(paciente, nueva_direccion)
+    print(f"\nLa dirección del paciente ahora es: {nueva_direccion}\n"
     )
-    paciente.carne_de_identidad = nuevo_ci
+    paciente.direccion = nueva_direccion
     print(paciente)
     return True
 
