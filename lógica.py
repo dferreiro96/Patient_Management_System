@@ -317,7 +317,7 @@ def gestionar_busqueda_de_pacientes(centro: Hospital):
 
 
 def gestionar_mostrar_pacientes(centro: Hospital):
-    if centro.comprobar_si_hay_datos_en_la_bd_pacientes:
+    if centro.comprobar_si_hay_datos_en_la_bd_pacientes():
         menu_mostrar_pacientes()
         opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
         if opcion == 1:

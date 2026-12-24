@@ -247,8 +247,8 @@ class Hospital:
 
     def comprobar_si_hay_datos_en_la_bd_pacientes(self):
         self.cursor.execute("SELECT COUNT(*) FROM Pacientes WHERE activo = 1")
-        pacientes = self.cursor.fetchone()[0]
-        return pacientes
+        cantidad_de_pacientes = self.cursor.fetchone()[0]
+        return cantidad_de_pacientes
 
     def validar_medico(self):
         while True:
@@ -318,9 +318,9 @@ class Hospital:
 
     def mostrar_pacientes_ordenados_por_nombre(self):
         cantidad_de_pacientes = self.comprobar_si_hay_datos_en_la_bd_pacientes()
-        self.cursor.execute("SELECT * FROM Pacientes ORDER BY nombre ASC")
+        self.cursor.execute("SELECT * FROM Pacientes WHERE activo = 1 ORDER BY nombre ASC")
         ordenados = self.cursor.fetchall()
-        pacientes = [self.reconstruir_pacientes(fila) for fila in ordenados]
+        pacientes = [Paciente.desde_fila(fila) for fila in ordenados]
         print()
         for i, pac in enumerate(pacientes, start=1):
             print(f"{i}. {pac}")
