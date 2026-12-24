@@ -62,17 +62,14 @@ class Paciente:
 
     @staticmethod
     def fecha_nacimiento_desde_carne(carne: str) -> date:
-
         yy = int(carne[0:2])
         mes = int(carne[2:4])
         dia = int(carne[4:6])
-
         hoy = date.today()
         siglo_actual = (hoy.year // 100) * 100
         año = siglo_actual + yy
         if año > hoy.year:
             año -= 100
-
         try:
             fecha = date(año, mes, dia)
         except ValueError:

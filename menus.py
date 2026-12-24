@@ -114,12 +114,12 @@ def menu_tipo_de_paciente():
     print("2. PH.")
     print("3. PT.")
     print("4. Buzo.")
-    print("5. N/C")
-    print("6. TMA")
+    print("5. N/C.")
+    print("6. TMA.")
     print("7. Nav.")
-    print("8. P.DRON")
+    print("8. P.DRON.")
     print("9. P/B.")
-    print("10. PGM")
+    print("10. PGM.")
     
     
 def menu_tipo_de_paciente_aspirante():
