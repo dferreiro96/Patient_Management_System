@@ -143,17 +143,18 @@ def pedir_tipo_de_paciente_aspirante():
         4: "Asp. Buzo.",
         5: "Asp. NC.",
         6: "Asp. TMA.",
-        7: "Asp. Nav.",
-        8: "Asp. P_DRON.",
-        9: "Asp. PB.",
-        10: "Asp. PGM.",
+        7: "Asp. CTA.",
+        8: "Asp. Nav.",
+        9: "Asp. P_DRON.",
+        10: "Asp. PB.",
+        11: "Asp. PGM.",
     }
     return clase_pacientes[opcion]
 
 
 def pedir_tipo_de_paciente():
     menu_tipo_de_paciente()
-    opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10])
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11])
     tipos = {
         1: "PC.",
         2: "PH.",
@@ -161,10 +162,11 @@ def pedir_tipo_de_paciente():
         4: "Buzo.",
         5: "N/C.",
         6: "TMA.",
-        7: "Nav.",
-        8: "P_DRON.",
-        9: "P/B.",
-        10: "PGM.",
+        7: "CTA.",
+        8: "Nav.",
+        9: "P_DRON.",
+        10: "P/B.",
+        11: "PGM.",
     }
 
     return tipos[opcion]

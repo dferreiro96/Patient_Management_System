@@ -129,12 +129,13 @@ def menu_tipo_de_paciente_aspirante():
     print("2. Asp. PH.")
     print("3. Asp. PT.")
     print("4. Asp. Buzo.")
-    print("5. Asp. N/C")
-    print("6. Asp. TMA")
-    print("7. Asp. Nav.")
-    print("8. Asp. P.DRON")
-    print("9. Asp. P/B.")
-    print("10. Asp. PGM")
+    print("5. Asp. N/C.")
+    print("6. Asp. TMA.")
+    print("7. Asp. CTA.")
+    print("8. Asp. Nav.")
+    print("9. Asp. P.DRON.")
+    print("10. Asp. P/B.")
+    print("11. Asp. PGM.")
 
 
 def menu_busqueda_de_pacientes():
