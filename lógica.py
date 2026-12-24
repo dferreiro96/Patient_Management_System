@@ -403,7 +403,7 @@ def editar_direccion(centro: Hospital, paciente):
     return True
 
 
-def editar_tropas(centro, paciente):
+def editar_tropas(centro: Hospital, paciente):
     menu_seleccionar_tipo_de_tropas_modificado()
     opcion = escoger_opcion("\nOpción: ", [1, 2, 3])
     if opcion == 1:
@@ -412,11 +412,10 @@ def editar_tropas(centro, paciente):
         grado = seleccionar_grados_armada()
     else:
         return False
-    modificar_generica(
-        centro.modificar_grado(centro, paciente, grado),
-        "el grado militar",
-        "ese grado militar",
-    )
+    centro.cursor.execute("UPDATE Pacientes SET grado = ? WHERE id = ?", (grado, paciente.id))
+    centro.conexion.commit()
+    print(f"\nEl grado del paciente ahora es: {grado}")
+    paciente.grado = grado
     print(paciente)
     return True
 
