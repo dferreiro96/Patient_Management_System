@@ -155,7 +155,9 @@ def menu_mostrar_pacientes():
     print("\n____Mostrar pacientes____\n")
     print("1. Ordenados por nombre")
     print("2. Ordenados por especialidad")
-    print("3. Salir")
+    print("3. Ordenados por edad")
+    print("4. Ordenados por HC")
+    print("5. Salir")
 
 
 def menu_eliminar():
