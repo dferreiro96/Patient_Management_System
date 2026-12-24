@@ -1,3 +1,4 @@
+
 from clases import (
     Hospital,
     Medico,
@@ -8,7 +9,6 @@ from menus import (
     menu_busqueda_de_especialistas,
     menu_busqueda_de_pacientes,
     menu_editar_por,
-    menu_editar_por_asp,
     menu_editar_por_especialistas,
     menu_eliminar,
     menu_escoger_sexo,
@@ -423,8 +423,9 @@ def mostrar_la_verdadera_lista_de_pacientes(pacientes):
     for i, p in enumerate(pacientes, start=1):
         if p.historia is None:
             p.historia = "Aspirante"
+        fecha_ultimo_chequeo = p.fecha_de_ingreso.strftime("%d/%m/%Y")
         print(
-            f"{i}. {p.grado:<10} | {p.nombre:<10} | {p.tipo_de_paciente:<8} | Entidad: {p.entidad:<8} | Edad: {p.edad:<3} | CI: {p.carne_de_identidad:<11} | HC: {p.historia:<6}"
+            f"{i}. {p.grado:<10} | {p.nombre:<10} | {p.tipo_de_paciente:<8} | Entidad: {p.entidad:<8} | Edad: {p.edad:<3} | CI: {p.carne_de_identidad:<11} | Fecha de último chequeo: {fecha_ultimo_chequeo:<10} | HC: {p.historia:<6}"
         )
     return True
 
