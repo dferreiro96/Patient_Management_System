@@ -268,11 +268,11 @@ class Hospital:
 
     def buscar_paciente_por_nombre(self, nombre):
         self.cursor.execute(
-            "SELECT * FROM Pacientes WHERE nombre LIKE ? ORDER BY nombre ASC",
+            "SELECT * FROM Pacientes WHERE activo = 1 AND nombre LIKE ? ORDER BY nombre ASC",
             (f"%{nombre}%",),
         )
         filas = self.cursor.fetchall()
-        return [self.reconstruir_pacientes(fila) for fila in filas]
+        return [Paciente.desde_fila(fila) for fila in filas]
 
     def buscar_especialista_por_nombre(self, nombre):
         for c in self.lista_medicos:
