@@ -121,6 +121,10 @@ def menu_tipo_de_paciente():
     print("9. P.DRON.")
     print("10. P/B.")
     print("11. PGM.")
+    print("12. Seg. V.")
+    print("13. Sec.")
+    print("14. A. Sec.")
+    print("15. Sobrecg.")
     
     
 def menu_tipo_de_paciente_aspirante():
