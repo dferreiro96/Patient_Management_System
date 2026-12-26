@@ -702,8 +702,12 @@ def editar_tipo_de_paciente(centro: Hospital, paciente):
         9: "P_DRON.",
         10: "P/B.",
         11: "PGM.",
+        12: "Seg. V.",
+        13: "Sec.",
+        14: "Aeromoza.",
+        15: "Sobrecg.",
     }
-    opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
     nueva_especialidad = opciones[opcion]
     centro.cursor.execute("UPDATE Pacientes SET tipo_de_paciente = ? WHERE id = ?", (nueva_especialidad, paciente.id))
     centro.conexion.commit()
