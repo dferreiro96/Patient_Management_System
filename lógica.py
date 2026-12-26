@@ -22,6 +22,7 @@ from menus import (
     menu_seleccionar_tipo_de_tropas_modificado,
     menu_tipo_de_paciente,
     menu_tipo_de_paciente_aspirante,
+    entidades_aviacion
 )
 from persistencia import (
     exportar_datos_especialistas,
@@ -135,7 +136,7 @@ def escoger_tropas():
 
 def pedir_tipo_de_paciente_aspirante():
     menu_tipo_de_paciente_aspirante()
-    opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    opcion = escoger_opcion("\nOpción: ", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
     clase_pacientes = {
         1: "Asp. PC.",
         2: "Asp. PH.",
@@ -259,6 +260,14 @@ def comprobar_nombre(centro: Hospital):
 
 def ingresar_paciente_aspirante(nombre, centro: Hospital):
     tipo_de_paciente = pedir_tipo_de_paciente_aspirante()
+    personal_de_vuelo = ["PC", "PH", "PT", "TMA", "PB", "TMA",  "Aeromoza", "Sobrecg"]
+    for e in personal_de_vuelo:
+        if e in tipo_de_paciente:
+            entidades_aviacion()
+            entidad = escoger_opcion("\nSeleccione la entidad: ", [1,2,3,4,5,6,7,8])
+            break
+    if entidad == 8:
+        return
     entidad, grado, sexo, direccion, ci, fecha_de_nacimiento, fecha_de_ingreso = datos_generales_del_paciente(
         centro
     )
